@@ -691,6 +691,13 @@ export const useEditorEvents = (
           });
           break;
         }
+        case EditorEvents.notice: {
+          ToastManager.show({
+            message: editorMessage.value as string,
+            type: "info"
+          });
+          break;
+        }
         case EditorEvents.saveScroll: {
           useTabStore.getState().updateTab(editorMessage.tabId, {
             session: {

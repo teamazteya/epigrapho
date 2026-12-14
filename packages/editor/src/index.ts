@@ -172,6 +172,7 @@ export type TiptapOptions = EditorOptions &
     resolveScriptureBlock?: ScriptureBlockOptions["resolve"];
     // Epigrapho (A3): and the translations a block can be compared in.
     compareScripture?: ScriptureBlockOptions["compare"];
+    changeScriptureTranslation?: ScriptureBlockOptions["changeTranslation"];
     // Epigrapho: and the grammar checker, which runs in the desktop app.
     checkGrammar?: GrammarCheckOptions["check"];
     ignoreGrammar?: GrammarCheckOptions["ignore"];
@@ -214,6 +215,7 @@ const useTiptap = (
     parseScriptureReferences,
     scriptureAttribution,
     compareScripture,
+    changeScriptureTranslation,
     resolveScriptureBlock,
     checkGrammar,
     ignoreGrammar,
@@ -458,6 +460,7 @@ const useTiptap = (
             ? { attributionOf: scriptureAttribution }
             : {}),
           compare: compareScripture,
+          changeTranslation: changeScriptureTranslation,
           resolve: resolveScriptureBlock
         }),
         GrammarCheck.configure({ check: checkGrammar, ignore: ignoreGrammar }),
@@ -515,6 +518,7 @@ const useTiptap = (
       parseScriptureReferences,
       scriptureAttribution,
       compareScripture,
+      changeScriptureTranslation,
       resolveScriptureBlock,
       checkGrammar,
       ignoreGrammar,

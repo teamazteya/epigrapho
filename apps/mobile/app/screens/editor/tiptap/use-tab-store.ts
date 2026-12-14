@@ -144,8 +144,9 @@ export function syncTabs(
     data.biometryEnrolled = useTabStore.getState().biometryEnrolled;
   }
 
+  // Injected as is: a WebView older than 80 rejects the whole script on "?."
   editorController.current?.commands.doAsync(`
-    globalThis.tabStore?.setState(${JSON.stringify(data)});
+    if (globalThis.tabStore) globalThis.tabStore.setState(${JSON.stringify(data)});
 `);
 }
 export const tabSessionHistory = new TabSessionHistory({

@@ -60,7 +60,7 @@ class SettingStore extends BaseStore<SettingStore> {
   // Epigrapho A7: per device, since it depends on the pointer this one has.
   scripturePreviewMode = Config.get<ScripturePreviewMode>(
     "scripture-preview-mode",
-    "hover"
+    window.matchMedia("(pointer: coarse)").matches ? "inline" : "hover"
   );
   notificationsSettings = Config.get("notifications", { reminder: true });
   isFullOfflineMode = Config.get("fullOfflineMode", false);

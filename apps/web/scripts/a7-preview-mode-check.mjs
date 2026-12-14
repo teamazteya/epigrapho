@@ -7,7 +7,8 @@
  *           nothing.
  *   both:   pointing opens the box; a click opens the panel and leaves the box
  *           closed; the caret moved with the keyboard opens the box.
- * On a touch screen the setting is not there and a tap opens the panel.
+ * On a touch screen (1.8.0) the setting offers two: the panel, the default, or
+ * a box that a tap opens and a tap outside closes.
  *
  * Runs against a production build (no data-test-id), so it goes by class.
  *
@@ -92,6 +93,9 @@ async function openNote(device) {
     ...devices[device],
     serviceWorkers: "block"
   });
+  await context.addInitScript(() =>
+    localStorage.setItem("welcome:hide", "true")
+  );
   const page = await context.newPage();
   page.setDefaultTimeout(120_000);
   page.on("pageerror", (error) => console.error("pageerror:", error.message));
@@ -117,9 +121,9 @@ async function openSettings(page) {
   await page.getByText("Editor", { exact: true }).first().click();
 }
 
-async function pickMode(page, mode) {
+async function pickMode(page, mode, setting = SETTING) {
   await openSettings(page);
-  await page.locator(SETTING).selectOption(mode);
+  await page.locator(setting).first().selectOption(mode);
   // Escape on a focused <select> only closes the list, not the dialog.
   await page.locator(".ReactModal__Content").first().focus();
   await page.keyboard.press("Escape");
@@ -145,10 +149,16 @@ async function caretIntoReference(page) {
 
   // ---- hover, the default ----
   await page.locator(REF).first().hover();
-  expect(await appears(page, POPOVER), "hover: al pasar el puntero sale el recuadro");
+  expect(
+    await appears(page, POPOVER),
+    "hover: al pasar el puntero sale el recuadro"
+  );
   await page.locator(REF).first().click();
   await page.waitForTimeout(1000);
-  expect((await page.locator(PANEL).count()) === 0, "hover: el clic no abre panel");
+  expect(
+    (await page.locator(PANEL).count()) === 0,
+    "hover: el clic no abre panel"
+  );
 
   // ---- inline ----
   await away(page);
@@ -165,14 +175,18 @@ async function caretIntoReference(page) {
   await caretIntoReference(page);
   await page.waitForTimeout(1500);
   expect(
-    !(await visible(page, POPOVER)) && (await page.locator(PANEL).count()) === 0,
+    !(await visible(page, POPOVER)) &&
+      (await page.locator(PANEL).count()) === 0,
     "inline: el cursor dentro de la referencia no abre nada"
   );
 
   // ---- both ----
   await pickMode(page, "both");
   await page.locator(REF).first().hover();
-  expect(await appears(page, POPOVER), "both: al pasar el puntero sale el recuadro");
+  expect(
+    await appears(page, POPOVER),
+    "both: al pasar el puntero sale el recuadro"
+  );
   await page.locator(REF).first().click();
   expect(await appears(page, PANEL), "both: el clic abre el panel");
   await page.waitForTimeout(1500);
@@ -194,18 +208,28 @@ async function caretIntoReference(page) {
 
 {
   const { context, page } = await openNote("iPad (gen 7)");
-  await openSettings(page);
-  const translation = page.locator('select:has(option[value="VBL"])').first();
-  await translation.waitFor({ timeout: 15_000 }).catch(() => undefined);
-  expect(
-    (await translation.isVisible().catch(() => false)) &&
-      (await page.locator(SETTING).count()) === 0,
-    "táctil: el ajuste no aparece"
-  );
-  await page.keyboard.press("Escape");
-  await goes(page, ".ReactModal__Content");
   await page.locator(REF).first().tap();
-  expect(await appears(page, PANEL), "táctil: el toque abre el panel");
+  expect(
+    await appears(page, PANEL),
+    "táctil: de entrada, el toque abre el panel"
+  );
+  expect(!(await visible(page, POPOVER)), "táctil: y no abre el recuadro");
+  await openSettings(page);
+  const modes = page.locator('select:has(option[value="inline"])').first();
+  const values = await modes
+    .locator("option")
+    .evaluateAll((options) => options.map((each) => each.value));
+  expect(
+    values.length === 2 && (await modes.inputValue()) === "inline",
+    `táctil: el ajuste ofrece dos (${values}) y empieza en "inline"`
+  );
+  await pickMode(page, "hover", 'select:has(option[value="inline"])');
+  await page.locator(REF).first().tap();
+  expect(await appears(page, POPOVER), "táctil: el toque abre el recuadro");
+  expect((await page.locator(PANEL).count()) === 0, "táctil: y no abre panel");
+  await page.touchscreen.tap(400, 900);
+  await page.waitForTimeout(1500);
+  expect(!(await visible(page, POPOVER)), "táctil: tocar fuera lo cierra");
   await context.close();
 }
 
@@ -213,6 +237,6 @@ await browser.close();
 console.log(
   problems.length
     ? "NO-GREEN"
-    : "GREEN: los tres modos se comportan como se eligió, y en táctil no hay ajuste."
+    : "GREEN: los tres modos se comportan como se eligió, también en táctil."
 );
 process.exit(problems.length ? 1 : 0);

@@ -20,6 +20,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 import { Virtualizer, useVirtualizer } from "@tanstack/react-virtual";
 import { Box } from "@theme-ui/components";
 import React, { useEffect, useRef } from "react";
+import { SCROLLER } from "../scroll-container";
 
 type VirtualizedGridProps<T> = {
   virtualizerRef?: React.MutableRefObject<
@@ -56,7 +57,7 @@ export function VirtualizedGrid<T>(props: VirtualizedGridProps<T>) {
     estimateSize: () => estimatedSize,
     getItemKey,
     getScrollElement: () =>
-      scrollElement || containerRef.current?.closest(".ms-container") || null,
+      scrollElement || containerRef.current?.closest(SCROLLER) || null,
     scrollMargin: scrollMargin || containerRef.current?.offsetTop || 0
   });
 

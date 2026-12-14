@@ -35,7 +35,11 @@ import {
   getTranslation,
   resolveWithHeadings
 } from "../common/scripture";
-import { askForScripture, compareScripture } from "../common/scripture-prompt";
+import {
+  askForScripture,
+  changeScriptureTranslation,
+  compareScripture
+} from "../common/scripture-prompt";
 import {
   insertInterlinear,
   loadDictionaryEntry,
@@ -301,6 +305,7 @@ const Tiptap = ({
       scriptureAttribution: attributionOf,
       resolveScriptureBlock: resolveWithHeadings,
       compareScripture,
+      changeScriptureTranslation,
       insertScripture: async (editor) => {
         const scripture = await askForScripture();
         if (scripture)

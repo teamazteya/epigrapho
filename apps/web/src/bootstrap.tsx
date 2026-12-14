@@ -47,7 +47,7 @@ export type Routes = keyof typeof routes;
 // from Settings > Account, so unlike upstream nothing redirects a person to
 // them; the one exception is an account whose session expired.
 const routes = {
-  "/wrapped": {
+  "/year": {
     component: () => import("./views/wrapped"),
     props: null
   },
@@ -103,7 +103,7 @@ function getRoute(): RouteWithPath<AuthProps> | RouteWithPath {
     routes[path] ? { route: routes[path], path } : null
   ) as RouteWithPath<AuthProps> | null;
 
-  if (route?.path === "/wrapped" && !shouldShowWrapped())
+  if (route?.path === "/year" && !shouldShowWrapped())
     return { route: routes.default, path: "default" };
 
   return (

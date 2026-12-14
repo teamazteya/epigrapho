@@ -20,6 +20,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import { Node, mergeAttributes } from "@tiptap/core";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
+import { NodeSelection } from "@tiptap/pm/state";
 import { strings } from "@notesnook/intl";
 import { formatVerseForClipboard } from "./copy.js";
 import {
@@ -82,7 +83,31 @@ export type ScriptureBlockOptions = {
     block: ScriptureBlockAttributes,
     update: (parallel: ParallelColumn[]) => void
   ) => void;
+  /**
+   * Lets the person read this one passage in another translation, leaving the
+   * general setting alone. Without it, the block has no "Change translation"
+   * button.
+   */
+  changeTranslation?: (
+    block: ScriptureBlockAttributes,
+    update: (column: ParallelColumn) => void
+  ) => void;
 };
+
+/** The block in another translation; one already compared trades places. */
+function inTranslation(block: ScriptureBlockAttributes, next: ParallelColumn) {
+  const { translationId, text, parallel = [] } = block;
+  return {
+    ...block,
+    translationId: next.translationId,
+    text: next.text,
+    parallel: parallel.map((column) =>
+      column.translationId === next.translationId
+        ? { translationId, text }
+        : column
+    )
+  };
+}
 
 declare module "@tiptap/core" {
   interface Commands<ReturnType> {
@@ -279,31 +304,41 @@ export const ScriptureBlock = Node.create<ScriptureBlockOptions>({
       controls.className = "scripture-block-controls";
       controls.contentEditable = "false";
       controls.append(button);
-      const { compare } = this.options;
-      if (compare && typeof getPos === "function") {
-        const compareButton = document.createElement("button");
-        compareButton.type = "button";
-        compareButton.className = "scripture-block-copy";
-        compareButton.setAttribute("data-scripture-compare", "true");
-        compareButton.setAttribute(
-          "aria-label",
-          `${strings.compareTranslations()}: ${label}`
+      const { compare, changeTranslation } = this.options;
+      const block = node.attrs as ScriptureBlockAttributes;
+      const write = (attributes: ScriptureBlockAttributes) => {
+        const pos = typeof getPos === "function" ? getPos() : undefined;
+        // The words can take a while to arrive, and the note may have changed
+        // under them: never written over another block.
+        if (
+          typeof pos !== "number" ||
+          editor.isDestroyed ||
+          !editor.isEditable ||
+          editor.state.doc.nodeAt(pos) !== node
+        )
+          return;
+        editor.view.dispatch(
+          editor.state.tr.setNodeMarkup(pos, undefined, attributes)
         );
-        compareButton.textContent = strings.compareTranslations();
-        compareButton.addEventListener("click", () =>
-          compare(node.attrs as ScriptureBlockAttributes, (parallel) => {
-            const pos = getPos();
-            if (typeof pos !== "number") return;
-            editor.view.dispatch(
-              editor.state.tr.setNodeMarkup(pos, undefined, {
-                ...node.attrs,
-                parallel
-              })
-            );
-          })
+      };
+      const addControl = (name: string, title: string, run: () => void) => {
+        const control = document.createElement("button");
+        control.type = "button";
+        control.className = "scripture-block-copy";
+        control.setAttribute(`data-scripture-${name}`, "true");
+        control.setAttribute("aria-label", `${title}: ${label}`);
+        control.textContent = title;
+        control.addEventListener("click", run);
+        controls.append(control);
+      };
+      if (changeTranslation && typeof getPos === "function")
+        addControl("change-translation", strings.changeTranslation(), () =>
+          changeTranslation(block, (next) => write(inTranslation(block, next)))
         );
-        controls.append(compareButton);
-      }
+      if (compare && typeof getPos === "function")
+        addControl("compare", strings.compareTranslations(), () =>
+          compare(block, (parallel) => write({ ...block, parallel }))
+        );
 
       dom.append(reference, text, attribution, ...columns, controls);
       let destroyed = false;
@@ -397,8 +432,17 @@ export const ScriptureBlock = Node.create<ScriptureBlockOptions>({
     return {
       insertScriptureBlock:
         (attributes) =>
-        ({ commands }) =>
-          commands.insertContent({ type: this.name, attrs: attributes })
+        ({ commands, state }) => {
+          const { selection } = state;
+          // After a selected block, not over it. And with a paragraph behind,
+          // so the next insert or keystroke does not replace the passage.
+          return commands.insertContentAt(
+            selection instanceof NodeSelection && selection.node.isBlock
+              ? selection.to
+              : { from: selection.from, to: selection.to },
+            [{ type: this.name, attrs: attributes }, { type: "paragraph" }]
+          );
+        }
     };
   }
 });

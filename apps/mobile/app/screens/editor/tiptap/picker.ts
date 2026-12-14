@@ -34,9 +34,10 @@ import { DatabaseLogger, db } from "../../../common/database";
 import filesystem from "../../../common/filesystem";
 import { compressToFile } from "../../../common/filesystem/compress";
 import { santizeUri } from "../../../common/filesystem/utils";
+import { AuthMode } from "../../../components/auth/common";
 import AttachImage from "../../../components/dialogs/attach-image-dialog";
 import { ToastManager } from "../../../services/event-manager";
-import PremiumService from "../../../services/premium";
+import Navigation from "../../../services/navigation";
 import { useSettingStore } from "../../../stores/use-setting-store";
 import { useUserStore } from "../../../stores/use-user-store";
 import { useTabStore } from "./use-tab-store";
@@ -50,6 +51,26 @@ type PickerOptions = {
   hash?: string;
   context?: string;
   outputType?: "base64" | "url" | "cache";
+};
+
+const onNoteChanged = () => {
+  ToastManager.show({
+    heading: strings.failedToAttachFile(),
+    message: strings.noteChangedWhileAttaching(),
+    type: "error",
+    duration: 6000
+  });
+};
+
+// Sync, and with it the upload, waits for a confirmed email.
+const remindUnconfirmedEmail = () => {
+  if (useUserStore.getState().user?.isEmailConfirmed !== false) return;
+  ToastManager.show({
+    heading: strings.emailNotConfirmed(),
+    message: strings.attachmentWaitsForEmail(),
+    type: "info",
+    duration: 6000
+  });
 };
 
 const file = async (fileOptions: PickerOptions) => {
@@ -115,9 +136,8 @@ const file = async (fileOptions: PickerOptions) => {
         fileName,
         fileOptions
       ))
-    ) {
-      throw new Error("Failed to attach file");
-    }
+    )
+      return;
 
     RNFetchBlob.fs.unlink(dirname(fileCopyUri.localUri)).catch((e) => {
       console.log(e, "error");
@@ -145,8 +165,9 @@ const file = async (fileOptions: PickerOptions) => {
         },
         fileOptions.tabId
       );
-    } else {
-      throw new Error("Failed to attach file, no tabId is set");
+      remindUnconfirmedEmail();
+    } else if (fileOptions.tabId !== undefined) {
+      onNoteChanged();
     }
   } catch (e) {
     console.log("ERROR OCCURED HERE.", e);
@@ -234,17 +255,19 @@ const pick = async (options: PickerOptions) => {
   const user = await db.user.getUser();
   if (!user) {
     ToastManager.show({
-      heading: strings.loginRequired(),
-      type: "error"
+      heading: strings.loginToUploadAttachments(),
+      type: "info",
+      duration: 6000,
+      actionText: strings.login(),
+      func: () => {
+        ToastManager.hide();
+        Navigation.navigate("Auth", { mode: AuthMode.login });
+      }
     });
     return;
   }
   if (editorState().isFocused) {
     editorState().isFocused = true;
-  }
-  if (user && !user?.isEmailConfirmed) {
-    PremiumService.showVerifyEmailDialog();
-    return;
   }
 
   useUserStore.getState().setDisableAppLockRequests(true);
@@ -338,8 +361,12 @@ const handleImageResponse = async (
         },
         options.tabId
       );
+    } else if (options.tabId !== undefined) {
+      onNoteChanged();
+      return;
     }
   }
+  if (options.tabId !== undefined) remindUnconfirmedEmail();
 };
 
 /**
@@ -370,18 +397,24 @@ export async function attachFile(
       return false;
     }
 
-    if (!options.reupload && exists) {
-      options.reupload = (await filesystem.getUploadedFileSize(hash)) === 0;
+    let reupload = options.reupload;
+    if (!reupload && exists) {
+      const attachment = await db.attachments.attachment(hash);
+      // Not uploaded yet: the encrypted copy on this device is still good.
+      const pending =
+        !attachment?.dateUploaded && (await db.fs().exists(hash));
+      reupload =
+        !pending && (await filesystem.getUploadedFileSize(hash)) === 0;
     }
 
-    if (options.reupload) {
+    if (reupload) {
       DatabaseLogger.log(`Deleting file before reupload. ${hash}`);
       const deleted = await db.fs().deleteFile(hash, false);
       if (!deleted)
         throw new Error(`Failed to delete file before reupload. ${hash}`);
     }
 
-    if (!exists || options?.reupload) {
+    if (!exists || reupload) {
       const key = await db.attachments.generateKey();
       encryptionInfo = await Sodium.encryptFile(key, {
         uri: uri,
@@ -392,7 +425,7 @@ export async function attachFile(
       encryptionInfo.filename = filename;
       encryptionInfo.alg = "xcha-stream";
       encryptionInfo.key = key;
-      if (options?.reupload && exists) {
+      if (reupload && exists) {
         const attachment = await db.attachments.attachment(hash);
         if (attachment) await db.attachments.reset(attachment?.id);
       }
@@ -405,6 +438,13 @@ export async function attachFile(
   } catch (e) {
     DatabaseLogger.error(e);
     RNFetchBlob.fs.unlink(uri).catch((e) => {});
+    ToastManager.show({
+      heading: strings.failedToAttachFile(),
+      message: (e as Error).message,
+      type: "error",
+      context: options.hash ? "local" : "global",
+      duration: 6000
+    });
     return false;
   }
 }

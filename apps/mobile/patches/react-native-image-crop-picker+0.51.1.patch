@@ -1,8 +1,84 @@
 diff --git a/node_modules/react-native-image-crop-picker/android/src/main/java/com/reactnative/ivpusic/imagepicker/ImageCropPicker.java b/node_modules/react-native-image-crop-picker/android/src/main/java/com/reactnative/ivpusic/imagepicker/ImageCropPicker.java
-index b9c494e..34ef800 100644
+index b9c494e..262198c 100644
 --- a/node_modules/react-native-image-crop-picker/android/src/main/java/com/reactnative/ivpusic/imagepicker/ImageCropPicker.java
 +++ b/node_modules/react-native-image-crop-picker/android/src/main/java/com/reactnative/ivpusic/imagepicker/ImageCropPicker.java
-@@ -679,6 +679,7 @@ class ImageCropPicker implements ActivityEventListener {
+@@ -231,10 +231,9 @@ class ImageCropPicker implements ActivityEventListener {
+         List<String> missingPermissions = new ArrayList<>();
+         List<String> supportedPermissions = new ArrayList<>(requiredPermissions);
+ 
+-        // android 11 introduced scoped storage, and WRITE_EXTERNAL_STORAGE no longer works there
+-        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+-            supportedPermissions.remove(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+-        }
++        // The system picker and the app's own folders need no storage permission,
++        // and the manifest does not declare it: asking for it is always denied.
++        supportedPermissions.remove(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+ 
+         for (String permission : supportedPermissions) {
+             int status = ActivityCompat.checkSelfPermission(activity, permission);
+@@ -551,6 +550,14 @@ class ImageCropPicker implements ActivityEventListener {
+     }
+ 
+     private String resolveRealPath(Activity activity, Uri uri, boolean isCamera) throws IOException {
++        // Images are always copied from the stream: cloud photos have no real path.
++        if (!isCamera && ContentResolver.SCHEME_CONTENT.equals(uri.getScheme())) {
++            String type = activity.getContentResolver().getType(uri);
++            if (type == null || !type.startsWith("video/")) {
++                return this.createExternalStoragePrivateFile(activity, uri).getPath();
++            }
++        }
++
+         String path;
+ 
+         if (isCamera) {
+@@ -584,32 +591,21 @@ class ImageCropPicker implements ActivityEventListener {
+         return path;
+     }
+ 
+-    private File createExternalStoragePrivateFile(Context context, Uri uri) throws FileNotFoundException {
+-        InputStream inputStream = context.getContentResolver().openInputStream(uri);
+-
++    private File createExternalStoragePrivateFile(Context context, Uri uri) throws IOException {
+         String extension = this.getExtension(context, uri);
+-        File file = new File(context.getExternalCacheDir(), "/temp/" + System.currentTimeMillis() + "." + extension);
+-        File parentFile = file.getParentFile();
+-        if (parentFile != null) {
+-            parentFile.mkdirs();
+-        }
+-
+-        try {
+-            // Very simple code to copy a picture from the application's
+-            // resource into the external file.  Note that this code does
+-            // no error checking, and assumes the picture is small (does not
+-            // try to copy it in chunks).  Note that if external storage is
+-            // not currently mounted this will silently fail.
+-            OutputStream outputStream = new FileOutputStream(file);
+-            byte[] data = new byte[inputStream.available()];
+-            inputStream.read(data);
+-            outputStream.write(data);
+-            inputStream.close();
+-            outputStream.close();
+-        } catch (IOException e) {
+-            // Unable to create file, likely because external storage is
+-            // not currently mounted.
+-            Log.w("image-crop-picker", "Error writing " + file, e);
++        File parentFile = new File(context.getExternalCacheDir(), "temp");
++        parentFile.mkdirs();
++        File file = File.createTempFile(System.currentTimeMillis() + "-", "." + extension, parentFile);
++
++        // In chunks: a cloud photo arrives as a stream that does not know its size.
++        try (InputStream inputStream = context.getContentResolver().openInputStream(uri);
++             OutputStream outputStream = new FileOutputStream(file)) {
++            if (inputStream == null) throw new FileNotFoundException("Cannot open " + uri);
++            byte[] buffer = new byte[8192];
++            int read;
++            while ((read = inputStream.read(buffer)) != -1) {
++                outputStream.write(buffer, 0, read);
++            }
+         }
+ 
+         return file;
+@@ -679,6 +675,7 @@ class ImageCropPicker implements ActivityEventListener {
          image.putInt("size", (int) new File(compressedImagePath).length());
          image.putString("modificationDate", String.valueOf(modificationDate));
          image.putString("filename", new File(path).getName());
@@ -14,7 +90,7 @@ diff --git a/node_modules/react-native-image-crop-picker/ios/src/ImageCropPicker
 index 354ad09..622f779 100644
 --- a/node_modules/react-native-image-crop-picker/ios/src/ImageCropPicker.mm
 +++ b/node_modules/react-native-image-crop-picker/ios/src/ImageCropPicker.mm
-@@ -603,7 +603,10 @@ - (void)qb_imagePickerController:(QBImagePickerController *)imagePickerControlle
+@@ -603,7 +603,10 @@ RCT_EXPORT_METHOD(openCropper:(NSDictionary *)options
                                      Boolean isKnownMimeType = [mimeType length] > 0;
                                      
                                      ImageResult *imageResult = [[ImageResult alloc] init];

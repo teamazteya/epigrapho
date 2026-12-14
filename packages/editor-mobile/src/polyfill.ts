@@ -22,3 +22,20 @@ import { Buffer } from "buffer/";
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error
 globalThis.Buffer = Buffer;
+
+// A phone whose WebView never updates may lack these two: without them
+// "Insertar Escritura" did nothing at all (the reference parser clones plain
+// data, and a scripture block is drawn with replaceChildren).
+const clone = (value: any): any =>
+  Array.isArray(value)
+    ? value.map(clone)
+    : value && typeof value === "object" && !(value instanceof RegExp)
+    ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, clone(v)]))
+    : value;
+// Chrome 98
+globalThis.structuredClone ??= clone;
+// Chrome 86
+Element.prototype.replaceChildren ??= function (...nodes) {
+  this.textContent = "";
+  this.append(...nodes);
+};

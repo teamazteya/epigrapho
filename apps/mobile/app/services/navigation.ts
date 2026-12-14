@@ -71,7 +71,8 @@ const routeNames = {
   Archive: "Archive",
   ManageTags: "ManageTags",
   AddReminder: "AddReminder",
-  RelationsList: "RelationsList"
+  RelationsList: "RelationsList",
+  YearSummary: "YearSummary"
 };
 
 export type NavigationProps<T extends RouteName> = NativeStackScreenProps<

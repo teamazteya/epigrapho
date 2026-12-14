@@ -22,12 +22,26 @@ import { db } from "../common/db";
 import { useState, useEffect, useRef } from "react";
 import { NoteStats, WrappedStats } from "@notesnook/core";
 import { formatBytes } from "@notesnook/common";
+import { strings } from "@notesnook/intl";
+import { compareWithBible, mostCitedBook } from "@notesnook/scripture-provider";
+import { getBookNameLocale, getUiLocale } from "../common/ui-locale";
 import { ArrowDown, ArrowLeft, Loading } from "../components/icons";
 import { hardNavigate } from "../navigation";
 import { MonthlyActivityHeatmap } from "../components/monthly-activity-heatmap";
 
 function formatNumber(num: number) {
-  return num.toLocaleString();
+  return num.toLocaleString(getUiLocale());
+}
+function monthName(month: number) {
+  return new Date(2000, month, 1).toLocaleDateString(getUiLocale(), {
+    month: "long"
+  });
+}
+/** 0 is Sunday, as `Date` numbers them; 2 January 2000 was one. */
+function dayName(day: number) {
+  return new Date(2000, 0, 2 + day).toLocaleDateString(getUiLocale(), {
+    weekday: "long"
+  });
 }
 function formatCount(num: number) {
   return num > 1000 ? `${(num / 1000).toFixed(0)}k` : num.toString();
@@ -156,7 +170,7 @@ function WelcomeSlide({ loading }: { loading: boolean }) {
           animation: "slideUp 1s ease-out 0.2s both"
         }}
       >
-        Your {new Date().getFullYear()} Wrapped
+        {strings.yearSummary.title()}
       </Text>
 
       {loading ? (
@@ -175,7 +189,7 @@ function WelcomeSlide({ loading }: { loading: boolean }) {
               animation: "fadeIn 1s ease-out 0.4s both"
             }}
           >
-            Let&apos;s look back at your year in Epigrapho
+            {strings.yearSummary.intro()}
           </Text>
           <Text
             variant="body"
@@ -187,7 +201,7 @@ function WelcomeSlide({ loading }: { loading: boolean }) {
               animation: "fadeIn 1s ease-out 0.4s both"
             }}
           >
-            Scroll down to explore
+            {strings.yearSummary.scroll()}
           </Text>
           <ArrowDown sx={{ mt: 2 }} color="paragraph-secondary" />
         </>
@@ -199,7 +213,7 @@ function WelcomeSlide({ loading }: { loading: boolean }) {
 function TotalNotesSlide({ count }: { count: number }) {
   return (
     <Slide pattern="dots">
-      <Flex>
+      <Flex sx={{ flexDirection: ["column", "row"], alignItems: "center" }}>
         <Flex sx={{ flexDirection: "column" }}>
           <Text
             variant="body"
@@ -209,7 +223,7 @@ function TotalNotesSlide({ count }: { count: number }) {
               animation: "fadeIn 0.8s ease-out"
             }}
           >
-            You created
+            {strings.yearSummary.created()}
           </Text>
           <Text
             variant="heading"
@@ -230,7 +244,7 @@ function TotalNotesSlide({ count }: { count: number }) {
               animation: "fadeIn 0.8s ease-out 0.4s both"
             }}
           >
-            notes this year
+            {strings.yearSummary.notesThisYear(count)}
           </Text>
         </Flex>
         <Flex
@@ -240,6 +254,8 @@ function TotalNotesSlide({ count }: { count: number }) {
             mt: [4, 0],
             borderLeft: ["none", "1px solid var(--border)"],
             pl: [0, 5],
+            pt: [4, 0],
+            maxWidth: 260,
             borderTop: ["1px solid var(--border)", "none"]
           }}
         >
@@ -252,17 +268,7 @@ function TotalNotesSlide({ count }: { count: number }) {
               lineHeight: 1.8
             }}
           >
-            That&apos;s <strong>{formatNumber(count)}</strong>
-            <br />
-            ideas
-            <br />
-            thoughts
-            <br />
-            memories.
-            <br />
-            100% encrypted.
-            <br />
-            100% yours.
+            {strings.yearSummary.ideas()}
           </Text>
         </Flex>
       </Flex>
@@ -270,21 +276,8 @@ function TotalNotesSlide({ count }: { count: number }) {
   );
 }
 
-const TOTAL_WORDS_TAGLINES = {
-  1000: "That's longer than the average blog post on Medium!",
-  10000: "That's real commitment to your mindspace.",
-  25000: "That's almost the length of a short novel!",
-  50000:
-    "That's the length of The Great Gatsby if you were F. Scott Fitzgerald.",
-  100000: "You wrote more than many published authors this year.",
-  250000: "Woah! Your notes could fill a small library.",
-  500000: "Your vault is becoming a chronicle.",
-  1000000: "That's longer than the entire Harry Potter series!"
-};
 function TotalWordsSlide({ count }: { count: number }) {
-  const tagline = Object.entries(TOTAL_WORDS_TAGLINES)
-    .sort((a, b) => Number(b[0]) - Number(a[0]))
-    .find(([threshold]) => count >= Number(threshold))?.[1];
+  const match = compareWithBible(count, getBookNameLocale());
   return (
     <Slide pattern="dots">
       <Text
@@ -295,12 +288,12 @@ function TotalWordsSlide({ count }: { count: number }) {
           animation: "fadeIn 0.8s ease-out"
         }}
       >
-        You wrote a total of
+        {strings.yearSummary.wrote()}
       </Text>
       <Text
         variant="heading"
         sx={{
-          fontSize: ["5rem", "7rem"],
+          fontSize: ["3.5rem", "7rem"],
           textAlign: "center",
           color: "accent",
           animation: "scaleIn 0.8s ease-out 0.2s both"
@@ -316,23 +309,53 @@ function TotalWordsSlide({ count }: { count: number }) {
           animation: "fadeIn 0.8s ease-out 0.4s both"
         }}
       >
-        words this year
+        {strings.yearSummary.wordsThisYear(count)}
       </Text>
-      {tagline ? (
+      {match ? (
         <Text
           variant="body"
           color="paragraph-secondary"
           sx={{
             fontSize: ["1.2rem", "1.2rem"],
+            textAlign: "center",
             animation: "fadeIn 0.8s ease-out",
             borderTop: "1px solid var(--border)",
             mt: 3,
             pt: 3
           }}
         >
-          {tagline}
+          {strings.yearSummary.comparedWithBible(match)}
         </Text>
       ) : null}
+    </Slide>
+  );
+}
+
+function CitedBookSlide({ book, count }: { book: string; count: number }) {
+  return (
+    <Slide pattern="grid">
+      <Text
+        variant="body"
+        sx={{ fontSize: ["1.2rem", "1.5rem"], textAlign: "center" }}
+      >
+        {strings.yearSummary.book()}
+      </Text>
+      <Text
+        variant="heading"
+        sx={{
+          fontSize: ["2.5rem", "5rem"],
+          textAlign: "center",
+          color: "accent"
+        }}
+      >
+        {book}
+      </Text>
+      <Text
+        variant="body"
+        sx={{ fontSize: ["1.2rem", "1.5rem"], textAlign: "center" }}
+      >
+        {strings.yearSummary.citations(count)}
+      </Text>
     </Slide>
   );
 }
@@ -358,29 +381,31 @@ function ActivityStatsSlide({
               fontSize: ["1.2rem", "1.5rem"]
             }}
           >
-            Your most productive month was
+            {strings.yearSummary.month()}
           </Text>
           <Flex
             sx={{
               alignItems: "center",
               justifyContent: "space-between",
+              gap: 4,
               width: "100%"
             }}
           >
             <Text
               variant="heading"
               sx={{
-                fontSize: ["5rem", "7rem", "3rem"]
+                fontSize: ["2rem", "3rem"],
+                "&::first-letter": { textTransform: "uppercase" }
               }}
             >
-              {mostNotesCreatedInMonth.month}
+              {monthName(mostNotesCreatedInMonth.month)}
             </Text>
             <Text
               variant="body"
               sx={{ fontSize: "1rem" }}
               color="paragraph-secondary"
             >
-              {formatNumber(mostNotesCreatedInMonth.count)} notes
+              {strings.notes(mostNotesCreatedInMonth.count)}
             </Text>
           </Flex>
         </>
@@ -394,29 +419,31 @@ function ActivityStatsSlide({
               mt: 5
             }}
           >
-            Your favorite day to write was
+            {strings.yearSummary.day()}
           </Text>
           <Flex
             sx={{
               alignItems: "center",
               justifyContent: "space-between",
+              gap: 4,
               width: "100%"
             }}
           >
             <Text
               variant="heading"
               sx={{
-                fontSize: ["5rem", "7rem", "3rem"]
+                fontSize: ["2rem", "3rem"],
+                "&::first-letter": { textTransform: "uppercase" }
               }}
             >
-              {mostNotesCreatedInDay.day}
+              {dayName(mostNotesCreatedInDay.day)}
             </Text>
             <Text
               variant="body"
               sx={{ fontSize: "1rem" }}
               color="paragraph-secondary"
             >
-              {formatNumber(mostNotesCreatedInDay.count)} notes
+              {strings.notes(mostNotesCreatedInDay.count)}
             </Text>
           </Flex>
         </>
@@ -425,7 +452,13 @@ function ActivityStatsSlide({
   );
 }
 
-function SummarySlide({ stats }: { stats: WrappedStats }) {
+function SummarySlide({
+  stats,
+  citedBook
+}: {
+  stats: WrappedStats;
+  citedBook?: { book: string; count: number };
+}) {
   return (
     <Slide
       pattern="dots"
@@ -433,8 +466,11 @@ function SummarySlide({ stats }: { stats: WrappedStats }) {
         bg: "background-secondary",
         border: "1px solid var(--accent)",
         borderRadius: "dialog",
-        boxShadow: "-15px 15px 0px 0px var(--accent)",
-        p: 5
+        boxShadow: [
+          "-6px 6px 0px 0px var(--accent)",
+          "-15px 15px 0px 0px var(--accent)"
+        ],
+        p: [4, 5]
       }}
     >
       <svg
@@ -454,14 +490,15 @@ function SummarySlide({ stats }: { stats: WrappedStats }) {
           fontSize: "1.2rem",
           fontWeight: 800,
           textAlign: "center",
-          transform: "skew(-10deg) scaleX(1.5)",
+          textTransform: "uppercase",
+          transform: ["none", "skew(-10deg) scaleX(1.5)"],
           letterSpacing: "-1px",
           mb: "25px",
           textDecorationLine: "underline",
           textDecorationColor: "border"
         }}
       >
-        NOTESNOOK WRAPPED {new Date().getFullYear()}
+        {strings.yearSummary.menu(`${new Date().getFullYear()}`)}
       </Text>
       <Flex
         sx={{
@@ -490,32 +527,32 @@ function SummarySlide({ stats }: { stats: WrappedStats }) {
               {
                 icon: "📝",
                 count: stats.totalNotes,
-                label: "Notes"
+                label: strings.dataTypesPluralCamelCase.note()
               },
               {
                 icon: "🎨",
                 count: stats.totalColors,
-                label: "Colors"
+                label: strings.dataTypesPluralCamelCase.color()
               },
               {
                 icon: "📚",
                 count: stats.totalNotebooks,
-                label: "Notebooks"
+                label: strings.dataTypesPluralCamelCase.notebook()
               },
               {
                 icon: "🏷️",
                 count: stats.totalTags,
-                label: "Tags"
+                label: strings.dataTypesPluralCamelCase.tag()
               },
               {
                 icon: "📂",
                 count: stats.totalAttachments,
-                label: "Files"
+                label: strings.dataTypesPluralCamelCase.attachment()
               },
               {
                 icon: "☁️",
                 count: stats.totalMonographs,
-                label: "Monographs"
+                label: strings.dataTypesPluralCamelCase.monograph()
               }
             ].map(({ icon, count, label }) => (
               <Flex
@@ -536,7 +573,13 @@ function SummarySlide({ stats }: { stats: WrappedStats }) {
                 >
                   {formatCount(count)}
                 </Text>
-                <Text sx={{ fontSize: "0.85rem", color: "fontTertiary" }}>
+                <Text
+                  sx={{
+                    fontSize: "0.85rem",
+                    color: "fontTertiary",
+                    textAlign: "center"
+                  }}
+                >
                   {label}
                 </Text>
               </Flex>
@@ -556,21 +599,31 @@ function SummarySlide({ stats }: { stats: WrappedStats }) {
             }}
           >
             <Text sx={{ fontSize: "1rem", fontWeight: "bold" }}>
-              Fun facts of the year
+              {strings.yearSummary.facts()}
             </Text>
             {stats.mostNotesCreatedInMonth && (
               <Text sx={{ fontSize: "0.9rem", color: "fontTertiary" }}>
-                📅 Your most productive month was{" "}
-                <Text as="strong">{stats.mostNotesCreatedInMonth.month}</Text>
+                📅 {strings.yearSummary.month()}{" "}
+                <Text as="strong">
+                  {monthName(stats.mostNotesCreatedInMonth.month)}
+                </Text>
               </Text>
             )}
             {stats.mostNotesCreatedInDay && (
               <Text sx={{ fontSize: "0.9rem", color: "fontTertiary" }}>
-                🗓️ Your favorite day to write was{" "}
-                <Text as="strong">{stats.mostNotesCreatedInDay.day}</Text>
+                🗓️ {strings.yearSummary.day()}{" "}
+                <Text as="strong">
+                  {dayName(stats.mostNotesCreatedInDay.day)}
+                </Text>
               </Text>
             )}
-            {stats.largestNote && (
+            {citedBook && (
+              <Text sx={{ fontSize: "0.9rem", color: "fontTertiary" }}>
+                📖 {strings.yearSummary.book()}{" "}
+                <Text as="strong">{citedBook.book}</Text>
+              </Text>
+            )}
+            {stats.largestNote?.length ? (
               <Text
                 sx={{
                   fontSize: "0.9rem",
@@ -578,13 +631,14 @@ function SummarySlide({ stats }: { stats: WrappedStats }) {
                   maxWidth: 340
                 }}
               >
-                📝 Your longest note was{" "}
+                📝 {strings.yearSummary.longestNote()}{" "}
                 <Text as="strong">
-                  {formatNumber(stats.largestNote.length)}
-                  {" words"}
+                  {strings.yearSummary.longestNoteWords(
+                    stats.largestNote.length
+                  )}
                 </Text>
               </Text>
-            )}
+            ) : null}
             {stats.largestAttachment && (
               <Text
                 sx={{
@@ -593,7 +647,7 @@ function SummarySlide({ stats }: { stats: WrappedStats }) {
                   maxWidth: 340
                 }}
               >
-                🔗 Your largest attachment was{" "}
+                🔗 {strings.yearSummary.largestAttachment()}{" "}
                 <strong>{formatBytes(stats.largestAttachment.size)}</strong>
               </Text>
             )}
@@ -626,7 +680,7 @@ function SummarySlide({ stats }: { stats: WrappedStats }) {
               {formatNumber(stats.totalWords)}
             </Text>
             <Text sx={{ fontSize: "1rem", color: "fontTertiary" }}>
-              Words Written
+              {strings.yearSummary.wordsWritten()}
             </Text>
           </Flex>
 
@@ -647,7 +701,7 @@ function SummarySlide({ stats }: { stats: WrappedStats }) {
                 textAlign: "center"
               }}
             >
-              Notes per month
+              {strings.yearSummary.notesPerMonth()}
             </Text>
           </Flex>
         </Flex>
@@ -657,7 +711,7 @@ function SummarySlide({ stats }: { stats: WrappedStats }) {
         color="paragraph-secondary"
         sx={{ mt: 2, borderTop: "1px solid var(--border)", pt: 2 }}
       >
-        Generated 100% locally on your device.
+        {strings.yearSummary.local()}
       </Text>
     </Slide>
   );
@@ -666,15 +720,14 @@ function SummarySlide({ stats }: { stats: WrappedStats }) {
 export default function Wrapped() {
   const [loading, setLoading] = useState(false);
   const [stats, setStats] = useState<WrappedStats>();
+  const citedBook =
+    stats && mostCitedBook(stats.citations, getBookNameLocale());
 
   useEffect(() => {
     async function loadWrapped() {
       setLoading(true);
       try {
-        console.time("wrapped - getting from core");
-        const wrapped = await db.wrapped.get();
-        console.timeEnd("wrapped - getting from core");
-        setStats(wrapped);
+        setStats(await db.wrapped.get());
       } finally {
         setLoading(false);
       }
@@ -751,7 +804,8 @@ export default function Wrapped() {
                 mostNotesCreatedInDay={stats.mostNotesCreatedInDay}
               />
             )}
-            <SummarySlide stats={stats} />
+            {citedBook && <CitedBookSlide {...citedBook} />}
+            <SummarySlide stats={stats} citedBook={citedBook} />
           </>
         ) : null}
       </Flex>
@@ -761,14 +815,14 @@ export default function Wrapped() {
         variant="secondary"
         sx={{
           position: "fixed",
-          top: 3,
-          left: 3,
+          top: "calc(10px + env(safe-area-inset-top))",
+          left: "calc(10px + env(safe-area-inset-left))",
           zIndex: 1000
         }}
       >
         <Flex sx={{ alignItems: "center", gap: 1, justifyContent: "center" }}>
           <ArrowLeft size={16} />
-          <Text variant="body">Go back to app</Text>
+          <Text variant="body">{strings.yearSummary.back()}</Text>
         </Flex>
       </Button>
     </>

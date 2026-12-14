@@ -26,6 +26,7 @@ import {
 } from "@notesnook/editor";
 import { formatRef, parseReferences } from "@notesnook/scripture-parser";
 import { PROVENANCE } from "@notesnook/scripture-provider";
+import { EditorEvents } from "../utils/editor-events";
 import { ask, choose } from "./prompt";
 import {
   formatReference,
@@ -45,22 +46,37 @@ export type ScriptureToInsert = {
  * the person changed their mind (Fase 8).
  */
 export function askForScripture(): Promise<ScriptureToInsert | undefined> {
+  // Starts on the general translation; a pick here is for this passage only.
+  const translation = document.createElement("select");
+  translation.className = "scripture-prompt-input scripture-prompt-select";
+  translation.dataset.testId = "scripture-prompt-translation";
+  translation.setAttribute("aria-label", strings.passageTranslation());
+  for (const { id, name } of Object.values(PROVENANCE))
+    translation.add(new Option(`${id} — ${name}`, id));
+  translation.value = getTranslation();
+
   return ask<ScriptureToInsert>({
     id: "scripture-prompt",
     title: strings.insertScripture(),
     description: strings.scripturePromptDesc(),
+    extra: translation,
     submit: async (typed) => {
       // The parser reads every language it knows, so a person with the
       // interface in English can still type "Juan 3:16" here.
       const [reference] = parseReferences(typed);
       if (!reference) return { error: strings.scriptureNotRecognized(typed) };
 
-      const asked = getTranslation();
+      const asked = translation.value;
       const ref = formatRef(reference);
       try {
         const verse = await resolveWithHeadings(ref, asked);
         if (!verse.text)
           return { error: strings.scriptureNoTextFor(asked, typed) };
+        if (verse.translationId !== asked)
+          post(
+            EditorEvents.notice,
+            strings.scriptureShowingInstead(verse.translationId)
+          );
         // The block records the translation that actually served the words,
         // so its attribution stays true even when a substitute was used.
         return {
@@ -77,6 +93,44 @@ export function askForScripture(): Promise<ScriptureToInsert | undefined> {
         console.error("could not read the verse", failure);
         return { error: strings.scriptureLookupFailed() };
       }
+    }
+  });
+}
+
+/**
+ * "Cambiar versión" on a scripture block, as on the desktop
+ * (changeScriptureTranslation in apps/web/src/components/editor/tiptap.tsx).
+ */
+export function changeScriptureTranslation(
+  block: ScriptureBlockAttributes,
+  update: (column: ParallelColumn) => void
+) {
+  return choose({
+    id: "change-translation-prompt",
+    title: strings.changeTranslation(),
+    items: Object.values(PROVENANCE).map((translation) => ({
+      key: translation.id,
+      label: `${translation.id} — ${translation.name}`,
+      checked: translation.id === block.translationId
+    })),
+    pick: async (translationId) => {
+      if (translationId === block.translationId) return;
+      const column = block.parallel?.find(
+        (each) => each.translationId === translationId
+      );
+      if (column) {
+        update(column);
+        return;
+      }
+      const verse = await resolveWithHeadings(block.ref, translationId);
+      if (verse.translationId !== translationId)
+        return strings.changeTranslationOffline(translationId);
+      if (!verse.text)
+        return strings.scriptureNoTextFor(
+          translationId,
+          block.label || block.ref
+        );
+      update({ translationId, text: verse.text });
     }
   });
 }

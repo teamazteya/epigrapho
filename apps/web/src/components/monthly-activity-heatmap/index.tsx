@@ -19,41 +19,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import { Box, Flex, Text } from "@theme-ui/components";
 import { SxProp } from "@theme-ui/core";
+import { getUiLocale } from "../../common/ui-locale";
 
 type MonthlyActivityHeatmapProps = {
-  monthlyStats: Record<string, number>;
+  /** Notes by month, 0 being January. */
+  monthlyStats: Record<number, number>;
   year?: number;
 } & SxProp;
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December"
-];
-
-const MONTHS_SHORT = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec"
-];
 
 export function MonthlyActivityHeatmap({
   monthlyStats
@@ -62,8 +34,10 @@ export function MonthlyActivityHeatmap({
   const maxCount = Math.max(...Object.values(monthlyStats), 1);
 
   // Create month data with counts
-  const monthData = MONTHS.map((month) => ({
-    month,
+  const monthData = Array.from({ length: 12 }, (_, month) => ({
+    month: new Date(2000, month, 1).toLocaleDateString(getUiLocale(), {
+      month: "short"
+    }),
     count: monthlyStats[month] || 0
   }));
 
@@ -81,7 +55,7 @@ export function MonthlyActivityHeatmap({
           pb: 2
         }}
       >
-        {monthData.map((data, index) => {
+        {monthData.map((data) => {
           const barHeight = maxCount > 0 ? (data.count / maxCount) * 100 : 0;
 
           return (
@@ -132,7 +106,7 @@ export function MonthlyActivityHeatmap({
                   transition: "all 0.3s ease"
                 }}
               >
-                {MONTHS_SHORT[index]}
+                {data.month}
               </Text>
             </Flex>
           );

@@ -42,6 +42,8 @@ import {
   setTranslation
 } from "../../common/translation";
 
+const IS_TOUCH = window.matchMedia("(pointer: coarse)").matches;
+
 export const EditorSettings: SettingsGroup[] = [
   {
     key: "scripture",
@@ -68,21 +70,30 @@ export const EditorSettings: SettingsGroup[] = [
       {
         key: "scripture-preview-mode",
         title: strings.versePreviewMode(),
-        description: strings.versePreviewModeDesc(),
-        // A finger has no hover: touch screens always open the verse inline.
-        isHidden: () => window.matchMedia("(pointer: coarse)").matches,
+        // A finger has no hover: there the box opens on tap, and "both" would
+        // open two previews at once.
+        description: IS_TOUCH
+          ? strings.versePreviewModeTouchDesc()
+          : strings.versePreviewModeDesc(),
         onStateChange: (listener) =>
           useSettingStore.subscribe((c) => c.scripturePreviewMode, listener),
         components: [
           {
             type: "dropdown",
-            options: [
-              { value: "hover", title: strings.versePreviewHover() },
-              { value: "inline", title: strings.versePreviewInline() },
-              { value: "both", title: strings.versePreviewBoth() }
-            ],
-            selectedOption: () =>
-              useSettingStore.getState().scripturePreviewMode,
+            options: IS_TOUCH
+              ? [
+                  { value: "inline", title: strings.versePreviewInserted() },
+                  { value: "hover", title: strings.versePreviewTap() }
+                ]
+              : [
+                  { value: "hover", title: strings.versePreviewHover() },
+                  { value: "inline", title: strings.versePreviewInline() },
+                  { value: "both", title: strings.versePreviewBoth() }
+                ],
+            selectedOption: () => {
+              const mode = useSettingStore.getState().scripturePreviewMode;
+              return IS_TOUCH && mode === "both" ? "inline" : mode;
+            },
             onSelectionChanged: (value) =>
               useSettingStore
                 .getState()

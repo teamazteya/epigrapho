@@ -487,10 +487,10 @@ function NavigationMenu({
           variant="accent"
           sx={{ m: 2 }}
           onClick={() => {
-            hardNavigate("/wrapped");
+            hardNavigate("/year");
           }}
         >
-          🎉 Wrapped {new Date().getFullYear()}
+          🎉 {strings.yearSummary.menu(`${new Date().getFullYear()}`)}
         </Button>
       ) : null}
     </ScopedThemeProvider>

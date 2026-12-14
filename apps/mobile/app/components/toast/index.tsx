@@ -119,7 +119,15 @@ export const Toast = ({ context = "global" }) => {
         width: DDS.isTab ? dimensions.width / 2 : "100%",
         alignItems: "center",
         alignSelf: "center",
-        bottom: insets.bottom + 15,
+        // Android's keyboard height leaves out the system bar; the iOS one
+        // already includes it.
+        bottom:
+          15 +
+          (!keyboard.keyboardShown
+            ? insets.bottom
+            : Platform.OS === "ios"
+              ? keyboard.keyboardHeight
+              : keyboard.keyboardHeight + insets.bottom),
         position: "absolute",
         zIndex: 999,
         elevation: 15

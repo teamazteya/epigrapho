@@ -304,18 +304,16 @@ function TipTap(props: TipTapProps) {
   const oldNonce = useRef<number>();
 
   // Epigrapho (W1): where a finger is the pointer (iPhone, iPad), the verse
-  // opens in the note under its reference, as in the phone app (A6); a box
-  // floating over the note closes the moment the finger moves inside it.
-  // With a mouse it floats, as before.
+  // opens in the note under its reference, as in the phone app (A6). With a
+  // mouse it floats, as before.
   const [touch] = useState(
     () => window.matchMedia("(pointer: coarse)").matches
   );
-  // A7: with a mouse, the person picks the box, the passage in the note, or
-  // both. A touch screen always gets the passage in the note.
+  // A7: the person picks the box, the passage in the note, or both. On a
+  // touch screen the box opens on tap, and "both" is the passage alone.
   const previewMode = useSettingsStore((store) => store.scripturePreviewMode);
-  const inlinePanel =
-    touch || previewMode === "inline" || previewMode === "both";
-  const hoverBox = !touch && previewMode !== "inline";
+  const inlinePanel = previewMode !== "hover";
+  const hoverBox = touch ? !inlinePanel : previewMode !== "inline";
   const editorRef = useRef<Editor>();
   // Made once: the editor is rebuilt whenever its options change.
   const scriptureOptions = useMemo<ScripturePopoverOptions>(
@@ -386,6 +384,7 @@ function TipTap(props: TipTapProps) {
       scripturePreview: inlinePanel ? scriptureOptions : undefined,
       resolveScriptureBlock,
       compareScripture,
+      changeScriptureTranslation,
       insertScripture,
       insertInterlinear,
       loadInterlinear,
@@ -657,8 +656,8 @@ function TipTap(props: TipTapProps) {
     const container = editorContainer() || editor.view.dom;
     // Epigrapho: the two behaviours are the editor package's; what the app
     // supplies is where the words come from and how they reach the clipboard.
-    // On a touch screen, or set to "inline", the verse opens in the note
-    // instead (scripturePreview).
+    // Set to "inline", the verse opens in the note instead
+    // (scripturePreview).
     const detachScripturePopover = hoverBox
       ? attachScripturePopover(container, scriptureOptions, {
           clickOpensPanel: inlinePanel
@@ -935,9 +934,34 @@ export default TiptapWrapper;
 // Epigrapho: asks for a reference, reads the verse from the offline pack and
 // drops it in as a scripture block.
 async function insertScripture(editor: Editor) {
+  // Starts on the general translation; a pick here is for this passage only.
+  let asked = getTranslation();
   const input = await PromptDialog.show({
     title: strings.insertScripture(),
-    description: strings.scripturePromptDesc()
+    description: strings.scripturePromptDesc(),
+    children: (
+      <select
+        aria-label={strings.passageTranslation()}
+        data-test-id="scripture-translation"
+        defaultValue={asked}
+        onChange={(e) => (asked = e.currentTarget.value)}
+        style={{
+          width: "100%",
+          marginTop: 10,
+          padding: 8,
+          backgroundColor: "var(--background)",
+          border: "1px solid var(--border)",
+          borderRadius: 5,
+          color: "var(--paragraph)"
+        }}
+      >
+        {TRANSLATIONS.map(({ id, name }) => (
+          <option key={id} value={id}>
+            {id} — {name}
+          </option>
+        ))}
+      </select>
+    )
   });
   if (!input) return;
 
@@ -949,7 +973,6 @@ async function insertScripture(editor: Editor) {
     return;
   }
 
-  const asked = getTranslation();
   // The block records the translation that actually served the words, so its
   // attribution stays true even when the online layer fell back to a pack.
   const verse = await resolveVerse(reference, asked, WITH_HEADINGS);
@@ -972,6 +995,38 @@ async function insertScripture(editor: Editor) {
       text: verse.text
     })
     .run();
+}
+
+// Epigrapho: "Cambiar versión" on a scripture block. Only this passage changes;
+// the general translation stays. One already compared trades places with it.
+function changeScriptureTranslation(
+  block: ScriptureBlockAttributes,
+  update: (column: ParallelColumn) => void
+) {
+  Menu.openMenu(
+    TRANSLATIONS.map(({ id, name }) => ({
+      type: "button" as const,
+      key: id,
+      title: `${id} — ${name}`,
+      isChecked: id === block.translationId,
+      onClick: async () => {
+        if (id === block.translationId) return;
+        const column = block.parallel?.find(
+          (each) => each.translationId === id
+        );
+        if (column) return update(column);
+        const verse = await resolveScriptureBlock(block.ref, id);
+        if (verse.translationId !== id)
+          return showToast("error", strings.changeTranslationOffline(id));
+        if (!verse.text)
+          return showToast(
+            "error",
+            strings.scriptureNoTextFor(id, block.label || block.ref)
+          );
+        update({ translationId: id, text: verse.text });
+      }
+    }))
+  );
 }
 
 // Epigrapho (A3): "Comparar" on a scripture block. The menu lists every other

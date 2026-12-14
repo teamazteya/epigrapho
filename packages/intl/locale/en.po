@@ -45,15 +45,15 @@ msgstr " Upgrade to Epigrapho Pro to use this feature."
 msgid "— not just the"
 msgstr "— not just the"
 
-#: src/strings.ts:3071
+#: src/strings.ts:3075
 msgid "\"{input}\" has more than 10 verses. An interlinear takes a verse or a range of up to 10."
 msgstr "\"{input}\" has more than 10 verses. An interlinear takes a verse or a range of up to 10."
 
-#: src/strings.ts:3194
+#: src/strings.ts:3198
 msgid "\"{input}\" is not a reference we can read. Try the shape of John 3:16, Rom 8:28-30 or Sal 23."
 msgstr "\"{input}\" is not a reference we can read. Try the shape of John 3:16, Rom 8:28-30 or Sal 23."
 
-#: src/strings.ts:3487
+#: src/strings.ts:3539
 msgid "“Insert in the note” adds the entry with its source. In General Spanish, “View in the DLE (RAE)” opens the RAE in your browser."
 msgstr "“Insert in the note” adds the entry with its source. In General Spanish, “View in the DLE (RAE)” opens the RAE in your browser."
 
@@ -61,7 +61,7 @@ msgstr "“Insert in the note” adds the entry with its source. In General Span
 msgid "\"Refunded"
 msgstr "\"Refunded"
 
-#: src/strings.ts:3503
+#: src/strings.ts:3555
 msgid "“Write about this” creates a note with the day's references. Progress is kept by whole days."
 msgstr "“Write about this” creates a note with the day's references. Progress is kept by whole days."
 
@@ -89,11 +89,19 @@ msgstr "{0} Highlights 🎉"
 msgid "{0} will remind you before your trial ends"
 msgstr "{0} will remind you before your trial ends"
 
-#: src/strings.ts:3419
+#: src/strings.ts:3389
+msgid "{bibles, plural, one {You wrote as many words as the whole Bible.} other {You wrote as many words as # whole Bibles.}}"
+msgstr "{bibles, plural, one {You wrote as many words as the whole Bible.} other {You wrote as many words as # whole Bibles.}}"
+
+#: src/strings.ts:3471
 msgid "{caption} in the real app"
 msgstr "{caption} in the real app"
 
-#: src/strings.ts:3339
+#: src/strings.ts:3398
+msgid "{count, plural, one {# citation} other {# citations}}"
+msgstr "{count, plural, one {# citation} other {# citations}}"
+
+#: src/strings.ts:3351
 msgid "{count, plural, one {# earlier day not read yet} other {# earlier days not read yet}}"
 msgstr "{count, plural, one {# earlier day not read yet} other {# earlier days not read yet}}"
 
@@ -120,6 +128,10 @@ msgstr "{count, plural, one {# note successfully imported.} other {# notes succe
 #: src/strings.ts:60
 msgid "{count, plural, one {# note} other {# notes}}"
 msgstr "{count, plural, one {# note} other {# notes}}"
+
+#: src/strings.ts:3402
+msgid "{count, plural, one {# word} other {# words}}"
+msgstr "{count, plural, one {# word} other {# words}}"
 
 #: src/strings.ts:1633
 msgid "{count, plural, one {1 hour} other {# hours}}"
@@ -377,6 +389,10 @@ msgstr "{count, plural, one {Note published} other {# notes published}}"
 msgid "{count, plural, one {Note restored} other {# notes restored}}"
 msgstr "{count, plural, one {Note restored} other {# notes restored}}"
 
+#: src/strings.ts:3378
+msgid "{count, plural, one {note this year} other {notes this year}}"
+msgstr "{count, plural, one {note this year} other {notes this year}}"
+
 #: generated/actions.ts:124
 msgid "{count, plural, one {Note unpublished} other {# notes unpublished}}"
 msgstr "{count, plural, one {Note unpublished} other {# notes unpublished}}"
@@ -540,11 +556,15 @@ msgstr "{count, plural, one {Unpublish note} other {Unpublish # notes}}"
 msgid "{count, plural, one {Version deleted} other {# versions deleted}}"
 msgstr "{count, plural, one {Version deleted} other {# versions deleted}}"
 
+#: src/strings.ts:3382
+msgid "{count, plural, one {word this year} other {words this year}}"
+msgstr "{count, plural, one {word this year} other {words this year}}"
+
 #: src/strings.ts:2730
 msgid "{count} characters"
 msgstr "{count} characters"
 
-#: src/strings.ts:3090
+#: src/strings.ts:3094
 msgid "{count} occurrences according to {corpus}"
 msgstr "{count} occurrences according to {corpus}"
 
@@ -560,7 +580,7 @@ msgstr "{days, plural, one {1 day} other {# days}}"
 msgid "{days} days free"
 msgstr "{days} days free"
 
-#: src/strings.ts:3337
+#: src/strings.ts:3349
 msgid "{done} of {total} days read"
 msgstr "{done} of {total} days read"
 
@@ -620,7 +640,7 @@ msgstr "{notes, plural, one {1 note} other {# notes}}"
 msgid "{notes, plural, one {Export note} other {Export # notes}}"
 msgstr "{notes, plural, one {Export note} other {Export # notes}}"
 
-#: src/strings.ts:3405
+#: src/strings.ts:3457
 msgid "{page} of 9"
 msgstr "{page} of 9"
 
@@ -632,7 +652,7 @@ msgstr "{percentage}% updating..."
 msgid "{plan} plan"
 msgstr "{plan} plan"
 
-#: src/strings.ts:3355
+#: src/strings.ts:3367
 msgid "{plan}, day {day} — {date}"
 msgstr "{plan}, day {day} — {date}"
 
@@ -648,19 +668,23 @@ msgstr "{platform, select, android {Backup file saved in \"Epigrapho backups\" f
 msgid "{selected} selected"
 msgstr "{selected} selected"
 
-#: src/strings.ts:3378
+#: src/strings.ts:3430
 msgid "{shown} is shown because {asked} needs an internet connection"
 msgstr "{shown} is shown because {asked} needs an internet connection"
 
-#: src/strings.ts:3196
-msgid "{translationId} has no text for \"{input}\". Check the reference, or choose another translation in Settings."
-msgstr "{translationId} has no text for \"{input}\". Check the reference, or choose another translation in Settings."
+#: src/strings.ts:3200
+msgid "{translationId} has no text for \"{input}\". Check the reference, or choose another translation."
+msgstr "{translationId} has no text for \"{input}\". Check the reference, or choose another translation."
 
-#: src/strings.ts:3199
+#: src/strings.ts:3203
 msgid "{translationId} has no text for this reference."
 msgstr "{translationId} has no text for this reference."
 
-#: src/strings.ts:3044
+#: src/strings.ts:3219
+msgid "{translationId} needs a connection. The passage stays as it was."
+msgstr "{translationId} needs a connection. The passage stays as it was."
+
+#: src/strings.ts:3048
 msgid "{type, select, abstract {Abstract} hint {Hint} info {Info} success {Success} warn {Warning} error {Error} example {Example} quote {Quote} other {Note}}"
 msgstr "{type, select, abstract {Abstract} hint {Hint} info {Info} success {Success} warn {Warning} error {Error} example {Example} quote {Quote} other {Note}}"
 
@@ -680,7 +704,7 @@ msgstr "{type, select, upload {Uploading} download {Downloading} sync {Syncing} 
 msgid "{type} does not match"
 msgstr "{type} does not match"
 
-#: src/strings.ts:3245
+#: src/strings.ts:3257
 msgid "{used} of {total} of attachments"
 msgstr "{used} of {total} of attachments"
 
@@ -696,19 +720,19 @@ msgstr "{words, plural, other {# selected}}"
 msgid "#epigrapho"
 msgstr "#epigrapho"
 
-#: src/strings.ts:2898
+#: src/strings.ts:2902
 msgid "1 day"
 msgstr "1 day"
 
-#: src/strings.ts:2900
+#: src/strings.ts:2904
 msgid "1 month"
 msgstr "1 month"
 
-#: src/strings.ts:2899
+#: src/strings.ts:2903
 msgid "1 week"
 msgstr "1 week"
 
-#: src/strings.ts:2901
+#: src/strings.ts:2905
 msgid "1 year"
 msgstr "1 year"
 
@@ -736,11 +760,11 @@ msgstr "5 year plan (One time purchase)"
 msgid "6 digit code"
 msgstr "6 digit code"
 
-#: src/strings.ts:3282
+#: src/strings.ts:3294
 msgid "A locked note cannot be saved as a template. Unlock it first."
 msgstr "A locked note cannot be saved as a template. Unlock it first."
 
-#: src/strings.ts:3168
+#: src/strings.ts:3172
 msgid "A notebook can have unlimited sub-notebooks with unlimited notes."
 msgstr "A notebook can have unlimited sub-notebooks with unlimited notes."
 
@@ -748,15 +772,15 @@ msgstr "A notebook can have unlimited sub-notebooks with unlimited notes."
 msgid "A notebook can have unlimited topics with unlimited notes."
 msgstr "A notebook can have unlimited topics with unlimited notes."
 
-#: src/strings.ts:3209
+#: src/strings.ts:3221
 msgid "A passage can be compared in up to three translations."
 msgstr "A passage can be compared in up to three translations."
 
-#: src/strings.ts:3456
+#: src/strings.ts:3508
 msgid "A reference opens a whole passage."
 msgstr "A reference opens a whole passage."
 
-#: src/strings.ts:3219
+#: src/strings.ts:3231
 msgid "A saved copy. {translationId} needs a connection to check it against the current text."
 msgstr "A saved copy. {translationId} needs a connection to check it against the current text."
 
@@ -764,7 +788,7 @@ msgstr "A saved copy. {translationId} needs a connection to check it against the
 msgid "A to Z"
 msgstr "A to Z"
 
-#: src/strings.ts:3411
+#: src/strings.ts:3463
 msgid "A tour of what you can do in Epigrapho, in 9 pages."
 msgstr "A tour of what you can do in Epigrapho, in 9 pages."
 
@@ -844,7 +868,7 @@ msgstr "Add color"
 msgid "Add image"
 msgstr "Add image"
 
-#: src/strings.ts:2886
+#: src/strings.ts:2890
 msgid "Add key"
 msgstr "Add key"
 
@@ -880,7 +904,7 @@ msgstr "Add tags"
 msgid "Add tags to multiple notes at once"
 msgstr "Add tags to multiple notes at once"
 
-#: src/strings.ts:3260
+#: src/strings.ts:3272
 msgid "Add the code above to your authenticator app. It will show a code you can enter below."
 msgstr "Add the code above to your authenticator app. It will show a code you can enter below."
 
@@ -888,7 +912,7 @@ msgstr "Add the code above to your authenticator app. It will show a code you ca
 msgid "Add to dictionary"
 msgstr "Add to dictionary"
 
-#: src/strings.ts:2849
+#: src/strings.ts:2853
 msgid "Add to home"
 msgstr "Add to home"
 
@@ -904,7 +928,7 @@ msgstr "Add your first note"
 msgid "Add your first notebook"
 msgstr "Add your first notebook"
 
-#: src/strings.ts:2852
+#: src/strings.ts:2856
 msgid "Adjust the line height of the editor"
 msgstr "Adjust the line height of the editor"
 
@@ -928,7 +952,7 @@ msgstr "Align left"
 msgid "Align right"
 msgstr "Align right"
 
-#: src/strings.ts:3031
+#: src/strings.ts:3035
 msgid "Alignment"
 msgstr "Alignment"
 
@@ -945,7 +969,7 @@ msgstr "All attachments are end-to-end encrypted."
 msgid "All cached attachments have been cleared."
 msgstr "All cached attachments have been cleared."
 
-#: src/strings.ts:3132
+#: src/strings.ts:3136
 msgid "All changes are synced."
 msgstr "All changes are synced."
 
@@ -957,7 +981,7 @@ msgstr "All fields are required"
 msgid "All files"
 msgstr "All files"
 
-#: src/strings.ts:2981
+#: src/strings.ts:2985
 msgid "All items deleted"
 msgstr "All items deleted"
 
@@ -1001,7 +1025,7 @@ msgstr "All your backups are stored in 'Phone Storage/Epigrapho/backups/' folder
 msgid "Already have an account?"
 msgstr "Already have an account?"
 
-#: src/strings.ts:3065
+#: src/strings.ts:3069
 msgid "Also marks repeated words and other suggestions about style."
 msgstr "Also marks repeated words and other suggestions about style."
 
@@ -1009,7 +1033,7 @@ msgstr "Also marks repeated words and other suggestions about style."
 msgid "Amount"
 msgstr "Amount"
 
-#: src/strings.ts:3252
+#: src/strings.ts:3264
 msgid "An account keeps your notes in sync between your computers and phones. They are encrypted on your device before they leave it, so only you can read them."
 msgstr "An account keeps your notes in sync between your computers and phones. They are encrypted on your device before they leave it, so only you can read them."
 
@@ -1045,23 +1069,23 @@ msgstr "ANNOUNCEMENT"
 msgid "Anyone with the link will be able to read this note, and the server keeps a readable copy. With a password, the copy is encrypted. Images are published; other attachments are not."
 msgstr "Anyone with the link will be able to read this note, and the server keeps a readable copy. With a password, the copy is encrypted. Images are published; other attachments are not."
 
-#: src/strings.ts:2916
+#: src/strings.ts:2920
 msgid "API key copied to clipboard"
 msgstr "API key copied to clipboard"
 
-#: src/strings.ts:2894
+#: src/strings.ts:2898
 msgid "API key created successfully"
 msgstr "API key created successfully"
 
-#: src/strings.ts:2921
+#: src/strings.ts:2925
 msgid "API key revoked"
 msgstr "API key revoked"
 
-#: src/strings.ts:2887
+#: src/strings.ts:2891
 msgid "API Keys"
 msgstr "API Keys"
 
-#: src/strings.ts:2908
+#: src/strings.ts:2912
 msgid "API Keys Limit Reached"
 msgstr "API Keys Limit Reached"
 
@@ -1095,7 +1119,7 @@ msgstr "App will reload in {sec} seconds"
 msgid "Appearance"
 msgstr "Appearance"
 
-#: src/strings.ts:3295
+#: src/strings.ts:3307
 msgid "Application"
 msgstr "Application"
 
@@ -1121,7 +1145,7 @@ msgid "Archive"
 msgstr "Archive"
 
 #: src/strings.ts:1500
-#: src/strings.ts:3173
+#: src/strings.ts:3177
 msgid "Are you scrolling a lot to find a specific note? Pin it to the top from Note properties."
 msgstr "Are you scrolling a lot to find a specific note? Pin it to the top from Note properties."
 
@@ -1133,11 +1157,11 @@ msgstr "Are you sure you want to clear all logs from {key}?"
 msgid "Are you sure you want to clear trash?"
 msgstr "Are you sure you want to clear trash?"
 
-#: src/strings.ts:2980
+#: src/strings.ts:2984
 msgid "Are you sure you want to delete all failed inbox items?"
 msgstr "Are you sure you want to delete all failed inbox items?"
 
-#: src/strings.ts:2953
+#: src/strings.ts:2957
 msgid "Are you sure you want to delete this attachment?"
 msgstr "Are you sure you want to delete this attachment?"
 
@@ -1149,7 +1173,7 @@ msgstr "Are you sure you want to logout and clear all data stored on THIS DEVICE
 msgid "Are you sure you want to logout from this device? Any unsynced changes will be lost."
 msgstr "Are you sure you want to logout from this device? Any unsynced changes will be lost."
 
-#: src/strings.ts:2991
+#: src/strings.ts:2995
 msgid "Are you sure you want to open this file: {filePath}?"
 msgstr "Are you sure you want to open this file: {filePath}?"
 
@@ -1161,7 +1185,7 @@ msgstr "Are you sure you want to remove your name?"
 msgid "Are you sure you want to remove your profile picture?"
 msgstr "Are you sure you want to remove your profile picture?"
 
-#: src/strings.ts:2920
+#: src/strings.ts:2924
 msgid "Are you sure you want to revoke the key \"{name}\"? All inbox actions using this key will stop working immediately."
 msgstr "Are you sure you want to revoke the key \"{name}\"? All inbox actions using this key will stop working immediately."
 
@@ -1197,7 +1221,7 @@ msgstr "Attach image from URL"
 msgid "Attached files"
 msgstr "Attached files"
 
-#: src/strings.ts:2982
+#: src/strings.ts:2986
 msgid "Attaching files"
 msgstr "Attaching files"
 
@@ -1210,7 +1234,7 @@ msgstr "attachment"
 msgid "Attachment"
 msgstr "Attachment"
 
-#: src/strings.ts:2954
+#: src/strings.ts:2958
 msgid "Attachment deleted"
 msgstr "Attachment deleted"
 
@@ -1243,7 +1267,7 @@ msgstr "Attachments"
 msgid "Attachments cache cleared!"
 msgstr "Attachments cache cleared!"
 
-#: src/strings.ts:2958
+#: src/strings.ts:2962
 msgid "Attachments can't be restored"
 msgstr "Attachments can't be restored"
 
@@ -1259,11 +1283,11 @@ msgstr "Audios"
 msgid "Auth server"
 msgstr "Auth server"
 
-#: src/strings.ts:2914
+#: src/strings.ts:2918
 msgid "Authenticate"
 msgstr "Authenticate"
 
-#: src/strings.ts:2911
+#: src/strings.ts:2915
 msgid "Authenticate to view API key"
 msgstr "Authenticate to view API key"
 
@@ -1303,7 +1327,7 @@ msgstr "Auto save: off"
 msgid "Auto start on system startup"
 msgstr "Auto start on system startup"
 
-#: src/strings.ts:2969
+#: src/strings.ts:2973
 msgid "Auto-generate keys"
 msgstr "Auto-generate keys"
 
@@ -1356,11 +1380,15 @@ msgstr "Available on iOS"
 msgid "Available on iOS & Android"
 msgstr "Available on iOS & Android"
 
-#: src/strings.ts:2939
+#: src/strings.ts:2943
 msgid "Back"
 msgstr "Back"
 
-#: src/strings.ts:3344
+#: src/strings.ts:3407
+msgid "Back to the app"
+msgstr "Back to the app"
+
+#: src/strings.ts:3356
 msgid "Back to today"
 msgstr "Back to today"
 
@@ -1488,19 +1516,19 @@ msgstr "Beta"
 msgid "Bi-directional note link"
 msgstr "Bi-directional note link"
 
-#: src/strings.ts:3092
+#: src/strings.ts:3096
 msgid "Bible dictionary"
 msgstr "Bible dictionary"
 
-#: src/strings.ts:3455
+#: src/strings.ts:3507
 msgid "Bible references"
 msgstr "Bible references"
 
-#: src/strings.ts:3105
+#: src/strings.ts:3109
 msgid "Biblical"
 msgstr "Biblical"
 
-#: src/strings.ts:3288
+#: src/strings.ts:3300
 msgid "Big idea"
 msgstr "Big idea"
 
@@ -1544,15 +1572,19 @@ msgstr "Bold"
 msgid "Boost your productivity with Notebooks and organize your notes."
 msgstr "Boost your productivity with Notebooks and organize your notes."
 
-#: src/strings.ts:3207
+#: src/strings.ts:3211
 msgid "Both"
 msgstr "Both"
+
+#: src/strings.ts:3215
+msgid "Box on tap"
+msgstr "Box on tap"
 
 #: src/strings.ts:2025
 msgid "Browse"
 msgstr "Browse"
 
-#: src/strings.ts:3277
+#: src/strings.ts:3289
 msgid "Built in"
 msgstr "Built in"
 
@@ -1564,7 +1596,7 @@ msgstr "Bullet list"
 msgid "By"
 msgstr "By"
 
-#: src/strings.ts:3231
+#: src/strings.ts:3243
 msgid "By creating an account you accept the"
 msgstr "By creating an account you accept the"
 
@@ -1616,7 +1648,7 @@ msgstr "Cancel subscription"
 msgid "Cancel upload"
 msgstr "Cancel upload"
 
-#: src/strings.ts:2910
+#: src/strings.ts:2914
 msgid "Cannot create more than 10 api keys at a time. Please revoke some existing keys before creating new ones."
 msgstr "Cannot create more than 10 api keys at a time. Please revoke some existing keys before creating new ones."
 
@@ -1704,6 +1736,10 @@ msgstr "Change the payment method you used to purchase this subscription."
 msgid "Change the sound that plays when you receive a notification"
 msgstr "Change the sound that plays when you receive a notification"
 
+#: src/strings.ts:3217
+msgid "Change translation"
+msgstr "Change translation"
+
 #: src/strings.ts:451
 msgid "Change vault password"
 msgstr "Change vault password"
@@ -1720,7 +1756,7 @@ msgstr "Change your primary two-factor authentication method"
 msgid "Changes from other devices won't be updated in the editor in real-time."
 msgstr "Changes from other devices won't be updated in the editor in real-time."
 
-#: src/strings.ts:2930
+#: src/strings.ts:2934
 msgid "Changing Inbox PGP keys will delete all your unsynced inbox items."
 msgstr "Changing Inbox PGP keys will delete all your unsynced inbox items."
 
@@ -1784,7 +1820,7 @@ msgstr "Checklist"
 msgid "Choose a block to insert"
 msgstr "Choose a block to insert"
 
-#: src/strings.ts:3321
+#: src/strings.ts:3333
 msgid "Choose a plan. You can start today or on another date; your progress travels with your account."
 msgstr "Choose a plan. You can start today or on another date; your progress travels with your account."
 
@@ -1808,7 +1844,7 @@ msgstr "Choose from pre-built themes or create your own"
 msgid "Choose how dates are displayed in the app"
 msgstr "Choose how dates are displayed in the app"
 
-#: src/strings.ts:2855
+#: src/strings.ts:2859
 msgid "Choose how day is displayed in the app"
 msgstr "Choose how day is displayed in the app"
 
@@ -1824,11 +1860,11 @@ msgstr "Choose how time is displayed in the app"
 msgid "Choose how you want to secure your notes locally."
 msgstr "Choose how you want to secure your notes locally."
 
-#: src/strings.ts:2968
+#: src/strings.ts:2972
 msgid "Choose how you want to set up your Inbox PGP keys:"
 msgstr "Choose how you want to set up your Inbox PGP keys:"
 
-#: src/strings.ts:2860
+#: src/strings.ts:2864
 msgid "Choose what day to display as the first day of the week"
 msgstr "Choose what day to display as the first day of the week"
 
@@ -1840,11 +1876,11 @@ msgstr "Choose where to save your backups"
 msgid "Choose your style"
 msgstr "Choose your style"
 
-#: src/strings.ts:3325
+#: src/strings.ts:3337
 msgid "Chronological"
 msgstr "Chronological"
 
-#: src/strings.ts:3286
+#: src/strings.ts:3298
 msgid "Class or Sunday school notes"
 msgstr "Class or Sunday school notes"
 
@@ -1888,7 +1924,7 @@ msgstr "Clear data & reset account"
 msgid "Clear default notebook"
 msgstr "Clear default notebook"
 
-#: src/strings.ts:3021
+#: src/strings.ts:3025
 msgid "Clear history"
 msgstr "Clear history"
 
@@ -1962,15 +1998,15 @@ msgstr "Click to remove"
 msgid "Click to reset {title}"
 msgstr "Click to reset {title}"
 
-#: src/strings.ts:2850
+#: src/strings.ts:2854
 msgid "Click to save"
 msgstr "Click to save"
 
-#: src/strings.ts:3042
+#: src/strings.ts:3046
 msgid "click to sync"
 msgstr "click to sync"
 
-#: src/strings.ts:2846
+#: src/strings.ts:2850
 msgid "Click to update"
 msgstr "Click to update"
 
@@ -1978,7 +2014,7 @@ msgstr "Click to update"
 msgid "Close"
 msgstr "Close"
 
-#: src/strings.ts:2983
+#: src/strings.ts:2987
 msgid "Close ({seconds})"
 msgstr "Close ({seconds})"
 
@@ -2027,7 +2063,7 @@ msgstr "Code"
 msgid "Code block"
 msgstr "Code block"
 
-#: src/strings.ts:3234
+#: src/strings.ts:3246
 msgid "Code from the recovery page"
 msgstr "Code from the recovery page"
 
@@ -2060,7 +2096,7 @@ msgstr "Color scheme"
 msgid "Color title"
 msgstr "Color title"
 
-#: src/strings.ts:3014
+#: src/strings.ts:3018
 msgid "Colornote password for {filename}"
 msgstr "Colornote password for {filename}"
 
@@ -2076,7 +2112,7 @@ msgstr "Colors"
 msgid "Column properties"
 msgstr "Column properties"
 
-#: src/strings.ts:3491
+#: src/strings.ts:3543
 msgid "Come closer to the words of the original text."
 msgstr "Come closer to the words of the original text."
 
@@ -2089,7 +2125,7 @@ msgstr "Command palette"
 msgid "Community"
 msgstr "Community"
 
-#: src/strings.ts:3208
+#: src/strings.ts:3220
 msgid "Compare"
 msgstr "Compare"
 
@@ -2113,20 +2149,20 @@ msgstr "Compress images before uploading"
 msgid "Compressed images are uploaded in Full HD resolution and usually are good enough for most use cases."
 msgstr "Compressed images are uploaded in Full HD resolution and usually are good enough for most use cases."
 
-#: src/strings.ts:2984
+#: src/strings.ts:2988
 msgid "Compressing"
 msgstr "Compressing"
 
-#: src/strings.ts:2988
+#: src/strings.ts:2992
 msgid "Compression failed"
 msgstr "Compression failed"
 
-#: src/strings.ts:3296
+#: src/strings.ts:3308
 msgid "Conclusion"
 msgstr "Conclusion"
 
-#: src/strings.ts:3083
-#: src/strings.ts:3434
+#: src/strings.ts:3087
+#: src/strings.ts:3486
 msgid "Concordance"
 msgstr "Concordance"
 
@@ -2154,7 +2190,7 @@ msgstr "Confirm new password"
 msgid "Confirm password"
 msgstr "Confirm password"
 
-#: src/strings.ts:2948
+#: src/strings.ts:2952
 msgid "Confirm password required"
 msgstr "Confirm password required"
 
@@ -2162,7 +2198,7 @@ msgstr "Confirm password required"
 msgid "Confirm pin"
 msgstr "Confirm pin"
 
-#: src/strings.ts:2874
+#: src/strings.ts:2878
 msgid "Confirmation email sent"
 msgstr "Confirmation email sent"
 
@@ -2174,11 +2210,11 @@ msgstr "Conflicted"
 msgid "Congratulations!"
 msgstr "Congratulations!"
 
-#: src/strings.ts:3471
+#: src/strings.ts:3523
 msgid "Connect passages. Compare translations."
 msgstr "Connect passages. Compare translations."
 
-#: src/strings.ts:3466
+#: src/strings.ts:3518
 msgid "Connect what you study with what you already wrote."
 msgstr "Connect what you study with what you already wrote."
 
@@ -2186,7 +2222,7 @@ msgstr "Connect what you study with what you already wrote."
 msgid "Connect your {app} account"
 msgstr "Connect your {app} account"
 
-#: src/strings.ts:3465
+#: src/strings.ts:3517
 msgid "Connect your studies"
 msgstr "Connect your studies"
 
@@ -2206,7 +2242,7 @@ msgstr "Contact us directly via support@azteya.tech for any help or support"
 msgid "Contents"
 msgstr "Contents"
 
-#: src/strings.ts:3289
+#: src/strings.ts:3301
 msgid "Context"
 msgstr "Context"
 
@@ -2247,7 +2283,7 @@ msgstr "Copy ID"
 msgid "Copy image"
 msgstr "Copy image"
 
-#: src/strings.ts:3388
+#: src/strings.ts:3440
 msgid "Copy in use: Wiktionary of {date}."
 msgstr "Copy in use: Wiktionary of {date}."
 
@@ -2259,7 +2295,7 @@ msgstr "Copy link"
 msgid "Copy link text"
 msgstr "Copy link text"
 
-#: src/strings.ts:3007
+#: src/strings.ts:3011
 msgid "Copy logs"
 msgstr "Copy logs"
 
@@ -2271,7 +2307,7 @@ msgstr "Copy note"
 msgid "Copy to clipboard"
 msgstr "Copy to clipboard"
 
-#: src/strings.ts:3200
+#: src/strings.ts:3204
 msgid "Copy verse"
 msgstr "Copy verse"
 
@@ -2287,7 +2323,7 @@ msgstr "CORS bypass"
 msgid "Could not activate trial. Please try again later."
 msgstr "Could not activate trial. Please try again later."
 
-#: src/strings.ts:3248
+#: src/strings.ts:3260
 msgid "Could not change the account password."
 msgstr "Could not change the account password."
 
@@ -2303,7 +2339,7 @@ msgstr "Could not connect to {server}."
 msgid "Could not convert note to {format}."
 msgstr "Could not convert note to {format}."
 
-#: src/strings.ts:3211
+#: src/strings.ts:3223
 msgid "Could not copy the verse."
 msgstr "Could not copy the verse."
 
@@ -2315,7 +2351,7 @@ msgstr "Could not create backup"
 msgid "Could not import {title}: {error}"
 msgstr "Could not import {title}: {error}"
 
-#: src/strings.ts:3197
+#: src/strings.ts:3201
 msgid "Could not read the verse. Try again."
 msgstr "Could not read the verse. Try again."
 
@@ -2327,7 +2363,7 @@ msgstr "Could not unlock"
 msgid "Create"
 msgstr "Create"
 
-#: src/strings.ts:3148
+#: src/strings.ts:3152
 msgid "Create \"{name}\" tag"
 msgstr "Create \"{name}\" tag"
 
@@ -2359,11 +2395,11 @@ msgstr "Create a tag to group related notes together."
 msgid "Create account"
 msgstr "Create account"
 
-#: src/strings.ts:2889
+#: src/strings.ts:2893
 msgid "Create API Key"
 msgstr "Create API Key"
 
-#: src/strings.ts:2906
+#: src/strings.ts:2910
 msgid "Create Key"
 msgstr "Create Key"
 
@@ -2371,13 +2407,13 @@ msgstr "Create Key"
 msgid "Create link"
 msgstr "Create link"
 
-#: src/strings.ts:3407
+#: src/strings.ts:3459
 msgid "Create my first note"
 msgstr "Create my first note"
 
-#: src/strings.ts:3448
-msgid "Create notes with headings, lists, tables and attachments. Organize your studies with notebooks and tags, and find them again with search."
-msgstr "Create notes with headings, lists, tables and attachments. Organize your studies with notebooks and tags, and find them again with search."
+#: src/strings.ts:3500
+msgid "Create notes with headings, lists and tables; with an account, also images and files. Organize your studies with notebooks and tags, and find them again with search."
+msgstr "Create notes with headings, lists and tables; with an account, also images and files. Organize your studies with notebooks and tags, and find them again with search."
 
 #: src/strings.ts:1528
 msgid "Create shortcut of this notebook in side menu"
@@ -2403,7 +2439,7 @@ msgstr "Create vault"
 msgid "Create your account"
 msgstr "Create your account"
 
-#: src/strings.ts:2905
+#: src/strings.ts:2909
 msgid "Create your first api key to get started."
 msgstr "Create your first api key to get started."
 
@@ -2411,7 +2447,7 @@ msgstr "Create your first api key to get started."
 msgid "Created at"
 msgstr "Created at"
 
-#: src/strings.ts:2925
+#: src/strings.ts:2929
 msgid "Created on"
 msgstr "Created on"
 
@@ -2424,11 +2460,11 @@ msgstr "Creating a{0} backup"
 msgid "Creating your account"
 msgstr "Creating your account"
 
-#: src/strings.ts:2897
+#: src/strings.ts:2901
 msgid "Creating..."
 msgstr "Creating..."
 
-#: src/strings.ts:2999
+#: src/strings.ts:3003
 msgid "Creation date cannot be after last edited date"
 msgstr "Creation date cannot be after last edited date"
 
@@ -2440,7 +2476,7 @@ msgstr "Credentials"
 msgid "Cross platform & 100% encrypted"
 msgstr "Cross platform & 100% encrypted"
 
-#: src/strings.ts:3429
+#: src/strings.ts:3481
 msgid "Cross references"
 msgstr "Cross references"
 
@@ -2457,7 +2493,7 @@ msgstr "Current note"
 msgid "Current password"
 msgstr "Current password"
 
-#: src/strings.ts:2957
+#: src/strings.ts:2961
 msgid "Current password required"
 msgstr "Current password required"
 
@@ -2510,7 +2546,7 @@ msgstr "Cut"
 msgid "Daily"
 msgstr "Daily"
 
-#: src/strings.ts:3349
+#: src/strings.ts:3361
 msgid "Daily reminder"
 msgstr "Daily reminder"
 
@@ -2558,7 +2594,7 @@ msgstr "Date format"
 msgid "Date modified"
 msgstr "Date modified"
 
-#: src/strings.ts:2972
+#: src/strings.ts:2976
 msgid "Date synced"
 msgstr "Date synced"
 
@@ -2570,11 +2606,11 @@ msgstr "Date uploaded"
 msgid "Day"
 msgstr "Day"
 
-#: src/strings.ts:3334
+#: src/strings.ts:3346
 msgid "Day {day} of {total}"
 msgstr "Day {day} of {total}"
 
-#: src/strings.ts:2854
+#: src/strings.ts:2858
 msgid "Day format"
 msgstr "Day format"
 
@@ -2647,7 +2683,7 @@ msgstr "Default snooze time"
 msgid "Default sound"
 msgstr "Default sound"
 
-#: src/strings.ts:3081
+#: src/strings.ts:3085
 msgid "Definition (English)"
 msgstr "Definition (English)"
 
@@ -2659,15 +2695,15 @@ msgstr "Delete"
 msgid "Delete account"
 msgstr "Delete account"
 
-#: src/strings.ts:2978
+#: src/strings.ts:2982
 msgid "Delete all"
 msgstr "Delete all"
 
-#: src/strings.ts:3023
+#: src/strings.ts:3027
 msgid "Delete all version history for this note?"
 msgstr "Delete all version history for this note?"
 
-#: src/strings.ts:2951
+#: src/strings.ts:2955
 msgid "Delete attachment"
 msgstr "Delete attachment"
 
@@ -2679,7 +2715,7 @@ msgstr "Delete collapsed section"
 msgid "Delete column"
 msgstr "Delete column"
 
-#: src/strings.ts:2871
+#: src/strings.ts:2875
 msgid "Delete data"
 msgstr "Delete data"
 
@@ -2687,7 +2723,7 @@ msgstr "Delete data"
 msgid "Delete group"
 msgstr "Delete group"
 
-#: src/strings.ts:3017
+#: src/strings.ts:3021
 msgid "Delete item"
 msgstr "Delete item"
 
@@ -2727,7 +2763,7 @@ msgstr "Deleted on {date}"
 msgid "Deleting"
 msgstr "Deleting"
 
-#: src/strings.ts:3149
+#: src/strings.ts:3153
 msgid "Deleting tags"
 msgstr "Deleting tags"
 
@@ -2743,19 +2779,19 @@ msgstr "Desktop app"
 msgid "Desktop integration"
 msgstr "Desktop integration"
 
-#: src/strings.ts:2971
+#: src/strings.ts:2975
 msgid "Details"
 msgstr "Details"
 
-#: src/strings.ts:3478
+#: src/strings.ts:3530
 msgid "Dictionaries"
 msgstr "Dictionaries"
 
-#: src/strings.ts:3038
+#: src/strings.ts:3042
 msgid "Dictionary"
 msgstr "Dictionary"
 
-#: src/strings.ts:3431
+#: src/strings.ts:3483
 msgid "Dictionary and sources"
 msgstr "Dictionary and sources"
 
@@ -2775,7 +2811,7 @@ msgstr "Disable auto sync"
 msgid "Disable editor margins"
 msgstr "Disable editor margins"
 
-#: src/strings.ts:2883
+#: src/strings.ts:2887
 msgid "Disable Inbox API"
 msgstr "Disable Inbox API"
 
@@ -2791,7 +2827,7 @@ msgstr "Disable sync"
 msgid "Disabled"
 msgstr "Disabled"
 
-#: src/strings.ts:2885
+#: src/strings.ts:2889
 msgid "Disabling will delete all your unsynced inbox items. Additionally, disabling will revoke all existing API keys, they will no longer work. Are you sure?"
 msgstr "Disabling will delete all your unsynced inbox items. Additionally, disabling will revoke all existing API keys, they will no longer work. Are you sure?"
 
@@ -2799,7 +2835,7 @@ msgstr "Disabling will delete all your unsynced inbox items. Additionally, disab
 msgid "Discard"
 msgstr "Discard"
 
-#: src/strings.ts:3404
+#: src/strings.ts:3456
 msgid "Discover what you can do"
 msgstr "Discover what you can do"
 
@@ -2860,7 +2896,7 @@ msgid "Don't have your recovery codes?"
 msgstr "Don't have your recovery codes?"
 
 #: src/strings.ts:2026
-#: src/strings.ts:3408
+#: src/strings.ts:3460
 msgid "Don't show again"
 msgstr "Don't show again"
 
@@ -2969,7 +3005,7 @@ msgstr "Due today"
 msgid "Duplicate"
 msgstr "Duplicate"
 
-#: src/strings.ts:2891
+#: src/strings.ts:2895
 msgid "e.g., Todo integration"
 msgstr "e.g., Todo integration"
 
@@ -2985,7 +3021,7 @@ msgstr "Easy access"
 msgid "Edit"
 msgstr "Edit"
 
-#: src/strings.ts:2861
+#: src/strings.ts:2865
 msgid "Edit creation date"
 msgstr "Edit creation date"
 
@@ -3052,11 +3088,11 @@ msgstr "Email updated to {email}"
 msgid "Embed"
 msgstr "Embed"
 
-#: src/strings.ts:3126
+#: src/strings.ts:3130
 msgid "Embed code must include an iframe with an src attribute."
 msgstr "Embed code must include an iframe with an src attribute."
 
-#: src/strings.ts:3124
+#: src/strings.ts:3128
 msgid "Embed code must include an iframe."
 msgstr "Embed code must include an iframe."
 
@@ -3068,7 +3104,7 @@ msgstr "Embed properties"
 msgid "Embed settings"
 msgstr "Embed settings"
 
-#: src/strings.ts:3129
+#: src/strings.ts:3133
 msgid "Embedding javascript code is not supported."
 msgstr "Embedding javascript code is not supported."
 
@@ -3088,7 +3124,7 @@ msgstr "Enable app lock"
 msgid "Enable editor margins"
 msgstr "Enable editor margins"
 
-#: src/strings.ts:2878
+#: src/strings.ts:2882
 msgid "Enable Inbox API"
 msgstr "Enable Inbox API"
 
@@ -3108,7 +3144,7 @@ msgstr "Enable spell checker"
 msgid "Enable two-factor authentication to add an extra layer of security to your account."
 msgstr "Enable two-factor authentication to add an extra layer of security to your account."
 
-#: src/strings.ts:2879
+#: src/strings.ts:2883
 msgid "Enable/Disable Inbox API"
 msgstr "Enable/Disable Inbox API"
 
@@ -3128,7 +3164,7 @@ msgstr "Encrypted backup"
 msgid "Encrypted, private, secure."
 msgstr "Encrypted, private, secure."
 
-#: src/strings.ts:2985
+#: src/strings.ts:2989
 msgid "Encrypting"
 msgstr "Encrypting"
 
@@ -3148,15 +3184,15 @@ msgstr "End to end encrypted."
 msgid "End-to-end encrypted"
 msgstr "End-to-end encrypted"
 
-#: src/strings.ts:3107
+#: src/strings.ts:3111
 msgid "English"
 msgstr "English"
 
-#: src/strings.ts:3417
+#: src/strings.ts:3469
 msgid "Enlarge capture"
 msgstr "Enlarge capture"
 
-#: src/strings.ts:3418
+#: src/strings.ts:3470
 msgid "Enlarge the real capture: {caption}"
 msgstr "Enlarge the real capture: {caption}"
 
@@ -3164,7 +3200,7 @@ msgstr "Enlarge the real capture: {caption}"
 msgid "Enter 6 digit code"
 msgstr "Enter 6 digit code"
 
-#: src/strings.ts:3265
+#: src/strings.ts:3277
 msgid "Enter a valid two-factor code."
 msgstr "Enter a valid two-factor code."
 
@@ -3200,7 +3236,7 @@ msgstr "Enter email address"
 msgid "Enter embed source URL"
 msgstr "Enter embed source URL"
 
-#: src/strings.ts:3406
+#: src/strings.ts:3458
 msgid "Enter Epigrapho"
 msgstr "Enter Epigrapho"
 
@@ -3256,7 +3292,7 @@ msgstr "Enter the password to read it"
 msgid "Enter the recovery code to continue logging in"
 msgstr "Enter the recovery code to continue logging in"
 
-#: src/strings.ts:2853
+#: src/strings.ts:2857
 msgid "Enter title"
 msgstr "Enter title"
 
@@ -3268,11 +3304,11 @@ msgstr "Enter verification code sent to your new email"
 msgid "Enter your new email"
 msgstr "Enter your new email"
 
-#: src/strings.ts:3012
+#: src/strings.ts:3016
 msgid "Enter your PGP private key"
 msgstr "Enter your PGP private key"
 
-#: src/strings.ts:3011
+#: src/strings.ts:3015
 msgid "Enter your PGP public key"
 msgstr "Enter your PGP public key"
 
@@ -3284,11 +3320,11 @@ msgstr "Enter your username"
 msgid "Epigrapho"
 msgstr "Epigrapho"
 
-#: src/strings.ts:3118
+#: src/strings.ts:3122
 msgid "Epigrapho {version} is ready"
 msgstr "Epigrapho {version} is ready"
 
-#: src/strings.ts:2960
+#: src/strings.ts:2964
 msgid ""
 "Epigrapho can't restore the attachments in a backup file yet.\n"
 "\n"
@@ -3338,7 +3374,7 @@ msgstr ""
 "\n"
 "This can sometimes bypass local ISP blockages on Epigrapho traffic. Disable this if you want the app to use system's DNS settings."
 
-#: src/strings.ts:3116
+#: src/strings.ts:3120
 msgid "Epigrapho will close and open the installer. Drag Epigrapho to the Applications folder and choose Replace. Your notes are kept."
 msgstr "Epigrapho will close and open the installer. Drag Epigrapho to the Applications folder and choose Replace. Your notes are kept."
 
@@ -3414,7 +3450,7 @@ msgstr "Execute"
 msgid "Execute a command..."
 msgstr "Execute a command..."
 
-#: src/strings.ts:3366
+#: src/strings.ts:3418
 msgid "Exit"
 msgstr "Exit"
 
@@ -3434,27 +3470,27 @@ msgstr "Expand sidebar"
 msgid "Experience the next level of private note taking\""
 msgstr "Experience the next level of private note taking\""
 
-#: src/strings.ts:2927
+#: src/strings.ts:2931
 msgid "Expired"
 msgstr "Expired"
 
-#: src/strings.ts:2892
+#: src/strings.ts:2896
 msgid "Expires in"
 msgstr "Expires in"
 
-#: src/strings.ts:2928
+#: src/strings.ts:2932
 msgid "Expires on"
 msgstr "Expires on"
 
-#: src/strings.ts:2867
+#: src/strings.ts:2871
 msgid "Expiry date"
 msgstr "Expiry date"
 
-#: src/strings.ts:2996
+#: src/strings.ts:3000
 msgid "Expiry date cannot be more than 1 year in the future"
 msgstr "Expiry date cannot be more than 1 year in the future"
 
-#: src/strings.ts:2994
+#: src/strings.ts:2998
 msgid "Expiry date must be in the future"
 msgstr "Expiry date must be in the future"
 
@@ -3462,7 +3498,7 @@ msgstr "Expiry date must be in the future"
 msgid "Expiry date removed"
 msgstr "Expiry date removed"
 
-#: src/strings.ts:2997
+#: src/strings.ts:3001
 msgid "Expiry date set"
 msgstr "Expiry date set"
 
@@ -3470,12 +3506,12 @@ msgstr "Expiry date set"
 msgid "Explore all plans"
 msgstr "Explore all plans"
 
-#: src/strings.ts:3402
+#: src/strings.ts:3454
 msgid "Explore the 9 pages"
 msgstr "Explore the 9 pages"
 
 #: src/strings.ts:468
-#: src/strings.ts:3440
+#: src/strings.ts:3492
 msgid "Export"
 msgstr "Export"
 
@@ -3496,19 +3532,19 @@ msgstr "Export all notes as pdf, markdown, html or text in a single zip file"
 msgid "Export as{0}"
 msgstr "Export as{0}"
 
-#: src/strings.ts:3147
+#: src/strings.ts:3151
 msgid "Export completed with {errors} errors."
 msgstr "Export completed with {errors} errors."
 
-#: src/strings.ts:2868
+#: src/strings.ts:2872
 msgid "Export CSV"
 msgstr "Export CSV"
 
-#: src/strings.ts:3036
+#: src/strings.ts:3040
 msgid "Export dictionary"
 msgstr "Export dictionary"
 
-#: src/strings.ts:3144
+#: src/strings.ts:3148
 msgid "Export failed"
 msgstr "Export failed"
 
@@ -3516,11 +3552,11 @@ msgstr "Export failed"
 msgid "Export notes as PDF, Markdown and HTML with Epigrapho Pro"
 msgstr "Export notes as PDF, Markdown and HTML with Epigrapho Pro"
 
-#: src/strings.ts:3145
+#: src/strings.ts:3149
 msgid "Exported {count} notes"
 msgstr "Exported {count} notes"
 
-#: src/strings.ts:3373
+#: src/strings.ts:3425
 msgid "Exported documents carry it on their cover. It is remembered on this computer; leave it empty to export without a name."
 msgstr "Exported documents carry it on their cover. It is remembered on this computer; leave it empty to export without a name."
 
@@ -3528,7 +3564,7 @@ msgstr "Exported documents carry it on their cover. It is remembered on this com
 msgid "Exporting \"{title}\""
 msgstr "Exporting \"{title}\""
 
-#: src/strings.ts:3283
+#: src/strings.ts:3295
 msgid "Expository sermon"
 msgstr "Expository sermon"
 
@@ -3548,11 +3584,11 @@ msgstr "Faced an issue or have a suggestion? Click here to create a bug report"
 msgid "Failed"
 msgstr "Failed"
 
-#: src/strings.ts:2973
+#: src/strings.ts:2977
 msgid "Failed inbox items"
 msgstr "Failed inbox items"
 
-#: src/strings.ts:2872
+#: src/strings.ts:2876
 msgid "Failed to attach file"
 msgstr "Failed to attach file"
 
@@ -3568,12 +3604,12 @@ msgstr "Failed to copy ID"
 msgid "Failed to copy note"
 msgstr "Failed to copy note"
 
-#: src/strings.ts:2917
+#: src/strings.ts:2921
 msgid "Failed to copy to clipboard"
 msgstr "Failed to copy to clipboard"
 
 #. placeholder {0}: message ? `: ${message}` : ""
-#: src/strings.ts:2896
+#: src/strings.ts:2900
 msgid "Failed to create API key{0}"
 msgstr "Failed to create API key{0}"
 
@@ -3597,7 +3633,7 @@ msgstr "Failed to download file"
 msgid "Failed to install theme."
 msgstr "Failed to install theme."
 
-#: src/strings.ts:2903
+#: src/strings.ts:2907
 msgid "Failed to load API keys. Please try again."
 msgstr "Failed to load API keys. Please try again."
 
@@ -3621,7 +3657,7 @@ msgstr "Failed to register task"
 msgid "Failed to resolve download url"
 msgstr "Failed to resolve download url"
 
-#: src/strings.ts:2922
+#: src/strings.ts:2926
 msgid "Failed to revoke API key"
 msgstr "Failed to revoke API key"
 
@@ -3698,7 +3734,7 @@ msgstr "File length is 0. Please upload this file again from the attachment mana
 msgid "File length mismatch. Expected {expectedSize} but got {currentSize} bytes. Please upload this file again from the attachment manager."
 msgstr "File length mismatch. Expected {expectedSize} but got {currentSize} bytes. Please upload this file again from the attachment manager."
 
-#: src/strings.ts:2993
+#: src/strings.ts:2997
 msgid "File links cannot be opened in browsers. Please use the Epigrapho desktop app."
 msgstr "File links cannot be opened in browsers. Please use the Epigrapho desktop app."
 
@@ -3706,7 +3742,7 @@ msgstr "File links cannot be opened in browsers. Please use the Epigrapho deskto
 msgid "File mismatch"
 msgstr "File mismatch"
 
-#: src/strings.ts:2987
+#: src/strings.ts:2991
 msgid "File size limit exceeded. Please upgrade your plan."
 msgstr "File size limit exceeded. Please upgrade your plan."
 
@@ -3738,11 +3774,11 @@ msgstr "Filter tags..."
 msgid "Finish your purchase in the browser."
 msgstr "Finish your purchase in the browser."
 
-#: src/strings.ts:3291
+#: src/strings.ts:3303
 msgid "First point"
 msgstr "First point"
 
-#: src/strings.ts:3331
+#: src/strings.ts:3343
 msgid "Five psalms and one proverb a day."
 msgstr "Five psalms and one proverb a day."
 
@@ -3848,7 +3884,7 @@ msgstr "Found {count} notes"
 msgid "Free {duration} day trial, cancel any time"
 msgstr "Free {duration} day trial, cancel any time"
 
-#: src/strings.ts:3414
+#: src/strings.ts:3466
 msgid "Free and open source."
 msgstr "Free and open source."
 
@@ -3864,15 +3900,15 @@ msgstr "Fri"
 msgid "Friday"
 msgstr "Friday"
 
-#: src/strings.ts:3485
+#: src/strings.ts:3537
 msgid "From + → Insert dictionary entry, search a word and open an entry to read it. The results come in Biblical, General Spanish and English, each with its source."
 msgstr "From + → Insert dictionary entry, search a word and open an entry to read it. The results come in Biblical, General Spanish and English, each with its source."
 
-#: src/strings.ts:3493
+#: src/strings.ts:3545
 msgid "From + → Insert interlinear, choose the passage. Each word shows its transliteration, Strong number, morphology and gloss. Tap it to open the lexicon."
 msgstr "From + → Insert interlinear, choose the passage. Each word shows its transliteration, Strong number, morphology and gloss. Tap it to open the lexicon."
 
-#: src/strings.ts:3507
+#: src/strings.ts:3559
 msgid "From a first draft to a prepared teaching."
 msgstr "From a first draft to a prepared teaching."
 
@@ -3905,7 +3941,7 @@ msgstr "Fusebase (formerly Nimbus Note)"
 msgid "General"
 msgstr "General"
 
-#: src/strings.ts:3106
+#: src/strings.ts:3110
 msgid "General Spanish"
 msgstr "General Spanish"
 
@@ -3961,11 +3997,11 @@ msgstr "Getting information"
 msgid "Getting recovery codes"
 msgstr "Getting recovery codes"
 
-#: src/strings.ts:2950
+#: src/strings.ts:2954
 msgid "Gift code required"
 msgstr "Gift code required"
 
-#: src/strings.ts:3077
+#: src/strings.ts:3081
 msgid "Gloss"
 msgstr "Gloss"
 
@@ -4021,7 +4057,7 @@ msgstr "Google will remind you 2 days before your trial ends."
 msgid "Got it"
 msgstr "Got it"
 
-#: src/strings.ts:3058
+#: src/strings.ts:3062
 msgid "Grammar checker"
 msgstr "Grammar checker"
 
@@ -4065,7 +4101,7 @@ msgstr "Heading {level}"
 msgid "Headings"
 msgstr "Headings"
 
-#: src/strings.ts:3490
+#: src/strings.ts:3542
 msgid "Hebrew and Greek"
 msgstr "Hebrew and Greek"
 
@@ -4093,7 +4129,7 @@ msgstr "Hide app contents when you switch to other apps. This will also disable 
 msgid "Hide note title"
 msgstr "Hide note title"
 
-#: src/strings.ts:3348
+#: src/strings.ts:3360
 msgid "Hide text"
 msgstr "Hide text"
 
@@ -4101,11 +4137,15 @@ msgstr "Hide text"
 msgid "Highlight"
 msgstr "Highlight"
 
+#: src/strings.ts:3399
+msgid "Highlights of your year"
+msgstr "Highlights of your year"
+
 #: src/strings.ts:912
 msgid "History"
 msgstr "History"
 
-#: src/strings.ts:3158
+#: src/strings.ts:3162
 msgid "Hold Ctrl/Cmd & click on multiple items to select them."
 msgstr "Hold Ctrl/Cmd & click on multiple items to select them."
 
@@ -4121,7 +4161,7 @@ msgstr "Homepage"
 msgid "Homepage changed to {name}"
 msgstr "Homepage changed to {name}"
 
-#: src/strings.ts:3307
+#: src/strings.ts:3319
 msgid "Homework"
 msgstr "Homework"
 
@@ -4129,7 +4169,11 @@ msgstr "Homework"
 msgid "Horizontal rule"
 msgstr "Horizontal rule"
 
-#: src/strings.ts:3204
+#: src/strings.ts:3213
+msgid "How a reference shows its verse when you tap it: inserted in the note, or in a box that closes when you tap outside."
+msgstr "How a reference shows its verse when you tap it: inserted in the note, or in a box that closes when you tap outside."
+
+#: src/strings.ts:3208
 msgid "How a reference shows its verse: in a box when you point at it, inserted in the note when you click it, or both."
 msgstr "How a reference shows its verse: in a box when you point at it, inserted in the note when you click it, or both."
 
@@ -4201,6 +4245,10 @@ msgstr "I want to report this shared note."
 msgid "ID copied to clipboard"
 msgstr "ID copied to clipboard"
 
+#: src/strings.ts:3379
+msgid "Ideas, studies and memories. All yours."
+msgstr "Ideas, studies and memories. All yours."
+
 #: src/strings.ts:397
 msgid "If the editor fails to load even after reloading. Try restarting the app."
 msgstr "If the editor fails to load even after reloading. Try restarting the app."
@@ -4242,19 +4290,19 @@ msgid "If you want to ask something in general or need some assistance, we would
 msgstr "If you want to ask something in general or need some assistance, we would suggest that you"
 
 #: src/strings.ts:1660
-#: src/strings.ts:3055
+#: src/strings.ts:3059
 msgid "Ignore"
 msgstr "Ignore"
 
-#: src/strings.ts:3035
+#: src/strings.ts:3039
 msgid "Ignore in this note"
 msgstr "Ignore in this note"
 
-#: src/strings.ts:3034
+#: src/strings.ts:3038
 msgid "Ignore once"
 msgstr "Ignore once"
 
-#: src/strings.ts:3294
+#: src/strings.ts:3306
 msgid "Illustrations"
 msgstr "Illustrations"
 
@@ -4298,11 +4346,11 @@ msgstr "Import & export"
 msgid "Import completed"
 msgstr "Import completed"
 
-#: src/strings.ts:2869
+#: src/strings.ts:2873
 msgid "Import CSV"
 msgstr "Import CSV"
 
-#: src/strings.ts:3037
+#: src/strings.ts:3041
 msgid "Import dictionary"
 msgstr "Import dictionary"
 
@@ -4326,15 +4374,15 @@ msgstr "Importing your notes from {app}"
 msgid "In Notesnook, open Settings > Backup & export and create a backup. Then select the .nnbackupz file here. Notes, notebooks, tags and reminders come across; attachments do not."
 msgstr "In Notesnook, open Settings > Backup & export and create a backup. Then select the .nnbackupz file here. Notes, notebooks, tags and reminders come across; attachments do not."
 
-#: src/strings.ts:3525
+#: src/strings.ts:3577
 msgid "In Settings → Appearance → Themes you can choose one of the included themes. In a note, open the top menu → Properties → Export to choose Word, PDF and other formats."
 msgstr "In Settings → Appearance → Themes you can choose one of the included themes. In a note, open the top menu → Properties → Export to choose Word, PDF and other formats."
 
-#: src/strings.ts:3521
+#: src/strings.ts:3573
 msgid "In Settings → Appearance you can choose the color scheme and an included theme. From a note's menu, “Export as” offers PDF, Word and other formats."
 msgstr "In Settings → Appearance you can choose the color scheme and an included theme. From a note's menu, “Export as” offers PDF, Word and other formats."
 
-#: src/strings.ts:3495
+#: src/strings.ts:3547
 msgid "In the lexicon, “See all occurrences” opens the concordance. These tools work offline; some definitions are in English."
 msgstr "In the lexicon, “See all occurrences” opens the concordance. These tools work offline; some definitions are in English."
 
@@ -4342,19 +4390,19 @@ msgstr "In the lexicon, “See all occurrences” opens the concordance. These t
 msgid "Inactive"
 msgstr "Inactive"
 
-#: src/strings.ts:2875
+#: src/strings.ts:2879
 msgid "Inbox API"
 msgstr "Inbox API"
 
-#: src/strings.ts:2935
+#: src/strings.ts:2939
 msgid "Inbox keys saved"
 msgstr "Inbox keys saved"
 
-#: src/strings.ts:2880
+#: src/strings.ts:2884
 msgid "Inbox PGP Keys"
 msgstr "Inbox PGP Keys"
 
-#: src/strings.ts:3439
+#: src/strings.ts:3491
 msgid "Included themes"
 msgstr "Included themes"
 
@@ -4382,7 +4430,7 @@ msgstr "Increase {title}"
 msgid "Increase font size"
 msgstr "Increase font size"
 
-#: src/strings.ts:3285
+#: src/strings.ts:3297
 msgid "Inductive study"
 msgstr "Inductive study"
 
@@ -4390,7 +4438,7 @@ msgstr "Inductive study"
 msgid "Insert"
 msgstr "Insert"
 
-#: src/strings.ts:3091
+#: src/strings.ts:3095
 msgid "Insert {reference} in the note"
 msgstr "Insert {reference} in the note"
 
@@ -4434,7 +4482,7 @@ msgstr "Insert date and time"
 msgid "Insert date and time with timezone"
 msgstr "Insert date and time with timezone"
 
-#: src/strings.ts:3093
+#: src/strings.ts:3097
 msgid "Insert dictionary entry"
 msgstr "Insert dictionary entry"
 
@@ -4462,11 +4510,11 @@ msgstr "Insert heading 5"
 msgid "Insert heading 6"
 msgstr "Insert heading 6"
 
-#: src/strings.ts:3112
+#: src/strings.ts:3116
 msgid "Insert in the note"
 msgstr "Insert in the note"
 
-#: src/strings.ts:3067
+#: src/strings.ts:3071
 msgid "Insert interlinear"
 msgstr "Insert interlinear"
 
@@ -4495,11 +4543,11 @@ msgstr "Insert row above"
 msgid "Insert row below"
 msgstr "Insert row below"
 
-#: src/strings.ts:3191
+#: src/strings.ts:3195
 msgid "Insert Scripture"
 msgstr "Insert Scripture"
 
-#: src/strings.ts:3314
+#: src/strings.ts:3326
 msgid "Insert this reference in the note"
 msgstr "Insert this reference in the note"
 
@@ -4507,7 +4555,11 @@ msgstr "Insert this reference in the note"
 msgid "Insert time"
 msgstr "Insert time"
 
-#: src/strings.ts:3206
+#: src/strings.ts:3214
+msgid "Inserted"
+msgstr "Inserted"
+
+#: src/strings.ts:3210
 msgid "Inserted on click"
 msgstr "Inserted on click"
 
@@ -4515,11 +4567,11 @@ msgstr "Inserted on click"
 msgid "Install Epigrapho"
 msgstr "Install Epigrapho"
 
-#: src/strings.ts:3123
+#: src/strings.ts:3127
 msgid "Install Epigrapho on your iPhone or iPad: tap Share, then \"Add to Home Screen\". Create an account so your notes are backed up."
 msgstr "Install Epigrapho on your iPhone or iPad: tap Share, then \"Add to Home Screen\". Create an account so your notes are backed up."
 
-#: src/strings.ts:3120
+#: src/strings.ts:3124
 msgid "Install now"
 msgstr "Install now"
 
@@ -4527,7 +4579,7 @@ msgstr "Install now"
 msgid "Install update"
 msgstr "Install update"
 
-#: src/strings.ts:3114
+#: src/strings.ts:3118
 msgid "Install version {version}"
 msgstr "Install version {version}"
 
@@ -4535,15 +4587,15 @@ msgstr "Install version {version}"
 msgid "installs"
 msgstr "installs"
 
-#: src/strings.ts:3212
+#: src/strings.ts:3224
 msgid "Interface language"
 msgstr "Interface language"
 
-#: src/strings.ts:3432
+#: src/strings.ts:3484
 msgid "Interlinear"
 msgstr "Interlinear"
 
-#: src/strings.ts:3301
+#: src/strings.ts:3313
 msgid "Interpretation"
 msgstr "Interpretation"
 
@@ -4567,15 +4619,15 @@ msgstr "Invalid email"
 msgid "Invalid encryption key."
 msgstr "Invalid encryption key."
 
-#: src/strings.ts:2915
+#: src/strings.ts:2919
 msgid "Invalid password"
 msgstr "Invalid password"
 
-#: src/strings.ts:2934
+#: src/strings.ts:2938
 msgid "Invalid PGP key pair. Please check your keys and try again."
 msgstr "Invalid PGP key pair. Please check your keys and try again."
 
-#: src/strings.ts:2941
+#: src/strings.ts:2945
 msgid "Invalid recovery key. Make sure to input your account recovery key, not a 2FA recovery code."
 msgstr "Invalid recovery key. Make sure to input your account recovery key, not a 2FA recovery code."
 
@@ -4604,7 +4656,7 @@ msgstr "item"
 msgid "Item"
 msgstr "Item"
 
-#: src/strings.ts:2977
+#: src/strings.ts:2981
 msgid "Item deleted"
 msgstr "Item deleted"
 
@@ -4657,7 +4709,7 @@ msgstr "Keep"
 msgid "Keep open"
 msgstr "Keep open"
 
-#: src/strings.ts:3018
+#: src/strings.ts:3022
 msgid "Keep screen on"
 msgstr "Keep screen on"
 
@@ -4665,7 +4717,7 @@ msgstr "Keep screen on"
 msgid "Keep your data safe"
 msgstr "Keep your data safe"
 
-#: src/strings.ts:2890
+#: src/strings.ts:2894
 msgid "Key name"
 msgstr "Key name"
 
@@ -4678,7 +4730,7 @@ msgstr "Keyboard shortcuts"
 msgid "Languages"
 msgstr "Languages"
 
-#: src/strings.ts:3362
+#: src/strings.ts:3414
 msgid "Larger text"
 msgstr "Larger text"
 
@@ -4686,7 +4738,7 @@ msgstr "Larger text"
 msgid "Last edited at"
 msgstr "Last edited at"
 
-#: src/strings.ts:2923
+#: src/strings.ts:2927
 msgid "Last used on"
 msgstr "Last used on"
 
@@ -4722,11 +4774,11 @@ msgstr "Learn more about Monographs"
 msgid "Least relevant first"
 msgstr "Least relevant first"
 
-#: src/strings.ts:3351
+#: src/strings.ts:3363
 msgid "Leave this plan"
 msgstr "Leave this plan"
 
-#: src/strings.ts:3353
+#: src/strings.ts:3365
 msgid "Leave this plan? Your progress and its reminder will be deleted. Notes you wrote stay."
 msgstr "Leave this plan? Your progress and its reminder will be deleted. Notes you wrote stay."
 
@@ -4738,8 +4790,12 @@ msgstr "Legal"
 msgid "Let us know if you have faced any issue/bug while using Epigrapho. We will try to fix it as soon as possible."
 msgstr "Let us know if you have faced any issue/bug while using Epigrapho. We will try to fix it as soon as possible."
 
-#: src/strings.ts:3078
-#: src/strings.ts:3433
+#: src/strings.ts:3374
+msgid "Let's look back at what you wrote this year."
+msgstr "Let's look back at what you wrote this year."
+
+#: src/strings.ts:3082
+#: src/strings.ts:3485
 msgid "Lexicon"
 msgstr "Lexicon"
 
@@ -4764,7 +4820,7 @@ msgstr "Light"
 msgid "Line {line}, Column {column}"
 msgstr "Line {line}, Column {column}"
 
-#: src/strings.ts:2851
+#: src/strings.ts:2855
 msgid "Line height"
 msgstr "Line height"
 
@@ -4833,7 +4889,7 @@ msgstr "Loading"
 msgid "Loading {0}, please wait..."
 msgstr "Loading {0}, please wait..."
 
-#: src/strings.ts:2902
+#: src/strings.ts:2906
 msgid "Loading API keys..."
 msgstr "Loading API keys..."
 
@@ -4901,7 +4957,7 @@ msgstr "Lock note"
 msgid "Lock the app with a password or pin"
 msgstr "Lock the app with a password or pin"
 
-#: src/strings.ts:2936
+#: src/strings.ts:2940
 msgid "Lock vault after"
 msgstr "Lock vault after"
 
@@ -4985,27 +5041,31 @@ msgstr "Long (Monday, Tuesday)"
 msgid "Long press on any item in list to enter multi-select mode."
 msgstr "Long press on any item in list to enter multi-select mode."
 
-#: src/strings.ts:3479
+#: src/strings.ts:3531
 msgid "Look up a word without leaving your study."
 msgstr "Look up a word without leaving your study."
 
-#: src/strings.ts:3322
+#: src/strings.ts:3334
 msgid "M'Cheyne"
 msgstr "M'Cheyne"
 
-#: src/strings.ts:3305
+#: src/strings.ts:3406
+msgid "Made on this device. Nothing was sent anywhere."
+msgstr "Made on this device. Nothing was sent anywhere."
+
+#: src/strings.ts:3317
 msgid "Main points"
 msgstr "Main points"
 
-#: src/strings.ts:3215
+#: src/strings.ts:3227
 msgid "Main translation"
 msgstr "Main translation"
 
-#: src/strings.ts:3519
+#: src/strings.ts:3571
 msgid "Make it yours. Take it with you."
 msgstr "Make it yours. Take it with you."
 
-#: src/strings.ts:3499
+#: src/strings.ts:3551
 msgid "Make room to read every day."
 msgstr "Make room to read every day."
 
@@ -5049,12 +5109,12 @@ msgstr "Manage your reminders"
 msgid "Manage your sync settings here"
 msgstr "Manage your sync settings here"
 
-#: src/strings.ts:3343
+#: src/strings.ts:3355
 msgid "Mark as read"
 msgstr "Mark as read"
 
 #: src/strings.ts:1495
-#: src/strings.ts:3171
+#: src/strings.ts:3175
 msgid "Mark important notes by adding them to favorites."
 msgstr "Mark important notes by adding them to favorites."
 
@@ -5066,7 +5126,7 @@ msgstr "Markdown shortcuts"
 msgid "Marketing emails"
 msgstr "Marketing emails"
 
-#: src/strings.ts:3060
+#: src/strings.ts:3064
 msgid "Marks grammar mistakes and missing accents, such as \"qué\" in a question. It runs on this computer with LanguageTool, nothing you write leaves it, and it uses about 300 MB of memory while it is on."
 msgstr "Marks grammar mistakes and missing accents, such as \"qué\" in a question. It runs on this computer with LanguageTool, nothing you write leaves it, and it uses about 300 MB of memory while it is on."
 
@@ -5090,7 +5150,7 @@ msgstr "Math & formulas"
 msgid "Maximize"
 msgstr "Maximize"
 
-#: src/strings.ts:3002
+#: src/strings.ts:3006
 msgid "Maximum reminder date is {maxDate}"
 msgstr "Maximum reminder date is {maxDate}"
 
@@ -5110,7 +5170,7 @@ msgstr "Member since {date}"
 msgid "Merge cells"
 msgstr "Merge cells"
 
-#: src/strings.ts:3134
+#: src/strings.ts:3138
 msgid "Merge conflicts"
 msgstr "Merge conflicts"
 
@@ -5167,12 +5227,12 @@ msgid "Monographs"
 msgstr "Monographs"
 
 #: src/strings.ts:1477
-#: src/strings.ts:3162
+#: src/strings.ts:3166
 msgid "Monographs can be encrypted with a secret key and shared with anyone."
 msgstr "Monographs can be encrypted with a secret key and shared with anyone."
 
 #: src/strings.ts:1472
-#: src/strings.ts:3160
+#: src/strings.ts:3164
 msgid "Monographs enable you to share your notes in a secure and private way."
 msgstr "Monographs enable you to share your notes in a secure and private way."
 
@@ -5190,7 +5250,7 @@ msgstr "Monthly"
 msgid "More"
 msgstr "More"
 
-#: src/strings.ts:3075
+#: src/strings.ts:3079
 msgid "Morphology"
 msgstr "Morphology"
 
@@ -5266,11 +5326,11 @@ msgstr "Multi-layer encryption to most important notes"
 msgid "Name"
 msgstr "Name"
 
-#: src/strings.ts:2956
+#: src/strings.ts:2960
 msgid "Name is required."
 msgstr "Name is required."
 
-#: src/strings.ts:3371
+#: src/strings.ts:3423
 msgid "Name on the cover"
 msgstr "Name on the cover"
 
@@ -5286,7 +5346,7 @@ msgstr "Navigate"
 msgid "Navigation"
 msgstr "Navigation"
 
-#: src/strings.ts:3223
+#: src/strings.ts:3235
 msgid "Needs a connection"
 msgstr "Needs a connection"
 
@@ -5298,7 +5358,7 @@ msgstr "Never"
 msgid "Never ask again"
 msgstr "Never ask again"
 
-#: src/strings.ts:2926
+#: src/strings.ts:2930
 msgid "Never expires"
 msgstr "Never expires"
 
@@ -5310,7 +5370,7 @@ msgstr "Never hesitate to choose privacy"
 msgid "Never show again"
 msgstr "Never show again"
 
-#: src/strings.ts:2924
+#: src/strings.ts:2928
 msgid "Never used"
 msgstr "Never used"
 
@@ -5335,7 +5395,7 @@ msgstr "New lines will be double spaced (old ones won't be affected)."
 msgid "New note"
 msgstr "New note"
 
-#: src/strings.ts:3273
+#: src/strings.ts:3285
 msgid "New note from template"
 msgstr "New note from template"
 
@@ -5364,7 +5424,7 @@ msgstr "New tab"
 msgid "New tag"
 msgstr "New tag"
 
-#: src/strings.ts:3328
+#: src/strings.ts:3340
 msgid "New Testament in 90 days"
 msgstr "New Testament in 90 days"
 
@@ -5401,7 +5461,7 @@ msgstr "Next match"
 msgid "Next tab"
 msgstr "Next tab"
 
-#: src/strings.ts:3509
+#: src/strings.ts:3561
 msgid "Next to the new note button you'll find the templates: expository sermon, SOAP, inductive study and class notes. Sermon mode opens from a note's properties."
 msgstr "Next to the new note button you'll find the templates: expository sermon, SOAP, inductive study and class notes. Sermon mode opens from a note's properties."
 
@@ -5425,7 +5485,7 @@ msgstr "No backups found"
 msgid "No blocks linked"
 msgstr "No blocks linked"
 
-#: src/strings.ts:3113
+#: src/strings.ts:3117
 msgid "No changelog found."
 msgstr "No changelog found."
 
@@ -5437,7 +5497,7 @@ msgstr "No color selected"
 msgid "No data found."
 msgstr "No data found."
 
-#: src/strings.ts:3101
+#: src/strings.ts:3105
 msgid "No dictionary has an entry for \"{query}\"."
 msgstr "No dictionary has an entry for \"{query}\"."
 
@@ -5453,7 +5513,7 @@ msgstr "No downloads in progress."
 msgid "No encryption key found"
 msgstr "No encryption key found"
 
-#: src/strings.ts:2975
+#: src/strings.ts:2979
 msgid "No failed inbox items"
 msgstr "No failed inbox items"
 
@@ -5469,7 +5529,7 @@ msgstr "No linked notes"
 msgid "No links found"
 msgstr "No links found"
 
-#: src/strings.ts:3110
+#: src/strings.ts:3114
 msgid "No longer in Wiktionary."
 msgstr "No longer in Wiktionary."
 
@@ -5485,15 +5545,15 @@ msgstr "No notebooks selected to move"
 msgid "No one can view this {type} except you."
 msgstr "No one can view this {type} except you."
 
-#: src/strings.ts:3227
+#: src/strings.ts:3239
 msgid "No other note cites the passages of this note yet."
 msgstr "No other note cites the passages of this note yet."
 
-#: src/strings.ts:3226
+#: src/strings.ts:3238
 msgid "No passages here yet. Write a reference such as John 3:16 and this note will find the others that study it."
 msgstr "No passages here yet. Write a reference such as John 3:16 and this note will find the others that study it."
 
-#: src/strings.ts:2847
+#: src/strings.ts:2851
 msgid "No password"
 msgstr "No password"
 
@@ -5547,7 +5607,7 @@ msgstr "note"
 msgid "Note"
 msgstr "Note"
 
-#: src/strings.ts:3057
+#: src/strings.ts:3061
 msgid "Note $date$ $time$"
 msgstr "Note $date$ $time$"
 
@@ -5559,11 +5619,11 @@ msgstr "Note copied to clipboard"
 msgid "Note does not exist"
 msgstr "Note does not exist"
 
-#: src/strings.ts:3000
+#: src/strings.ts:3004
 msgid "Note duplicated"
 msgstr "Note duplicated"
 
-#: src/strings.ts:3424
+#: src/strings.ts:3476
 msgid "Note editor"
 msgstr "Note editor"
 
@@ -5636,7 +5696,7 @@ msgstr "notes"
 
 #: src/strings.ts:315
 #: src/strings.ts:1573
-#: src/strings.ts:3374
+#: src/strings.ts:3426
 msgid "Notes"
 msgstr "Notes"
 
@@ -5648,23 +5708,27 @@ msgstr "Notes exported as {path} successfully"
 msgid "notes imported"
 msgstr "notes imported"
 
-#: src/strings.ts:3425
+#: src/strings.ts:3477
 msgid "Notes list"
 msgstr "Notes list"
 
-#: src/strings.ts:3224
+#: src/strings.ts:3236
 msgid "Notes on the same passage"
 msgstr "Notes on the same passage"
+
+#: src/strings.ts:3405
+msgid "Notes per month"
+msgstr "Notes per month"
 
 #: src/strings.ts:1216
 msgid "Notes that understand Scripture"
 msgstr "Notes that understand Scripture"
 
-#: src/strings.ts:3184
+#: src/strings.ts:3188
 msgid "Notes you favorite will appear here."
 msgstr "Notes you favorite will appear here."
 
-#: src/strings.ts:3088
+#: src/strings.ts:3092
 msgid "Nothing in the original text matches \"{query}\"."
 msgstr "Nothing in the original text matches \"{query}\"."
 
@@ -5680,7 +5744,7 @@ msgstr "Notifications disabled"
 msgid "Numbered list"
 msgstr "Numbered list"
 
-#: src/strings.ts:3298
+#: src/strings.ts:3310
 msgid "Observation"
 msgstr "Observation"
 
@@ -5696,11 +5760,11 @@ msgstr "Off"
 msgid "Offline"
 msgstr "Offline"
 
-#: src/strings.ts:3028
+#: src/strings.ts:3032
 msgid "Offline mode"
 msgstr "Offline mode"
 
-#: src/strings.ts:2907
+#: src/strings.ts:2911
 msgid "OK"
 msgstr "OK"
 
@@ -5724,19 +5788,19 @@ msgstr "Older version"
 msgid "Oldest - newest"
 msgstr "Oldest - newest"
 
-#: src/strings.ts:3462
+#: src/strings.ts:3514
 msgid "On a phone, tap the reference to see the passage. VBL, BSB and KJV are included offline; NTV, NBLA and NASB need the Internet."
 msgstr "On a phone, tap the reference to see the passage. VBL, BSB and KJV are included offline; NTV, NBLA and NASB need the Internet."
 
-#: src/strings.ts:3460
+#: src/strings.ts:3512
 msgid "On desktop, hover over the reference. VBL, BSB and KJV are included offline; NTV, NBLA and NASB need the Internet."
 msgstr "On desktop, hover over the reference. VBL, BSB and KJV are included offline; NTV, NBLA and NASB need the Internet."
 
-#: src/strings.ts:3205
+#: src/strings.ts:3209
 msgid "On hover"
 msgstr "On hover"
 
-#: src/strings.ts:3386
+#: src/strings.ts:3438
 msgid "Once a week, looks for a newer copy of the Spanish Wiktionary and switches to it when the download finishes. On a phone, only on Wi-Fi."
 msgstr "Once a week, looks for a newer copy of the Spanish Wiktionary and switches to it when the download finishes. On a phone, only on Wi-Fi."
 
@@ -5748,7 +5812,7 @@ msgstr "Once your password is changed, please make sure to save the new account 
 msgid "One time purchase, no auto-renewal"
 msgstr "One time purchase, no auto-renewal"
 
-#: src/strings.ts:3324
+#: src/strings.ts:3336
 msgid "One year, four readings a day: the Old Testament once, the New Testament and the Psalms twice."
 msgstr "One year, four readings a day: the Old Testament once, the New Testament and the Psalms twice."
 
@@ -5765,11 +5829,11 @@ msgstr "Only {extensions} files are supported."
 msgid "Open"
 msgstr "Open"
 
-#: src/strings.ts:3468
+#: src/strings.ts:3520
 msgid "Open “Notes on the same passage” to bring back your other notes. The preview offers cross references, and a Scripture block lets you compare up to three translations."
 msgstr "Open “Notes on the same passage” to bring back your other notes. The preview offers cross references, and a Scripture block lets you compare up to three translations."
 
-#: src/strings.ts:3501
+#: src/strings.ts:3553
 msgid "Open “Reading plans”, choose a plan and follow the day's readings. You can show each passage's text, mark the day as read and set a reminder."
 msgstr "Open “Reading plans”, choose a plan and follow the day's readings. You can show each passage's text, mark the day as read and set a reminder."
 
@@ -5789,11 +5853,11 @@ msgstr "Open in browser to manage subscription"
 msgid "Open in new tab"
 msgstr "Open in new tab"
 
-#: src/strings.ts:3111
+#: src/strings.ts:3115
 msgid "Open in Wiktionary"
 msgstr "Open in Wiktionary"
 
-#: src/strings.ts:3117
+#: src/strings.ts:3121
 msgid "Open installer"
 msgstr "Open installer"
 
@@ -5837,11 +5901,11 @@ msgstr "Open source licenses"
 msgid "Open source."
 msgstr "Open source."
 
-#: src/strings.ts:3481
+#: src/strings.ts:3533
 msgid "Open the dictionary from the editor toolbar and type a word. The results come in Biblical, General Spanish and English, and each one shows its source."
 msgstr "Open the dictionary from the editor toolbar and type a word. The results come in Biblical, General Spanish and English, and each one shows its source."
 
-#: src/strings.ts:3236
+#: src/strings.ts:3248
 msgid "Open the link in the email we sent you, copy the code that page shows and paste it here."
 msgstr "Open the link in the email we sent you, copy the code that page shows and paste it here."
 
@@ -5849,7 +5913,7 @@ msgstr "Open the link in the email we sent you, copy the code that page shows an
 msgid "Open the two-factor authentication (TOTP) app to view your authentication code."
 msgstr "Open the two-factor authentication (TOTP) app to view your authentication code."
 
-#: src/strings.ts:2989
+#: src/strings.ts:2993
 msgid "Opening local file"
 msgstr "Opening local file"
 
@@ -5873,7 +5937,7 @@ msgstr "Order by"
 msgid "Order ID"
 msgstr "Order ID"
 
-#: src/strings.ts:3076
+#: src/strings.ts:3080
 msgid "Original"
 msgstr "Original"
 
@@ -5886,7 +5950,7 @@ msgstr "Orphaned"
 msgid "Other"
 msgstr "Other"
 
-#: src/strings.ts:3290
+#: src/strings.ts:3302
 msgid "Outline"
 msgstr "Outline"
 
@@ -5902,7 +5966,7 @@ msgstr "Paragraph"
 msgid "Paragraphs"
 msgstr "Paragraphs"
 
-#: src/strings.ts:3430
+#: src/strings.ts:3482
 msgid "Parallel translations"
 msgstr "Parallel translations"
 
@@ -5914,11 +5978,11 @@ msgstr "Partial backups contain all your data except attachments. They are creat
 msgid "Partially refunded"
 msgstr "Partially refunded"
 
-#: src/strings.ts:3300
+#: src/strings.ts:3312
 msgid "Passage"
 msgstr "Passage"
 
-#: src/strings.ts:3426
+#: src/strings.ts:3478
 msgid "Passage preview"
 msgstr "Passage preview"
 
@@ -5954,7 +6018,7 @@ msgstr "Password not entered"
 msgid "Password protection"
 msgstr "Password protection"
 
-#: src/strings.ts:2947
+#: src/strings.ts:2951
 msgid "Password required"
 msgstr "Password required"
 
@@ -5990,7 +6054,7 @@ msgstr "Paste without formatting"
 msgid "Path not found"
 msgstr "Path not found"
 
-#: src/strings.ts:3364
+#: src/strings.ts:3416
 msgid "Pause"
 msgstr "Pause"
 
@@ -6006,7 +6070,7 @@ msgstr "Payment method"
 msgid "PDF is password protected"
 msgstr "PDF is password protected"
 
-#: src/strings.ts:3009
+#: src/strings.ts:3013
 msgid "Permission required to save QR-Code to Gallery"
 msgstr "Permission required to save QR-Code to Gallery"
 
@@ -6034,7 +6098,7 @@ msgstr "Pin notes in notifications drawer"
 msgid "Pin notification"
 msgstr "Pin notification"
 
-#: src/strings.ts:3175
+#: src/strings.ts:3179
 msgid "Pin your most important Notebooks to the top from Notebook properties."
 msgstr "Pin your most important Notebooks to the top from Notebook properties."
 
@@ -6048,7 +6112,7 @@ msgstr "Pinned"
 msgid "Plain text"
 msgstr "Plain text"
 
-#: src/strings.ts:3435
+#: src/strings.ts:3487
 msgid "Plan and progress"
 msgstr "Plan and progress"
 
@@ -6060,7 +6124,7 @@ msgstr "Plan limits"
 msgid "Plans"
 msgstr "Plans"
 
-#: src/strings.ts:3139
+#: src/strings.ts:3143
 msgid "Please confirm your email to start syncing."
 msgstr "Please confirm your email to start syncing."
 
@@ -6094,12 +6158,12 @@ msgstr "Please download a backup of your data as your account will be cleared be
 msgid "Please enable automatic backups to avoid losing important data."
 msgstr "Please enable automatic backups to avoid losing important data."
 
-#: src/strings.ts:2893
+#: src/strings.ts:2897
 msgid "Please enter a key name"
 msgstr "Please enter a key name"
 
 #: src/strings.ts:1567
-#: src/strings.ts:2949
+#: src/strings.ts:2953
 msgid "Please enter a valid email address"
 msgstr "Please enter a valid email address"
 
@@ -6135,7 +6199,7 @@ msgstr "Please enter the password to unlock this note"
 msgid "Please enter the password to view this version"
 msgstr "Please enter the password to view this version"
 
-#: src/strings.ts:2913
+#: src/strings.ts:2917
 msgid "Please enter your account password to view this API key."
 msgstr "Please enter your account password to view this API key."
 
@@ -6163,7 +6227,7 @@ msgstr "Please fill all the fields to continue."
 msgid "Please grant notifications permission to add new reminders."
 msgstr "Please grant notifications permission to add new reminders."
 
-#: src/strings.ts:2964
+#: src/strings.ts:2968
 msgid "Please login to download attachments."
 msgstr "Please login to download attachments."
 
@@ -6187,11 +6251,11 @@ msgstr "Please note that we will respond to your issue on the given link. We rec
 msgid "Please provide a password to decrypt this backup & restore it."
 msgstr "Please provide a password to decrypt this backup & restore it."
 
-#: src/strings.ts:3128
+#: src/strings.ts:3132
 msgid "Please provide a valid embed url."
 msgstr "Please provide a valid embed url."
 
-#: src/strings.ts:3127
+#: src/strings.ts:3131
 msgid "Please provide a valid url."
 msgstr "Please provide a valid url."
 
@@ -6199,7 +6263,7 @@ msgstr "Please provide a valid url."
 msgid "Please refer to the"
 msgstr "Please refer to the"
 
-#: src/strings.ts:3136
+#: src/strings.ts:3140
 msgid "Please resolve all merge conflicts and run the sync again."
 msgstr "Please resolve all merge conflicts and run the sync again."
 
@@ -6297,7 +6361,7 @@ msgstr "Please wait while you are authenticated."
 msgid "Please wait while your data is downloaded & decrypted."
 msgstr "Please wait while your data is downloaded & decrypted."
 
-#: src/strings.ts:3299
+#: src/strings.ts:3311
 msgid "Prayer"
 msgstr "Prayer"
 
@@ -6325,7 +6389,7 @@ msgstr "Pressing \"X\" will hide the app in your system tray."
 msgid "Prevent note title from appearing in tab/window title."
 msgstr "Prevent note title from appearing in tab/window title."
 
-#: src/strings.ts:3020
+#: src/strings.ts:3024
 msgid "Prevent the screen from turning off while the editor is focused."
 msgstr "Prevent the screen from turning off while the editor is focused."
 
@@ -6358,7 +6422,7 @@ msgstr "Privacy"
 msgid "Privacy & security"
 msgstr "Privacy & security"
 
-#: src/strings.ts:3528
+#: src/strings.ts:3580
 msgid "Privacy and sharing"
 msgstr "Privacy and sharing"
 
@@ -6374,7 +6438,7 @@ msgstr "Privacy for everyone"
 msgid "Privacy mode"
 msgstr "Privacy mode"
 
-#: src/strings.ts:3232
+#: src/strings.ts:3244
 msgid "privacy notice"
 msgstr "privacy notice"
 
@@ -6394,15 +6458,15 @@ msgstr "Privacy Policy. "
 msgid "private analytics and bug reports."
 msgstr "private analytics and bug reports."
 
-#: src/strings.ts:2946
+#: src/strings.ts:2950
 msgid "Private key is passphrase-protected. Please provide the decrypted key or a key without a passphrase."
 msgstr "Private key is passphrase-protected. Please provide the decrypted key or a key without a passphrase."
 
-#: src/strings.ts:2966
+#: src/strings.ts:2970
 msgid "Private key required"
 msgstr "Private key required"
 
-#: src/strings.ts:2932
+#: src/strings.ts:2936
 msgid "Private Key:"
 msgstr "Private Key:"
 
@@ -6454,7 +6518,7 @@ msgstr "Properties"
 msgid "Protect your notes"
 msgstr "Protect your notes"
 
-#: src/strings.ts:2970
+#: src/strings.ts:2974
 msgid "Provide your own keys"
 msgstr "Provide your own keys"
 
@@ -6462,15 +6526,15 @@ msgstr "Provide your own keys"
 msgid "Proxy"
 msgstr "Proxy"
 
-#: src/strings.ts:3330
+#: src/strings.ts:3342
 msgid "Psalms and Proverbs in a month"
 msgstr "Psalms and Proverbs in a month"
 
-#: src/strings.ts:2965
+#: src/strings.ts:2969
 msgid "Public key required"
 msgstr "Public key required"
 
-#: src/strings.ts:2931
+#: src/strings.ts:2935
 msgid "Public Key:"
 msgstr "Public Key:"
 
@@ -6478,7 +6542,7 @@ msgstr "Public Key:"
 msgid "Publish"
 msgstr "Publish"
 
-#: src/strings.ts:3441
+#: src/strings.ts:3493
 msgid "Publish by link"
 msgstr "Publish by link"
 
@@ -6486,7 +6550,7 @@ msgstr "Publish by link"
 msgid "Publish note"
 msgstr "Publish note"
 
-#: src/strings.ts:2848
+#: src/strings.ts:2852
 msgid "Publish to the web"
 msgstr "Publish to the web"
 
@@ -6514,7 +6578,7 @@ msgstr "Published note can only be viewed by someone with the password."
 msgid "Published note link will be automatically deleted once it is viewed by someone."
 msgstr "Published note link will be automatically deleted once it is viewed by someone."
 
-#: src/strings.ts:3164
+#: src/strings.ts:3168
 msgid "Published notes can be encrypted. Which means only you and the person you share the password with can read them."
 msgstr "Published notes can be encrypted. Which means only you and the person you share the password with can read them."
 
@@ -6522,11 +6586,11 @@ msgstr "Published notes can be encrypted. Which means only you and the person yo
 msgid "Purchase"
 msgstr "Purchase"
 
-#: src/strings.ts:3302
+#: src/strings.ts:3314
 msgid "Questions"
 msgstr "Questions"
 
-#: src/strings.ts:3306
+#: src/strings.ts:3318
 msgid "Questions for the class"
 msgstr "Questions for the class"
 
@@ -6575,7 +6639,7 @@ msgstr "Rate Epigrapho on Play Store"
 msgid "Rate now (It takes only a second)"
 msgstr "Rate now (It takes only a second)"
 
-#: src/strings.ts:3345
+#: src/strings.ts:3357
 msgid "Read"
 msgstr "Read"
 
@@ -6603,12 +6667,12 @@ msgstr "Read the terms of service"
 msgid "Reading backup file..."
 msgstr "Reading backup file..."
 
-#: src/strings.ts:3319
-#: src/strings.ts:3498
+#: src/strings.ts:3331
+#: src/strings.ts:3550
 msgid "Reading plans"
 msgstr "Reading plans"
 
-#: src/strings.ts:3436
+#: src/strings.ts:3488
 msgid "Reading text"
 msgstr "Reading text"
 
@@ -6616,15 +6680,15 @@ msgstr "Reading text"
 msgid "Ready to take the next step on your private note taking journey?"
 msgstr "Ready to take the next step on your private note taking journey?"
 
-#: src/strings.ts:3421
+#: src/strings.ts:3473
 msgid "Real Android app · sample data"
 msgstr "Real Android app · sample data"
 
-#: src/strings.ts:3420
+#: src/strings.ts:3472
 msgid "Real desktop app · sample data"
 msgstr "Real desktop app · sample data"
 
-#: src/strings.ts:3422
+#: src/strings.ts:3474
 msgid "Real views"
 msgstr "Real views"
 
@@ -6741,7 +6805,7 @@ msgstr "Regenerate"
 msgid "Register"
 msgstr "Register"
 
-#: src/strings.ts:3428
+#: src/strings.ts:3480
 msgid "Related notes"
 msgstr "Related notes"
 
@@ -6777,7 +6841,7 @@ msgstr "Remind me"
 msgid "Remind me in"
 msgstr "Remind me in"
 
-#: src/strings.ts:3121
+#: src/strings.ts:3125
 msgid "Remind me later"
 msgstr "Remind me later"
 
@@ -6938,7 +7002,7 @@ msgid "Resend email"
 msgstr "Resend email"
 
 #: src/strings.ts:2036
-#: src/strings.ts:3365
+#: src/strings.ts:3417
 msgid "Reset"
 msgstr "Reset"
 
@@ -7042,7 +7106,7 @@ msgstr "Resubscribe from Playstore"
 msgid "Resubscribe to Pro"
 msgstr "Resubscribe to Pro"
 
-#: src/strings.ts:2904
+#: src/strings.ts:2908
 msgid "Retry"
 msgstr "Retry"
 
@@ -7062,7 +7126,7 @@ msgstr "Revoke"
 msgid "Revoke biometric unlocking"
 msgstr "Revoke biometric unlocking"
 
-#: src/strings.ts:2918
+#: src/strings.ts:2922
 msgid "Revoke Inbox API Key - {name}"
 msgstr "Revoke Inbox API Key - {name}"
 
@@ -7130,7 +7194,7 @@ msgstr "Save account recovery key"
 msgid "Save and continue"
 msgstr "Save and continue"
 
-#: src/strings.ts:3274
+#: src/strings.ts:3286
 msgid "Save as template"
 msgstr "Save as template"
 
@@ -7178,9 +7242,13 @@ msgstr "Save your recovery codes in a safe place. You will need them to recover 
 msgid "Saved"
 msgstr "Saved"
 
-#: src/strings.ts:3276
+#: src/strings.ts:3288
 msgid "Saved \"{name}\" as a template."
 msgstr "Saved \"{name}\" as a template."
+
+#: src/strings.ts:2848
+msgid "Saved on this device. It will upload once you confirm your email."
+msgstr "Saved on this device. It will upload once you confirm your email."
 
 #: src/strings.ts:2629
 msgid "Saving"
@@ -7210,13 +7278,17 @@ msgstr "Scan the QR code with your authenticator app"
 msgid "School work"
 msgstr "School work"
 
-#: src/strings.ts:3297
+#: src/strings.ts:3309
 msgid "Scripture"
 msgstr "Scripture"
 
-#: src/strings.ts:3427
+#: src/strings.ts:3479
 msgid "Scripture block"
 msgstr "Scripture block"
+
+#: src/strings.ts:3375
+msgid "Scroll down to explore"
+msgstr "Scroll down to explore"
 
 #: src/strings.ts:2727
 msgid "Scroll to bottom"
@@ -7239,11 +7311,11 @@ msgstr "Search a note"
 msgid "Search a note to link to"
 msgstr "Search a note to link to"
 
-#: src/strings.ts:3095
+#: src/strings.ts:3099
 msgid "Search a term"
 msgstr "Search a term"
 
-#: src/strings.ts:3099
+#: src/strings.ts:3103
 msgid "Search a term and pick the entry to insert in the note."
 msgstr "Search a term and pick the entry to insert in the note."
 
@@ -7319,11 +7391,11 @@ msgstr "Search notebooks"
 msgid "Search or add a tag"
 msgstr "Search or add a tag"
 
-#: src/strings.ts:3097
+#: src/strings.ts:3101
 msgid "Search the Bible dictionaries by term, for example grace, Bethel or Moses."
 msgstr "Search the Bible dictionaries by term, for example grace, Bethel or Moses."
 
-#: src/strings.ts:3086
+#: src/strings.ts:3090
 msgid "Search the Hebrew and Greek text by Strong number (G26, H430) or by the original word (ἀγάπη, agape)."
 msgstr "Search the Hebrew and Greek text by Strong number (G26, H430) or by the original word (ἀγάπη, agape)."
 
@@ -7339,7 +7411,7 @@ msgstr "Searching for {query}..."
 msgid "sec"
 msgstr "sec"
 
-#: src/strings.ts:3292
+#: src/strings.ts:3304
 msgid "Second point"
 msgstr "Second point"
 
@@ -7355,15 +7427,15 @@ msgstr "Security key"
 msgid "Security key successfully registered."
 msgstr "Security key successfully registered."
 
-#: src/strings.ts:3313
+#: src/strings.ts:3325
 msgid "See all ({count})"
 msgstr "See all ({count})"
 
-#: src/strings.ts:3082
+#: src/strings.ts:3086
 msgid "See all occurrences"
 msgstr "See all occurrences"
 
-#: src/strings.ts:3312
+#: src/strings.ts:3324
 msgid "See also"
 msgstr "See also"
 
@@ -7519,12 +7591,12 @@ msgstr "Send us a request."
 msgid "Sending recovery email"
 msgstr "Sending recovery email"
 
-#: src/strings.ts:3360
-#: src/strings.ts:3438
+#: src/strings.ts:3412
+#: src/strings.ts:3490
 msgid "Sermon mode"
 msgstr "Sermon mode"
 
-#: src/strings.ts:3511
+#: src/strings.ts:3563
 msgid "Sermon mode keeps the note's content, enlarges the text and offers size controls and a timer."
 msgstr "Sermon mode keeps the note's content, enlarges the text and offers size controls and a timer."
 
@@ -7600,7 +7672,7 @@ msgstr "Set automatic trash cleanup interval from Settings > Behaviour > Clean t
 msgid "Set backup directory"
 msgstr "Set backup directory"
 
-#: src/strings.ts:2865
+#: src/strings.ts:2869
 msgid "Set expiry"
 msgstr "Set expiry"
 
@@ -7628,7 +7700,7 @@ msgstr "Set the interval to create a partial backup (without attachments) automa
 msgid "Set your name"
 msgstr "Set your name"
 
-#: src/strings.ts:3263
+#: src/strings.ts:3275
 msgid "Setting up your account…"
 msgstr "Setting up your account…"
 
@@ -7679,7 +7751,7 @@ msgstr "Setup app lock password"
 msgid "Setup app lock pin"
 msgstr "Setup app lock pin"
 
-#: src/strings.ts:3010
+#: src/strings.ts:3014
 msgid "Setup inbox keys"
 msgstr "Setup inbox keys"
 
@@ -7716,7 +7788,7 @@ msgstr "Share backup"
 msgid "Share Epigrapho with friends!"
 msgstr "Share Epigrapho with friends!"
 
-#: src/strings.ts:2877
+#: src/strings.ts:2881
 msgid "Share things to Epigrapho from anywhere using the Inbox API"
 msgstr "Share things to Epigrapho from anywhere using the Inbox API"
 
@@ -7740,7 +7812,7 @@ msgstr "Shared note report: {title}"
 msgid "Sharing a note with a link needs a free Epigrapho account."
 msgstr "Sharing a note with a link needs a free Epigrapho account."
 
-#: src/strings.ts:3533
+#: src/strings.ts:3585
 msgid "Sharing publishes a copy; it is not the same as private sync. The capture shows the real state before you sign in."
 msgstr "Sharing publishes a copy; it is not the same as private sync. The capture shows the real state before you sign in."
 
@@ -7768,7 +7840,7 @@ msgstr "shortcuts"
 msgid "Shortcuts"
 msgstr "Shortcuts"
 
-#: src/strings.ts:2976
+#: src/strings.ts:2980
 msgid "Show"
 msgstr "Show"
 
@@ -7776,11 +7848,11 @@ msgstr "Show"
 msgid "Show app"
 msgstr "Show app"
 
-#: src/strings.ts:3347
+#: src/strings.ts:3359
 msgid "Show text"
 msgstr "Show text"
 
-#: src/strings.ts:3221
+#: src/strings.ts:3233
 msgid "Showing {translationId} instead: the translation you chose needs a connection."
 msgstr "Showing {translationId} instead: the translation you chose needs a connection."
 
@@ -7817,11 +7889,11 @@ msgstr "Skip"
 msgid "Skip introduction"
 msgstr "Skip introduction"
 
-#: src/strings.ts:3361
+#: src/strings.ts:3413
 msgid "Smaller text"
 msgstr "Smaller text"
 
-#: src/strings.ts:3284
+#: src/strings.ts:3296
 msgid "SOAP devotional"
 msgstr "SOAP devotional"
 
@@ -7853,7 +7925,7 @@ msgstr "Source code"
 msgid "Spaces"
 msgstr "Spaces"
 
-#: src/strings.ts:3383
+#: src/strings.ts:3435
 msgid "Spanish dictionary"
 msgstr "Spanish dictionary"
 
@@ -7878,11 +7950,11 @@ msgid "Stable"
 msgstr "Stable"
 
 #: src/strings.ts:1116
-#: src/strings.ts:3363
+#: src/strings.ts:3415
 msgid "Start"
 msgstr "Start"
 
-#: src/strings.ts:3272
+#: src/strings.ts:3284
 msgid "Start a note with a ready-made structure. The ones you save travel with your account."
 msgstr "Start a note with a ready-made structure. The ones you save travel with your account."
 
@@ -7890,7 +7962,7 @@ msgstr "Start a note with a ready-made structure. The ones you save travel with 
 msgid "Start account recovery"
 msgstr "Start account recovery"
 
-#: src/strings.ts:3332
+#: src/strings.ts:3344
 msgid "Start date"
 msgstr "Start date"
 
@@ -7910,11 +7982,11 @@ msgstr "Start minimized"
 msgid "Start over"
 msgstr "Start over"
 
-#: src/strings.ts:3333
+#: src/strings.ts:3345
 msgid "Start plan"
 msgstr "Start plan"
 
-#: src/strings.ts:3415
+#: src/strings.ts:3467
 msgid "Start without creating an account."
 msgstr "Start without creating an account."
 
@@ -7930,7 +8002,7 @@ msgstr "Start writing to save your note."
 msgid "Start writing your note..."
 msgstr "Start writing your note..."
 
-#: src/strings.ts:3335
+#: src/strings.ts:3347
 msgid "Starts on {date}."
 msgstr "Starts on {date}."
 
@@ -7950,15 +8022,15 @@ msgstr "Streaming not supported"
 msgid "Strikethrough"
 msgstr "Strikethrough"
 
-#: src/strings.ts:3084
+#: src/strings.ts:3088
 msgid "Strong number or original word"
 msgstr "Strong number or original word"
 
-#: src/strings.ts:3066
+#: src/strings.ts:3070
 msgid "Study data"
 msgstr "Study data"
 
-#: src/strings.ts:3063
+#: src/strings.ts:3067
 msgid "Style suggestions"
 msgstr "Style suggestions"
 
@@ -8050,20 +8122,20 @@ msgstr "Switch to search/replace mode"
 msgid "Sync"
 msgstr "Sync"
 
-#: src/strings.ts:3241
+#: src/strings.ts:3253
 msgid "Sync between devices"
 msgstr "Sync between devices"
 
-#: src/strings.ts:3137
+#: src/strings.ts:3141
 msgid "Sync disabled"
 msgstr "Sync disabled"
 
 #: src/strings.ts:393
-#: src/strings.ts:3140
+#: src/strings.ts:3144
 msgid "Sync failed"
 msgstr "Sync failed"
 
-#: src/strings.ts:3141
+#: src/strings.ts:3145
 msgid "Sync failed to complete. Please try again."
 msgstr "Sync failed to complete. Please try again."
 
@@ -8071,7 +8143,7 @@ msgstr "Sync failed to complete. Please try again."
 msgid "Sync is disabled"
 msgstr "Sync is disabled"
 
-#: src/strings.ts:3143
+#: src/strings.ts:3147
 msgid "Sync is disabled."
 msgstr "Sync is disabled."
 
@@ -8099,11 +8171,11 @@ msgstr "Sync your notes in the background even when the app is closed. This is a
 msgid "Synced"
 msgstr "Synced"
 
-#: src/strings.ts:3130
+#: src/strings.ts:3134
 msgid "Synced {ago}"
 msgstr "Synced {ago}"
 
-#: src/strings.ts:3131
+#: src/strings.ts:3135
 msgid "Synced {ago} (offline)"
 msgstr "Synced {ago} (offline)"
 
@@ -8119,7 +8191,7 @@ msgstr "Syncing your data"
 msgid "Syncing your notes"
 msgstr "Syncing your notes"
 
-#: src/strings.ts:3133
+#: src/strings.ts:3137
 msgid "Syncing your notes..."
 msgstr "Syncing your notes..."
 
@@ -8188,7 +8260,7 @@ msgstr "Take notes privately."
 msgid "Taking too long? Reload editor"
 msgstr "Taking too long? Reload editor"
 
-#: src/strings.ts:3473
+#: src/strings.ts:3525
 msgid "Tap a reference to open “See also” and explore cross references. In a Scripture block, “Compare” shows up to three translations."
 msgstr "Tap a reference to open “See also” and explore cross references. In a Scripture block, “Compare” shows up to three translations."
 
@@ -8212,7 +8284,7 @@ msgstr "Tap on \"Dismiss\" and copy the contents of your note so they are not lo
 msgid "Tap on \"Take note\" to add a note."
 msgstr "Tap on \"Take note\" to add a note."
 
-#: src/strings.ts:3513
+#: src/strings.ts:3565
 msgid "Tap the templates icon on the top bar of the notes list to choose expository sermon, SOAP, inductive study or class notes. Sermon mode opens from a note's properties."
 msgstr "Tap the templates icon on the top bar of the notes list to choose expository sermon, SOAP, inductive study or class notes. Sermon mode opens from a note's properties."
 
@@ -8248,7 +8320,7 @@ msgstr "Task list"
 msgid "Tasks"
 msgstr "Tasks"
 
-#: src/strings.ts:3304
+#: src/strings.ts:3316
 msgid "Teacher"
 msgstr "Teacher"
 
@@ -8278,16 +8350,16 @@ msgstr ""
 msgid "Tell us what happened"
 msgstr "Tell us what happened"
 
-#: src/strings.ts:3275
+#: src/strings.ts:3287
 msgid "Template name"
 msgstr "Template name"
 
-#: src/strings.ts:3270
-#: src/strings.ts:3437
+#: src/strings.ts:3282
+#: src/strings.ts:3489
 msgid "Templates"
 msgstr "Templates"
 
-#: src/strings.ts:3506
+#: src/strings.ts:3558
 msgid "Templates and sermon"
 msgstr "Templates and sermon"
 
@@ -8311,7 +8383,7 @@ msgstr "Test connection"
 msgid "Test connection before changing server urls"
 msgstr "Test connection before changing server urls"
 
-#: src/strings.ts:3287
+#: src/strings.ts:3299
 msgid "Text"
 msgstr "Text"
 
@@ -8367,7 +8439,7 @@ msgstr "Thank you for your feedback!"
 msgid "Thank you. You are the proof that privacy always comes first."
 msgstr "Thank you. You are the proof that privacy always comes first."
 
-#: src/strings.ts:3238
+#: src/strings.ts:3250
 msgid "That code is incomplete. Copy the whole code from the recovery page."
 msgstr "That code is incomplete. Copy the whole code from the recovery page."
 
@@ -8375,35 +8447,35 @@ msgstr "That code is incomplete. Copy the whole code from the recovery page."
 msgid "The {title} at {url} is not compatible with this client."
 msgstr "The {title} at {url} is not compatible with this client."
 
-#: src/strings.ts:3452
+#: src/strings.ts:3504
 msgid "The + button creates a note. The bottom bar gathers formatting and the insert menu; properties open from the top menu."
 msgstr "The + button creates a note. The bottom bar gathers formatting and the insert menu; properties open from the top menu."
 
-#: src/strings.ts:3450
+#: src/strings.ts:3502
 msgid "The + button creates a note. The editor toolbar gathers the formatting options and the study tools."
 msgstr "The + button creates a note. The editor toolbar gathers the formatting options and the study tools."
 
-#: src/strings.ts:3214
+#: src/strings.ts:3226
 msgid "The app reloads to apply the change. Your notes are not touched."
 msgstr "The app reloads to apply the change. Your notes are not touched."
 
-#: src/strings.ts:3475
+#: src/strings.ts:3527
 msgid "The comparison keeps the passage and each translation's attribution. On a small screen, scroll to read it all."
 msgstr "The comparison keeps the passage and each translation's attribution. On a small screen, scroll to read it all."
 
-#: src/strings.ts:3103
+#: src/strings.ts:3107
 msgid "The dictionaries could not be searched. Try again."
 msgstr "The dictionaries could not be searched. Try again."
 
-#: src/strings.ts:3395
+#: src/strings.ts:3447
 msgid "The dictionary could not be updated. The copy in use stays."
 msgstr "The dictionary could not be updated. The copy in use stays."
 
-#: src/strings.ts:3391
+#: src/strings.ts:3443
 msgid "The dictionary is up to date."
 msgstr "The dictionary is up to date."
 
-#: src/strings.ts:3390
+#: src/strings.ts:3442
 msgid "The dictionary was updated."
 msgstr "The dictionary was updated."
 
@@ -8411,19 +8483,19 @@ msgstr "The dictionary was updated."
 msgid "The Epigrapho Circle is exclusive to subscribers. Please consider subscribing to gain access to Epigrapho Circle and enjoy additional benefits."
 msgstr "The Epigrapho Circle is exclusive to subscribers. Please consider subscribing to gain access to Epigrapho Circle and enjoy additional benefits."
 
-#: src/strings.ts:3256
+#: src/strings.ts:3268
 msgid "The Epigrapho server is not responding. Check your internet connection and try again. If it keeps happening, write to support@azteya.tech. (Reference: {reference})"
 msgstr "The Epigrapho server is not responding. Check your internet connection and try again. If it keeps happening, write to support@azteya.tech. (Reference: {reference})"
 
-#: src/strings.ts:3523
+#: src/strings.ts:3575
 msgid "The export capture shows the real menu: it doesn't download files or change the note."
 msgstr "The export capture shows the real menu: it doesn't download files or change the note."
 
-#: src/strings.ts:3062
+#: src/strings.ts:3066
 msgid "The grammar checker stopped working. Turn it off and on again to retry."
 msgstr "The grammar checker stopped working. Turn it off and on again to retry."
 
-#: src/strings.ts:2864
+#: src/strings.ts:2868
 msgid "The incoming note could not be unlocked with the provided password. Enter the correct password for the incoming note"
 msgstr "The incoming note could not be unlocked with the provided password. Enter the correct password for the incoming note"
 
@@ -8431,7 +8503,7 @@ msgstr "The incoming note could not be unlocked with the provided password. Ente
 msgid "The information above will be publically available at"
 msgstr "The information above will be publically available at"
 
-#: src/strings.ts:3393
+#: src/strings.ts:3445
 msgid "The newest copy needs a newer version of Epigrapho."
 msgstr "The newest copy needs a newer version of Epigrapho."
 
@@ -8439,11 +8511,11 @@ msgstr "The newest copy needs a newer version of Epigrapho."
 msgid "The note could not be opened: {message}"
 msgstr "The note could not be opened: {message}"
 
-#: src/strings.ts:3073
+#: src/strings.ts:3077
 msgid "The original-language text of this passage could not be read."
 msgstr "The original-language text of this passage could not be read."
 
-#: src/strings.ts:3016
+#: src/strings.ts:3020
 msgid "The password for decrypting the Colornote backup file."
 msgstr "The password for decrypting the Colornote backup file."
 
@@ -8459,7 +8531,7 @@ msgstr ""
 "The path does not exist:\n"
 "{path}"
 
-#: src/strings.ts:3470
+#: src/strings.ts:3522
 msgid "The related notes panel keeps the titles of your notes and the passage that connects them."
 msgstr "The related notes panel keeps the titles of your notes and the passage that connects them."
 
@@ -8479,7 +8551,7 @@ msgstr "The reminder will start on {date} at {time}."
 msgid "The security key for unlocking the app. This is the most secure method."
 msgstr "The security key for unlocking the app. This is the most secure method."
 
-#: src/strings.ts:3247
+#: src/strings.ts:3259
 msgid "The server did not accept that code. It may have expired: ask for a new recovery email."
 msgstr "The server did not accept that code. It may have expired: ask for a new recovery email."
 
@@ -8491,11 +8563,11 @@ msgstr "The URL you have given ({url}) does not point to the {server}."
 msgid "The verse could not be loaded."
 msgstr "The verse could not be loaded."
 
-#: src/strings.ts:3375
+#: src/strings.ts:3427
 msgid "The verse could not be read."
 msgstr "The verse could not be read."
 
-#: src/strings.ts:3327
+#: src/strings.ts:3339
 msgid "The whole Bible in one year, in the order the events happened."
 msgstr "The whole Bible in one year, in the order the events happened."
 
@@ -8507,7 +8579,7 @@ msgstr "Theme credits"
 msgid "Themes"
 msgstr "Themes"
 
-#: src/strings.ts:3518
+#: src/strings.ts:3570
 msgid "Themes and export"
 msgstr "Themes and export"
 
@@ -8519,7 +8591,7 @@ msgstr "There are no blocks in this note."
 msgid "These items will be **kept in your Trash for {interval} days** after which they will be permanently deleted."
 msgstr "These items will be **kept in your Trash for {interval} days** after which they will be permanently deleted."
 
-#: src/strings.ts:3293
+#: src/strings.ts:3305
 msgid "Third point"
 msgstr "Third point"
 
@@ -8535,7 +8607,7 @@ msgstr "This backup was made from a newer version of Epigrapho. Cannot migrate."
 msgid "This device"
 msgstr "This device"
 
-#: src/strings.ts:3094
+#: src/strings.ts:3098
 msgid "This dictionary entry could not be read."
 msgstr "This dictionary entry could not be read."
 
@@ -8563,11 +8635,11 @@ msgstr "This error usually means the database file is either corrupt or it could
 msgid "This error usually means the search index is corrupted."
 msgstr "This error usually means the search index is corrupted."
 
-#: src/strings.ts:2942
+#: src/strings.ts:2946
 msgid "This feature is not available on this plan."
 msgstr "This feature is not available on this plan."
 
-#: src/strings.ts:3240
+#: src/strings.ts:3252
 msgid "This file is larger than 500 MB, the most an account can store."
 msgstr "This file is larger than 500 MB, the most an account can store."
 
@@ -8600,7 +8672,7 @@ msgstr "This note has attachments that aren't images: they won't be published."
 msgid "This note has no headings."
 msgstr "This note has no headings."
 
-#: src/strings.ts:2870
+#: src/strings.ts:2874
 msgid "This note is empty"
 msgstr "This note is empty"
 
@@ -8632,7 +8704,7 @@ msgstr "This note is protected with a password."
 msgid "This note will be published to a public URL."
 msgstr "This note will be published to a public URL."
 
-#: src/strings.ts:3250
+#: src/strings.ts:3262
 msgid "This sign-in attempt expired. Start again from the email step."
 msgstr "This sign-in attempt expired. Start again from the email step."
 
@@ -8644,7 +8716,7 @@ msgstr "This username will be used to distinguish between different credentials 
 msgid "This version of Epigrapho app does not support in-app purchases. Kindly login on the Epigrapho web app to make the purchase."
 msgstr "This version of Epigrapho app does not support in-app purchases. Kindly login on the Epigrapho web app to make the purchase."
 
-#: src/strings.ts:3079
+#: src/strings.ts:3083
 msgid "This word's lexicon entry could not be read."
 msgstr "This word's lexicon entry could not be read."
 
@@ -8677,15 +8749,15 @@ msgstr "Title"
 msgid "Title format"
 msgstr "Title format"
 
-#: src/strings.ts:2955
+#: src/strings.ts:2959
 msgid "Title is required"
 msgstr "Title is required"
 
-#: src/strings.ts:3483
+#: src/strings.ts:3535
 msgid "To add an entry to your note, open + → Insert dictionary entry. In General Spanish, “View in the DLE (RAE)” opens the RAE in your browser."
 msgstr "To add an entry to your note, open + → Insert dictionary entry. In General Spanish, “View in the DLE (RAE)” opens the RAE in your browser."
 
-#: src/strings.ts:3515
+#: src/strings.ts:3567
 msgid "To open sermon mode: the note's top menu → Properties → Sermon mode. It offers text size controls and a timer."
 msgstr "To open sermon mode: the note's top menu → Properties → Sermon mode. It offers text size controls and a timer."
 
@@ -8693,7 +8765,7 @@ msgstr "To open sermon mode: the note's top menu → Properties → Sermon mode.
 msgid "To use app lock, you must enable biometrics such as Fingerprint lock or Face ID on your phone."
 msgstr "To use app lock, you must enable biometrics such as Fingerprint lock or Face ID on your phone."
 
-#: src/strings.ts:3350
+#: src/strings.ts:3362
 msgid "Today's reading: {plan}"
 msgstr "Today's reading: {plan}"
 
@@ -8785,19 +8857,23 @@ msgstr "Toolbar"
 msgid "Toolbar reset to default preset"
 msgstr "Toolbar reset to default preset"
 
-#: src/strings.ts:3303
+#: src/strings.ts:3315
 msgid "Topic"
 msgstr "Topic"
 
-#: src/strings.ts:3403
+#: src/strings.ts:3455
 msgid "Tour contents"
 msgstr "Tour contents"
 
-#: src/strings.ts:3376
+#: src/strings.ts:3216
+msgid "Translation of this passage"
+msgstr "Translation of this passage"
+
+#: src/strings.ts:3428
 msgid "Translations: {list}"
 msgstr "Translations: {list}"
 
-#: src/strings.ts:3074
+#: src/strings.ts:3078
 msgid "Transliteration"
 msgstr "Transliteration"
 
@@ -8862,7 +8938,7 @@ msgstr "Turns off syncing completely on this device. Any changes made will remai
 msgid "Two factor authentication"
 msgstr "Two factor authentication"
 
-#: src/strings.ts:3329
+#: src/strings.ts:3341
 msgid "Two or three chapters a day."
 msgstr "Two or three chapters a day."
 
@@ -8874,7 +8950,7 @@ msgstr "Two-factor authentication"
 msgid "Two-factor authentication enabled"
 msgstr "Two-factor authentication enabled"
 
-#: src/strings.ts:3458
+#: src/strings.ts:3510
 msgid "Type “John 3:16” and read the text without leaving the note. From the editor's + menu you can insert a Scripture block with its translation and license."
 msgstr "Type “John 3:16” and read the text without leaving the note. From the editor's + menu you can insert a Scripture block with its translation and license."
 
@@ -8886,11 +8962,11 @@ msgstr "Type # to search for headings"
 msgid "Type a keyword"
 msgstr "Type a keyword"
 
-#: src/strings.ts:3192
+#: src/strings.ts:3196
 msgid "Type a reference, for example John 3:16."
 msgstr "Type a reference, for example John 3:16."
 
-#: src/strings.ts:3069
+#: src/strings.ts:3073
 msgid "Type a verse or a range of up to 10 verses, for example John 3:16."
 msgstr "Type a verse or a range of up to 10 verses, for example John 3:16."
 
@@ -8940,7 +9016,7 @@ msgstr "Unlink notebook"
 msgid "Unlock"
 msgstr "Unlock"
 
-#: src/strings.ts:2862
+#: src/strings.ts:2866
 msgid "Unlock incoming note"
 msgstr "Unlock incoming note"
 
@@ -8957,7 +9033,7 @@ msgstr "Unlock note"
 msgid "Unlock note to delete it"
 msgstr "Unlock note to delete it"
 
-#: src/strings.ts:2873
+#: src/strings.ts:2877
 msgid "Unlock note to merge conflicts"
 msgstr "Unlock note to merge conflicts"
 
@@ -9009,7 +9085,7 @@ msgstr "Unpublish notes to delete them"
 msgid "Unregister"
 msgstr "Unregister"
 
-#: src/strings.ts:2866
+#: src/strings.ts:2870
 msgid "Unset expiry"
 msgstr "Unset expiry"
 
@@ -9026,7 +9102,7 @@ msgstr "Update"
 msgid "Update available"
 msgstr "Update available"
 
-#: src/strings.ts:3387
+#: src/strings.ts:3439
 msgid "Update dictionary now"
 msgstr "Update dictionary now"
 
@@ -9034,11 +9110,11 @@ msgstr "Update dictionary now"
 msgid "Update now"
 msgstr "Update now"
 
-#: src/strings.ts:3384
+#: src/strings.ts:3436
 msgid "Update the dictionary automatically"
 msgstr "Update the dictionary automatically"
 
-#: src/strings.ts:3389
+#: src/strings.ts:3441
 msgid "Updating the dictionary…"
 msgstr "Updating the dictionary…"
 
@@ -9108,7 +9184,7 @@ msgstr "Urgent"
 msgid "URL"
 msgstr "URL"
 
-#: src/strings.ts:3080
+#: src/strings.ts:3084
 msgid "Usage in RV1909: {usage}"
 msgstr "Usage in RV1909: {usage}"
 
@@ -9210,7 +9286,7 @@ msgstr "Use this if changes made on this device are not appearing on other devic
 msgid "used"
 msgstr "used"
 
-#: src/strings.ts:3217
+#: src/strings.ts:3229
 msgid "Used by the preview, by the block you insert and by the verse you copy. It does not follow the interface language. Blocks already written keep the translation they were written with."
 msgstr "Used by the preview, by the block you insert and by the verse you copy. It does not follow the interface language. Blocks already written keep the translation they were written with."
 
@@ -9222,7 +9298,7 @@ msgstr "User verification failed"
 msgid "Using {instance} (v{version})"
 msgstr "Using {instance} (v{version})"
 
-#: src/strings.ts:3030
+#: src/strings.ts:3034
 msgid "Using Epigrapho without an account will NOT sync your notes across devices and could result in data loss if you lose access to your device or uninstall the app. Make sure to backup your notes regularly."
 msgstr "Using Epigrapho without an account will NOT sync your notes across devices and could result in data loss if you lose access to your device or uninstall the app. Make sure to backup your notes regularly."
 
@@ -9238,7 +9314,7 @@ msgstr "v{version} available"
 msgid "v{version} downloaded (click to install)"
 msgstr "v{version} downloaded (click to install)"
 
-#: src/strings.ts:2944
+#: src/strings.ts:2948
 msgid "Value must be between {min} and {max}"
 msgstr "Value must be between {min} and {max}"
 
@@ -9294,11 +9370,11 @@ msgstr "Verifying 2FA code"
 msgid "Verifying your email"
 msgstr "Verifying your email"
 
-#: src/strings.ts:3210
+#: src/strings.ts:3222
 msgid "Verse copied with its attribution."
 msgstr "Verse copied with its attribution."
 
-#: src/strings.ts:3202
+#: src/strings.ts:3206
 msgid "Verse preview"
 msgstr "Verse preview"
 
@@ -9306,7 +9382,7 @@ msgstr "Verse preview"
 msgid "Version"
 msgstr "Version"
 
-#: src/strings.ts:3022
+#: src/strings.ts:3026
 msgid "Version history cleared"
 msgstr "Version history cleared"
 
@@ -9322,11 +9398,11 @@ msgstr "Videos"
 msgid "View all linked notebooks"
 msgstr "View all linked notebooks"
 
-#: src/strings.ts:2882
+#: src/strings.ts:2886
 msgid "View and edit your inbox public/private key pair"
 msgstr "View and edit your inbox public/private key pair"
 
-#: src/strings.ts:2888
+#: src/strings.ts:2892
 msgid "View and manage inbox API keys"
 msgstr "View and manage inbox API keys"
 
@@ -9334,11 +9410,11 @@ msgstr "View and manage inbox API keys"
 msgid "View and share debug logs"
 msgstr "View and share debug logs"
 
-#: src/strings.ts:2974
+#: src/strings.ts:2978
 msgid "View failed inbox items and error contexts"
 msgstr "View failed inbox items and error contexts"
 
-#: src/strings.ts:3109
+#: src/strings.ts:3113
 msgid "View in the DLE (RAE)"
 msgstr "View in the DLE (RAE)"
 
@@ -9358,7 +9434,7 @@ msgstr "View source code"
 msgid "View your recovery codes to recover your account in case you lose access to your two-factor authentication methods."
 msgstr "View your recovery codes to recover your account in case you lose access to your two-factor authentication methods."
 
-#: src/strings.ts:2845
+#: src/strings.ts:2849
 msgid "Views"
 msgstr "Views"
 
@@ -9382,11 +9458,11 @@ msgstr "We are creating a backup of your data. Please wait..."
 msgid "We are sorry, it seems that the app crashed due to an error. You can submit a bug report below so we can fix this asap."
 msgstr "We are sorry, it seems that the app crashed due to an error. You can submit a bug report below so we can fix this asap."
 
-#: src/strings.ts:3004
+#: src/strings.ts:3008
 msgid "We couldn't load this theme. Please make sure the file is a valid JSON theme file."
 msgstr "We couldn't load this theme. Please make sure the file is a valid JSON theme file."
 
-#: src/strings.ts:3006
+#: src/strings.ts:3010
 msgid "We couldn't load this theme. The file appears to be incomplete or missing required theme properties."
 msgstr "We couldn't load this theme. The file appears to be incomplete or missing required theme properties."
 
@@ -9406,11 +9482,11 @@ msgstr "We require credit card details to fight abuse and to make it seamless fo
 msgid "We send you occasional promotional offers & product updates on your email (once every month)."
 msgstr "We send you occasional promotional offers & product updates on your email (once every month)."
 
-#: src/strings.ts:3177
+#: src/strings.ts:3181
 msgid "We value your feedback so join us on Discord and share your experiences and ideas."
 msgstr "We value your feedback so join us on Discord and share your experiences and ideas."
 
-#: src/strings.ts:3262
+#: src/strings.ts:3274
 msgid "We will email you a code you can enter below."
 msgstr "We will email you a code you can enter below."
 
@@ -9446,7 +9522,7 @@ msgstr "Wednesday"
 msgid "Week"
 msgstr "Week"
 
-#: src/strings.ts:2858
+#: src/strings.ts:2862
 msgid "Week format"
 msgstr "Week format"
 
@@ -9463,7 +9539,7 @@ msgstr "Welcome back, {email}"
 msgid "Welcome back!"
 msgstr "Welcome back!"
 
-#: src/strings.ts:3401
+#: src/strings.ts:3453
 msgid "Welcome center"
 msgstr "Welcome center"
 
@@ -9475,7 +9551,7 @@ msgstr "Welcome to Epigrapho {plan}"
 msgid "Welcome to Epigrapho Pro"
 msgstr "Welcome to Epigrapho Pro"
 
-#: src/strings.ts:3186
+#: src/strings.ts:3190
 msgid "What are monographs?"
 msgstr "What are monographs?"
 
@@ -9499,7 +9575,7 @@ msgstr "What is your refund policy?"
 msgid "What went wrong?"
 msgstr "What went wrong?"
 
-#: src/strings.ts:3119
+#: src/strings.ts:3123
 msgid "What's new in this version:"
 msgstr "What's new in this version:"
 
@@ -9511,7 +9587,7 @@ msgstr "Why do you need my credit card details for a free trial?"
 msgid "Width"
 msgstr "Width"
 
-#: src/strings.ts:3243
+#: src/strings.ts:3255
 msgid "With a free account your notes stay the same on every computer and phone where you sign in, encrypted so only you can read them. Without one, everything stays on this device."
 msgstr "With a free account your notes stay the same on every computer and phone where you sign in, encrypted so only you can read them. Without one, everything stays on this device."
 
@@ -9519,15 +9595,19 @@ msgstr "With a free account your notes stay the same on every computer and phone
 msgid "Words"
 msgstr "Words"
 
+#: src/strings.ts:3404
+msgid "Words written"
+msgstr "Words written"
+
 #: src/strings.ts:2645
 msgid "Work & Office"
 msgstr "Work & Office"
 
-#: src/strings.ts:3222
+#: src/strings.ts:3234
 msgid "Works offline"
 msgstr "Works offline"
 
-#: src/strings.ts:3156
+#: src/strings.ts:3160
 msgid "Wrap a query in double quotes to search for an exact match."
 msgstr "Wrap a query in double quotes to search for an exact match."
 
@@ -9535,11 +9615,11 @@ msgstr "Wrap a query in double quotes to search for an exact match."
 msgid "Write a title."
 msgstr "Write a title."
 
-#: src/strings.ts:3346
+#: src/strings.ts:3358
 msgid "Write about this"
 msgstr "Write about this"
 
-#: src/strings.ts:3445
+#: src/strings.ts:3497
 msgid "Write and organize"
 msgstr "Write and organize"
 
@@ -9559,7 +9639,7 @@ msgstr "Write with freedom."
 msgid "Write with freedom. Never compromise on privacy again."
 msgstr "Write with freedom. Never compromise on privacy again."
 
-#: src/strings.ts:3446
+#: src/strings.ts:3498
 msgid "Write. Study. Connect the Scriptures."
 msgstr "Write. Study. Connect the Scriptures."
 
@@ -9624,7 +9704,7 @@ msgstr "You are logging into the beta version of Epigrapho. Switching between be
 msgid "You are not logged in"
 msgstr "You are not logged in"
 
-#: src/strings.ts:3142
+#: src/strings.ts:3146
 msgid "You are offline."
 msgstr "You are offline."
 
@@ -9632,7 +9712,7 @@ msgstr "You are offline."
 msgid "You are renaming color {color}"
 msgstr "You are renaming color {color}"
 
-#: src/strings.ts:3179
+#: src/strings.ts:3183
 msgid "You can adjust how long items live in your trash from Settings -> Trash settings."
 msgstr "You can adjust how long items live in your trash from Settings -> Trash settings."
 
@@ -9652,7 +9732,7 @@ msgstr "You can change the theme at any time from Settings or the side menu."
 msgid "You can change your subscription plan from the web app"
 msgstr "You can change your subscription plan from the web app"
 
-#: src/strings.ts:3410
+#: src/strings.ts:3462
 msgid "You can come back from Settings → Help and support → Welcome center."
 msgstr "You can come back from Settings → Help and support → Welcome center."
 
@@ -9668,12 +9748,12 @@ msgstr "You can import your notes from most other note taking apps."
 msgid "You can multi-select notes and move them to a notebook at once"
 msgstr "You can multi-select notes and move them to a notebook at once"
 
-#: src/strings.ts:3170
+#: src/strings.ts:3174
 msgid "You can multi-select notes and move them to a notebook or a sub-notebook at once."
 msgstr "You can multi-select notes and move them to a notebook or a sub-notebook at once."
 
 #: src/strings.ts:1482
-#: src/strings.ts:3166
+#: src/strings.ts:3170
 msgid "You can pin frequently used Notebooks to the Side Menu to quickly access them."
 msgstr "You can pin frequently used Notebooks to the Side Menu to quickly access them."
 
@@ -9681,7 +9761,7 @@ msgstr "You can pin frequently used Notebooks to the Side Menu to quickly access
 msgid "You can set a custom proxy URL to increase your privacy."
 msgstr "You can set a custom proxy URL to increase your privacy."
 
-#: src/strings.ts:3181
+#: src/strings.ts:3185
 msgid "You can set daily, weekly or monthly reminders & stay ahead of your tasks."
 msgstr "You can set daily, weekly or monthly reminders & stay ahead of your tasks."
 
@@ -9717,7 +9797,7 @@ msgstr ""
 msgid "You can track your issue at "
 msgstr "You can track your issue at "
 
-#: src/strings.ts:3182
+#: src/strings.ts:3186
 msgid "You can use #tags to organize your notes."
 msgstr "You can use #tags to organize your notes."
 
@@ -9733,11 +9813,15 @@ msgstr "You can use fallback 2FA method incase you are unable to login via prima
 msgid "You can view & restore older versions of any note by going to its properties -> History."
 msgstr "You can view & restore older versions of any note by going to its properties -> History."
 
-#: src/strings.ts:3531
+#: src/strings.ts:3583
 msgid "You can write locally without creating an account. A free account lets you sync your encrypted notes and publish by link."
 msgstr "You can write locally without creating an account. A free account lets you sync your encrypted notes and publish by link."
 
-#: src/strings.ts:3336
+#: src/strings.ts:3376
+msgid "You created"
+msgstr "You created"
+
+#: src/strings.ts:3348
 msgid "You finished this plan."
 msgstr "You finished this plan."
 
@@ -9757,7 +9841,7 @@ msgstr "You have been logged out."
 msgid "You have made a one time purchase. To change your plan please contact support."
 msgstr "You have made a one time purchase. To change your plan please contact support."
 
-#: src/strings.ts:3183
+#: src/strings.ts:3187
 msgid "You have no attachments."
 msgstr "You have no attachments."
 
@@ -9773,7 +9857,7 @@ msgstr "You have not added any tags yet"
 msgid "You have not created any notes yet"
 msgstr "You have not created any notes yet"
 
-#: src/strings.ts:3188
+#: src/strings.ts:3192
 msgid "You have not created any notes yet."
 msgstr "You have not created any notes yet."
 
@@ -9785,7 +9869,7 @@ msgstr "You have not favorited any notes yet"
 msgid "You have not published any monographs yet"
 msgstr "You have not published any monographs yet"
 
-#: src/strings.ts:3280
+#: src/strings.ts:3292
 msgid "You have not saved any templates yet. Use \"Save as template\" in a note's menu."
 msgstr "You have not saved any templates yet. Use \"Save as template\" in a note's menu."
 
@@ -9797,17 +9881,21 @@ msgstr "You have not set any reminders yet"
 msgid "You have unsynced notes. Take a backup or sync your notes to avoid losing your critical data."
 msgstr "You have unsynced notes. Take a backup or sync your notes to avoid losing your critical data."
 
-#: src/strings.ts:3187
+#: src/strings.ts:3191
 msgid "You haven't created any notebooks."
 msgstr "You haven't created any notebooks."
 
-#: src/strings.ts:3185
+#: src/strings.ts:3189
 msgid "You haven't published any notes yet."
 msgstr "You haven't published any notes yet."
 
 #: src/strings.ts:1808
 msgid "You must log out in order to change/reset server URLs."
 msgstr "You must log out in order to change/reset server URLs."
+
+#: src/strings.ts:2846
+msgid "You opened another note in the meantime. Go back to yours and insert it again."
+msgstr "You opened another note in the meantime. Go back to yours and insert it again."
 
 #: src/strings.ts:1072
 msgid "You subscribed to Epigrapho Pro on {date}. Verify this subscription?"
@@ -9841,7 +9929,15 @@ msgstr "You will be logged out from all your devices"
 msgid "You will receive instructions on how to recover your account on this email"
 msgstr "You will receive instructions on how to recover your account on this email"
 
-#: src/strings.ts:3254
+#: src/strings.ts:3380
+msgid "You wrote"
+msgstr "You wrote"
+
+#: src/strings.ts:3386
+msgid "You wrote more words than the book of {book}."
+msgstr "You wrote more words than the book of {book}."
+
+#: src/strings.ts:3266
 msgid "Your account already stores 500 MB of attachments, the most it can hold. Delete attachments you no longer need to upload this one."
 msgstr "Your account already stores 500 MB of attachments, the most it can hold. Delete attachments you no longer need to upload this one."
 
@@ -9853,7 +9949,7 @@ msgstr "Your account email will change; your notes and settings stay as they are
 msgid "Your account has been recovered."
 msgstr "Your account has been recovered."
 
-#: src/strings.ts:3264
+#: src/strings.ts:3276
 msgid "Your account is almost ready. Please wait."
 msgstr "Your account is almost ready. Please wait."
 
@@ -9926,6 +10022,10 @@ msgstr "Your email has been confirmed. You can now securely sync your encrypted 
 msgid "Your email is not confirmed. Please confirm your email address to change account password."
 msgstr "Your email is not confirmed. Please confirm your email address to change account password."
 
+#: src/strings.ts:3395
+msgid "Your favorite day to write was"
+msgstr "Your favorite day to write was"
+
 #: src/strings.ts:958
 msgid "Your favorites"
 msgstr "Your favorites"
@@ -9946,7 +10046,7 @@ msgstr "Your free trial has started"
 msgid "Your free trial is ending soon"
 msgstr "Your free trial is ending soon"
 
-#: src/strings.ts:2857
+#: src/strings.ts:2861
 msgid "Your free trial is on-going. Your subscription will start on {trialExpiryDate}"
 msgstr "Your free trial is on-going. Your subscription will start on {trialExpiryDate}"
 
@@ -9954,9 +10054,25 @@ msgstr "Your free trial is on-going. Your subscription will start on {trialExpir
 msgid "Your full name"
 msgstr "Your full name"
 
+#: src/strings.ts:3403
+msgid "Your largest attachment was"
+msgstr "Your largest attachment was"
+
+#: src/strings.ts:3400
+msgid "Your longest note was"
+msgstr "Your longest note was"
+
 #: src/strings.ts:963
 msgid "Your monographs"
 msgstr "Your monographs"
+
+#: src/strings.ts:3396
+msgid "Your most cited book was"
+msgstr "Your most cited book was"
+
+#: src/strings.ts:3394
+msgid "Your most productive month was"
+msgstr "Your most productive month was"
 
 #: src/strings.ts:1367
 msgid "Your name is stored 100% end-to-end encrypted and only visible to you."
@@ -9974,7 +10090,7 @@ msgstr "Your notebooks"
 msgid "Your notes"
 msgstr "Your notes"
 
-#: src/strings.ts:3529
+#: src/strings.ts:3581
 msgid "Your notes, under your control."
 msgstr "Your notes, under your control."
 
@@ -9998,7 +10114,7 @@ msgstr "Your refund has been issued. Please wait 24 hours before reaching out to
 msgid "Your reminders"
 msgstr "Your reminders"
 
-#: src/strings.ts:3266
+#: src/strings.ts:3278
 msgid "Your session expired. Sign in again."
 msgstr "Your session expired. Sign in again."
 
@@ -10006,7 +10122,7 @@ msgstr "Your session expired. Sign in again."
 msgid "Your session has expired. Please enter password for {obfuscatedEmail} to continue."
 msgstr "Your session has expired. Please enter password for {obfuscatedEmail} to continue."
 
-#: src/strings.ts:3412
+#: src/strings.ts:3464
 msgid "Your study."
 msgstr "Your study."
 
@@ -10038,13 +10154,21 @@ msgstr "Your support request has been forwarded to our support team. We will get
 msgid "Your tags"
 msgstr "Your tags"
 
-#: src/strings.ts:3278
+#: src/strings.ts:3290
 msgid "Your templates"
 msgstr "Your templates"
 
-#: src/strings.ts:3412
+#: src/strings.ts:3464
 msgid "Your way."
 msgstr "Your way."
+
+#: src/strings.ts:3372
+msgid "Your year {year}"
+msgstr "Your year {year}"
+
+#: src/strings.ts:3373
+msgid "Your year in Epigrapho"
+msgstr "Your year in Epigrapho"
 
 #: src/strings.ts:700
 msgid "yr"

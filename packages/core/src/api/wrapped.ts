@@ -23,39 +23,21 @@ import { countWords } from "alfaaz";
 import { DatabaseSchema, isFalse } from "../database/index.js";
 import { SelectQueryBuilder } from "@streetwriters/kysely";
 
-const dayNames = [
-  "Sunday",
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday"
-];
-
-const monthNames = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December"
-];
-
+// Epigrapho: months (0 is January) and days (0 is Sunday) are numbers, as Date
+// gives them; the app writes them in the language it is in.
 export type NoteStats = {
   totalNotes: number;
   totalWords: number;
   totalMonographs: number;
-  mostNotesCreatedInMonth: { month: string; count: number } | null;
-  mostNotesCreatedInDay: { day: string; count: number } | null;
-  monthlyStats: Record<string, number>;
-  dayOfWeekStats: Record<string, number>;
+  mostNotesCreatedInMonth: { month: number; count: number } | null;
+  mostNotesCreatedInDay: { day: number; count: number } | null;
+  monthlyStats: Record<number, number>;
+  dayOfWeekStats: Record<number, number>;
+  /**
+   * Epigrapho: passages cited, by USFM book. A passage counts once per note,
+   * however many times the note repeats it.
+   */
+  citations: Record<string, number>;
   largestNote: { title: string; length: number } | null;
 };
 
@@ -115,8 +97,8 @@ export class Wrapped {
       .where(isFalse("dateDeleted"));
     const notes = await notesSelector.select(["notes.dateCreated"]).execute();
 
-    const monthlyStats: Map<string, number> = new Map();
-    const dayOfWeekStats: Map<string, number> = new Map();
+    const monthlyStats: Map<number, number> = new Map();
+    const dayOfWeekStats: Map<number, number> = new Map();
     let totalNotes = 0;
 
     for (const note of notes) {
@@ -124,11 +106,9 @@ export class Wrapped {
 
       totalNotes++;
       const month = new Date(note.dateCreated).getMonth();
-      const monthName = monthNames[month];
-      monthlyStats.set(monthName, (monthlyStats.get(monthName) || 0) + 1);
+      monthlyStats.set(month, (monthlyStats.get(month) || 0) + 1);
       const dayOfWeek = new Date(note.dateCreated).getDay();
-      const dayName = dayNames[dayOfWeek];
-      dayOfWeekStats.set(dayName, (dayOfWeekStats.get(dayName) || 0) + 1);
+      dayOfWeekStats.set(dayOfWeek, (dayOfWeekStats.get(dayOfWeek) || 0) + 1);
     }
 
     let mostNotesCreatedInMonth: NoteStats["mostNotesCreatedInMonth"] = null;
@@ -156,7 +136,7 @@ export class Wrapped {
       )
       .count();
 
-    const { largestNote, totalWords } = await this.countTotalWords(
+    const { largestNote, totalWords, citations } = await this.countTotalWords(
       notesSelector
     );
 
@@ -164,6 +144,7 @@ export class Wrapped {
       totalNotes,
       totalWords,
       totalMonographs,
+      citations,
       largestNote: largestNote
         ? {
             title: (await this.db.notes.note(largestNote.id))?.title || "",
@@ -303,6 +284,7 @@ export class Wrapped {
   ) {
     let words = 0;
     let largestNote = { id: "", wordCount: 0 };
+    const citations: Record<string, number> = {};
     const contents = await this.db
       .sql()
       .selectFrom("content")
@@ -314,21 +296,32 @@ export class Wrapped {
 
     for (const content of contents) {
       if (typeof content?.data !== "string") continue;
-      const counted = countWords(toTextContent(content.data));
+      const { text, refs } = readContent(content.data);
+      for (const ref of refs) {
+        const book = ref.slice(0, ref.indexOf("."));
+        citations[book] = (citations[book] || 0) + 1;
+      }
+      const counted = countWords(text);
       words += counted;
       if (content.noteId && counted > largestNote.wordCount) {
         largestNote = { id: content.noteId, wordCount: counted };
       }
     }
 
-    return { totalWords: words, largestNote };
+    return { totalWords: words, largestNote, citations };
   }
 }
 
-function toTextContent(html: string) {
+/** A note's words, and the passages it cites without repeats. */
+function readContent(html: string) {
   let text = "";
+  const refs = new Set<string>();
 
   const parser = new Parser({
+    onopentag: (_name, attributes) => {
+      const ref = attributes["data-scripture-ref"];
+      if (ref) refs.add(ref);
+    },
     ontext: (data) => {
       text += data;
     },
@@ -338,5 +331,5 @@ function toTextContent(html: string) {
   });
   parser.write(html);
   parser.end();
-  return text;
+  return { text, refs };
 }

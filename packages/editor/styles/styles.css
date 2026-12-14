@@ -1182,6 +1182,12 @@ del.diffdel {
   gap: 8px;
 }
 
+/* A read-only note only offers to copy: the other two rewrite the block. */
+.ProseMirror[contenteditable="false"] [data-scripture-change-translation],
+.ProseMirror[contenteditable="false"] [data-scripture-compare] {
+  display: none;
+}
+
 /* Epigrapho (A3): translations compared side by side. The reference and the
    controls span the block; each translation is a column with its own credit.
    A block too narrow for columns stacks them, measured on the block itself so
@@ -1745,6 +1751,10 @@ del.diffdel {
   /* 16px exactly: below it, iOS zooms the page the moment the field takes
      focus and leaves the dialog hanging off the side of the screen. */
   font-size: 16px;
+}
+
+.scripture-prompt-select {
+  margin-top: 8px;
 }
 
 .scripture-prompt-input:focus-visible {

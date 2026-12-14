@@ -38,6 +38,8 @@ export function ask<T>(options: {
   id: string;
   title: string;
   description: string;
+  /** Another control, shown under the field. */
+  extra?: HTMLElement;
   submit: (typed: string) => Promise<Answer<T>>;
 }): Promise<T | undefined> {
   const { id } = options;
@@ -89,7 +91,9 @@ export function ask<T>(options: {
   buttons.className = "scripture-prompt-actions";
   buttons.append(cancel, confirm);
 
-  dialog.append(title, description, input, error, buttons);
+  dialog.append(title, description, input);
+  if (options.extra) dialog.append(options.extra);
+  dialog.append(error, buttons);
   document.body.append(dialog);
 
   /** Shows a problem with what was typed, and marks the field as holding it. */

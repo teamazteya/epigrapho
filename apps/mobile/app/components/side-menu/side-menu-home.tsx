@@ -22,12 +22,15 @@ import React from "react";
 import { FlatList, View } from "react-native";
 import { DraxProvider, DraxScrollView } from "react-native-drax";
 import { db } from "../../common/database";
+
+import Navigation from "../../services/navigation";
 import { useMenuStore } from "../../stores/use-menu-store";
 import { useSettingStore } from "../../stores/use-setting-store";
 import { MenuItemsList } from "../../utils/menu-items";
 import { DefaultAppStyles } from "../../utils/styles";
 import ReorderableList from "../list/reorderable-list";
 import { MenuItemProperties } from "../sheets/menu-item-properties";
+import { Button } from "../ui/button";
 import { ColorSection } from "./color-section";
 import { MenuItem } from "./menu-item";
 import { PinnedSection } from "./pinned-section";
@@ -113,6 +116,25 @@ export function SideMenuHome() {
             nestedScrollEnabled={false}
           />
         </DraxProvider>
+      ) : null}
+      {/* Epigrapho: in December only, as on the desktop. */}
+      {!isAppLoading && introCompleted && new Date().getMonth() === 11 ? (
+        <Button
+          testID="year-summary-button"
+          type="accent"
+          title={`🎉 ${strings.yearSummary.menu(
+            `${new Date().getFullYear()}`
+          )}`}
+          style={{
+            alignSelf: "stretch",
+            marginHorizontal: DefaultAppStyles.GAP,
+            marginBottom: DefaultAppStyles.GAP_VERTICAL
+          }}
+          onPress={() => {
+            Navigation.closeDrawer();
+            Navigation.navigate("YearSummary");
+          }}
+        />
       ) : null}
     </View>
   );

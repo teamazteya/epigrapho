@@ -2842,6 +2842,10 @@ Use this if changes from other devices are not appearing on this device. This wi
   clickToDirectlyClaimPromo: () =>
     t`Click here to directly claim the promotion.`,
   loginToUploadAttachments: () => t`Login to upload attachments.`,
+  noteChangedWhileAttaching: () =>
+    t`You opened another note in the meantime. Go back to yours and insert it again.`,
+  attachmentWaitsForEmail: () =>
+    t`Saved on this device. It will upload once you confirm your email.`,
   views: () => t`Views`,
   clickToUpdate: () => t`Click to update`,
   noPassword: () => t`No password`,
@@ -3193,7 +3197,7 @@ Continue without attachments?`,
   scriptureNotRecognized: (input: string) =>
     t`"${input}" is not a reference we can read. Try the shape of John 3:16, Rom 8:28-30 or Sal 23.`,
   scriptureNoTextFor: (translationId: string, input: string) =>
-    t`${translationId} has no text for "${input}". Check the reference, or choose another translation in Settings.`,
+    t`${translationId} has no text for "${input}". Check the reference, or choose another translation.`,
   scriptureLookupFailed: () => t`Could not read the verse. Try again.`,
   scriptureNoTextForRef: (translationId: string) =>
     t`${translationId} has no text for this reference.`,
@@ -3205,6 +3209,14 @@ Continue without attachments?`,
   versePreviewHover: () => t`On hover`,
   versePreviewInline: () => t`Inserted on click`,
   versePreviewBoth: () => t`Both`,
+  versePreviewModeTouchDesc: () =>
+    t`How a reference shows its verse when you tap it: inserted in the note, or in a box that closes when you tap outside.`,
+  versePreviewInserted: () => t`Inserted`,
+  versePreviewTap: () => t`Box on tap`,
+  passageTranslation: () => t`Translation of this passage`,
+  changeTranslation: () => t`Change translation`,
+  changeTranslationOffline: (translationId: string) =>
+    t`${translationId} needs a connection. The passage stays as it was.`,
   compareTranslations: () => t`Compare`,
   compareMax: () => t`A passage can be compared in up to three translations.`,
   verseCopied: () => t`Verse copied with its attribution.`,
@@ -3355,6 +3367,46 @@ Continue without attachments?`,
       t`${plan}, day ${day} — ${date}`
   },
 
+  // Epigrapho: the year in review, in December.
+  yearSummary: {
+    menu: (year: number | string) => t`Your year ${year}`,
+    title: () => t`Your year in Epigrapho`,
+    intro: () => t`Let's look back at what you wrote this year.`,
+    scroll: () => t`Scroll down to explore`,
+    created: () => t`You created`,
+    notesThisYear: (count: number) =>
+      plural(count, { one: `note this year`, other: `notes this year` }),
+    ideas: () => t`Ideas, studies and memories. All yours.`,
+    wrote: () => t`You wrote`,
+    wordsThisYear: (count: number) =>
+      plural(count, { one: `word this year`, other: `words this year` }),
+    comparedWithBible: (match: { bibles: number } | { book: string }) => {
+      if ("book" in match) {
+        const { book } = match;
+        return t`You wrote more words than the book of ${book}.`;
+      }
+      const { bibles } = match;
+      return plural(bibles, {
+        one: `You wrote as many words as the whole Bible.`,
+        other: `You wrote as many words as # whole Bibles.`
+      });
+    },
+    month: () => t`Your most productive month was`,
+    day: () => t`Your favorite day to write was`,
+    book: () => t`Your most cited book was`,
+    citations: (count: number) =>
+      plural(count, { one: `# citation`, other: `# citations` }),
+    facts: () => t`Highlights of your year`,
+    longestNote: () => t`Your longest note was`,
+    longestNoteWords: (count: number) =>
+      plural(count, { one: `# word`, other: `# words` }),
+    largestAttachment: () => t`Your largest attachment was`,
+    wordsWritten: () => t`Words written`,
+    notesPerMonth: () => t`Notes per month`,
+    local: () => t`Made on this device. Nothing was sent anywhere.`,
+    back: () => t`Back to the app`
+  },
+
   // Epigrapho A3: sermon mode.
   sermonMode: {
     title: () => t`Sermon mode`,
@@ -3445,7 +3497,7 @@ Continue without attachments?`,
         nav: () => t`Write and organize`,
         title: () => t`Write. Study. Connect the Scriptures.`,
         body: () =>
-          t`Create notes with headings, lists, tables and attachments. Organize your studies with notebooks and tags, and find them again with search.`,
+          t`Create notes with headings, lists and tables; with an account, also images and files. Organize your studies with notebooks and tags, and find them again with search.`,
         tip: () =>
           t`The + button creates a note. The editor toolbar gathers the formatting options and the study tools.`,
         mobileTip: () =>

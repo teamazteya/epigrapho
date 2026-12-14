@@ -27,6 +27,8 @@ export type PromptDialogProps = BaseDialogProps<undefined | string> & {
   title: string;
   description?: string;
   defaultValue?: string;
+  /** Another control, shown under the field; the caller keeps its value. */
+  children?: React.ReactNode;
 };
 
 export const PromptDialog = DialogManager.register(function PromptDialog(
@@ -56,6 +58,7 @@ export const PromptDialog = DialogManager.register(function PromptDialog(
           if (e.key == "Enter") props.onClose(inputRef.current?.value || "");
         }}
       />
+      {props.children}
     </Dialog>
   );
 });

@@ -270,3 +270,106 @@ test("copying a block puts each heading on its own line, without its mark", () =
     `«El amor de Dios\n[16] Porque Dios amó al mundo» — Juan 3:16 (VBL)\n${ATTRIBUTION} · Títulos: PdDpt`
   );
 });
+
+test("changing the translation trades places with a compared one and keeps the rest", () => {
+  const { editor } = createEditor({
+    initialContent: "<p></p>",
+    extensions: {
+      scriptureBlock: ScriptureBlock.configure({
+        changeTranslation: (block, update) =>
+          update(
+            block.parallel?.[0] ?? { translationId: "KJV", text: "[16] For" }
+          )
+      })
+    }
+  });
+  const press = () =>
+    (
+      editor.view.dom.querySelector(
+        "[data-scripture-change-translation]"
+      ) as HTMLButtonElement
+    ).click();
+  const attrs = () => editor.state.doc.firstChild?.attrs;
+
+  editor.commands.insertScriptureBlock({
+    ref: "JHN.3.16",
+    label: "Juan 3:16",
+    translationId: "VBL",
+    text: "[16] Porque",
+    parallel: [
+      { translationId: "BSB", text: "[16] For God" },
+      { translationId: "KJV", text: "[16] For" }
+    ]
+  });
+  press();
+  expect(attrs()).toMatchObject({
+    ref: "JHN.3.16",
+    label: "Juan 3:16",
+    translationId: "BSB",
+    text: "[16] For God",
+    parallel: [
+      { translationId: "VBL", text: "[16] Porque" },
+      { translationId: "KJV", text: "[16] For" }
+    ]
+  });
+
+  editor.commands.setContent("<p></p>");
+  editor.commands.insertScriptureBlock({
+    ref: "JHN.3.16",
+    translationId: "VBL",
+    text: "[16] Porque"
+  });
+  press();
+  expect(attrs()).toMatchObject({
+    translationId: "KJV",
+    text: "[16] For",
+    parallel: []
+  });
+
+  editor.commands.setContent("<p></p>");
+  editor.commands.insertScriptureBlock({
+    ref: "JHN.3.16",
+    translationId: "VBL",
+    text: "[16] Porque"
+  });
+  editor.setEditable(false);
+  press();
+  expect(attrs()?.translationId).toBe("VBL");
+  editor.destroy();
+});
+
+test("inserting or typing after a passage does not replace it", () => {
+  const { editor } = createEditor({
+    initialContent: "<p>Nota</p>",
+    extensions: { scriptureBlock: ScriptureBlock.configure({}) }
+  });
+  const insert = (ref: string) =>
+    editor.commands.insertScriptureBlock({
+      ref,
+      label: ref,
+      translationId: "VBL",
+      text: "Texto"
+    });
+  const blocks = () => {
+    const refs: string[] = [];
+    editor.state.doc.descendants((node) => {
+      if (node.type.name === "scriptureBlock") refs.push(node.attrs.ref);
+    });
+    return refs;
+  };
+  editor.commands.focus("end");
+  insert("ROM.5.8");
+  insert("JHN.3.16");
+  editor.commands.insertContent("sigue");
+  expect(blocks()).toEqual(["ROM.5.8", "JHN.3.16"]);
+  expect(editor.state.doc.textContent).toContain("sigue");
+
+  // A tap on a passage selects it; the new one goes after, not over it.
+  let first = 0;
+  editor.state.doc.descendants((node, pos) => {
+    if (node.attrs.ref === "ROM.5.8") first = pos;
+  });
+  editor.commands.setNodeSelection(first);
+  insert("PSA.23.1");
+  expect(blocks()).toEqual(["ROM.5.8", "PSA.23.1", "JHN.3.16"]);
+});

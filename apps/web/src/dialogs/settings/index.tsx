@@ -627,8 +627,9 @@ function SettingItem(props: { item: Setting }) {
             alignItems: "center",
             justifyContent: "end",
             gap: 2,
+            maxWidth: ["100%", "none"],
             "& > label": { width: "auto" },
-            "& > *": { flexShrink: 0 }
+            "& > *": { flexShrink: 0, maxWidth: ["100%", "none"] }
           }}
         >
           {components.map((component, index) => {

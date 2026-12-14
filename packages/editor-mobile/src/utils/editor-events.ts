@@ -38,6 +38,7 @@ export const EditorEvents = {
   reminders: "editor-event:reminders",
   previewAttachment: "editor-event:preview-attachment",
   copyToClipboard: "editor-events:copy-to-clipboard",
+  notice: "editor-events:notice",
   getAttachmentData: "editor-events:get-attachment-data",
   tabsChanged: "editor-events:tabs-changed",
   showTabs: "editor-events:show-tabs",

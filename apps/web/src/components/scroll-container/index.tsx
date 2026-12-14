@@ -29,6 +29,9 @@ const IS_TOUCH =
   typeof window !== "undefined" &&
   window.matchMedia("(pointer: coarse)").matches;
 
+/** Both kinds of scroller; the virtualized lists look for theirs with it. */
+export const SCROLLER = ".ms-container, .touch-scroll";
+
 const TouchScroll = React.forwardRef<
   HTMLDivElement,
   PropsWithChildren<MacScrollbarProps>
@@ -44,11 +47,13 @@ const TouchScroll = React.forwardRef<
     suppressScrollX,
     suppressScrollY,
     style,
+    className,
     ...rest
   } = props;
   return (
     <div
       {...(rest as React.HTMLAttributes<HTMLDivElement>)}
+      className={`touch-scroll ${className || ""}`}
       ref={ref}
       style={{
         overflowX: suppressScrollX ? "hidden" : "auto",

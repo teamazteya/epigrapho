@@ -301,6 +301,7 @@ let Settings: any = null;
 let ManageTags: any = null;
 let AddReminder: any = null;
 let RelationsList: any = null;
+let YearSummary: any = null;
 export const RootNavigation = () => {
   const introCompleted = useSettingStore(
     (state) => state.settings.introCompleted
@@ -483,6 +484,15 @@ export const RootNavigation = () => {
             RelationsList =
               RelationsList || require("../screens/relations-list").default;
             return RelationsList;
+          }}
+        />
+
+        <RootStack.Screen
+          name="YearSummary"
+          getComponent={() => {
+            YearSummary =
+              YearSummary || require("../screens/year-summary").default;
+            return YearSummary;
           }}
         />
       </RootStack.Navigator>

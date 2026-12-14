@@ -28,3 +28,4 @@ export * from "./cache";
 export * from "./provenance";
 export * from "./versification";
 export * from "./reading-plans";
+export * from "./year-summary";

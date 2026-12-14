@@ -124,6 +124,7 @@ export interface RouteParams extends ParamListBase {
     onAdd?: () => void;
   };
   Intro: GenericRouteParam;
+  YearSummary: GenericRouteParam;
 }
 
 export type RouteName = keyof RouteParams;

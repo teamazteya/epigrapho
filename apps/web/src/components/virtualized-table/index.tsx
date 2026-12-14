@@ -20,6 +20,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 import { Virtualizer } from "@tanstack/react-virtual";
 import { Flex } from "@theme-ui/components";
 import React, { useLayoutEffect, useRef, useState } from "react";
+import { SCROLLER } from "../scroll-container";
 import { TableVirtuoso } from "react-virtuoso";
 
 export type VirtualizedTableRowProps<T, C> = {
@@ -61,8 +62,7 @@ export function VirtualizedTable<T, C>(props: VirtualizedTableProps<T, C>) {
 
   useLayoutEffect(() => {
     setScrollParent(
-      scrollElement ||
-        containerRef.current?.closest<HTMLDivElement>(".ms-container")
+      scrollElement || containerRef.current?.closest<HTMLDivElement>(SCROLLER)
     );
   }, [scrollElement]);
 

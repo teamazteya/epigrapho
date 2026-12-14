@@ -141,7 +141,10 @@ function createPopover() {
   // The box is reachable with the pointer: moving onto it keeps it open, and
   // leaving it closes it the same way leaving the reference does.
   element.addEventListener("pointerenter", cancelClose);
-  element.addEventListener("pointerleave", scheduleClose);
+  // A finger leaves every time it lifts; touching outside is what closes then.
+  element.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "touch") scheduleClose();
+  });
   document.body.append(element);
   return element;
 }
@@ -150,7 +153,13 @@ function place(target: HTMLElement) {
   if (!popover) return;
   const anchor = target.getBoundingClientRect();
   const gap = 6;
-  const spaceBelow = window.innerHeight - anchor.bottom - 2 * gap;
+  // A phone's keyboard covers the page without shrinking the window; only the
+  // visual viewport ends where the keyboard starts.
+  const viewport = window.visualViewport;
+  const bottom = viewport
+    ? viewport.offsetTop + viewport.height
+    : window.innerHeight;
+  const spaceBelow = bottom - anchor.bottom - 2 * gap;
   const spaceAbove = anchor.top - 2 * gap;
   const room = Math.max(spaceBelow, spaceAbove);
 
@@ -394,9 +403,17 @@ export function attachScripturePopover(
   } = {}
 ) {
   let caretFromPointer = false;
+  /** The reference last tapped with a finger, until a key is pressed. */
+  let tapped: Element | null | undefined;
   const onPointerOver = (event: PointerEvent) => {
+    // A finger passes over references just to scroll; its tap is a click.
+    if (event.pointerType === "touch") return;
     const target = (event.target as Element | null)?.closest?.(SELECTOR);
     if (target) void show(target as HTMLElement, options);
+  };
+  const onClick = (event: MouseEvent) => {
+    const target = (event.target as Element | null)?.closest?.(SELECTOR);
+    if (target && target === tapped) void show(target as HTMLElement, options);
   };
 
   const onPointerOut = (event: PointerEvent) => {
@@ -420,23 +437,30 @@ export function attachScripturePopover(
     const target = referenceOf(document.getSelection(), dom);
     if (target && caretFromPointer) return;
     if (target) void show(target, options);
-    else if (describing) hide();
+    // A phone drops the caret at the edge of the word that was tapped, which
+    // is outside the reference; that is not leaving it.
+    else if (describing && describing !== tapped) hide();
   };
 
   // Dismissable without moving the pointer, which hovering alone is not.
   const onKeyDown = (event: KeyboardEvent) => {
     caretFromPointer = false;
+    tapped = undefined;
     if (event.key === "Escape" && popover) hide();
   };
 
   /**
-   * On a phone a tap fires pointerover and the finger never leaves, so
-   * pointerout may never come and the box stays up over the note. Touching
-   * anywhere else is what closes it — the same gesture that closes everything
-   * else on the screen.
+   * On a phone nothing says the finger has left, so the box would stay up over
+   * the note. Touching anywhere else is what closes it — the same gesture that
+   * closes everything else on the screen.
    */
   const onPointerDown = (event: PointerEvent) => {
     const node = event.target as Node | null;
+    if (!popover?.contains(node))
+      tapped =
+        event.pointerType === "touch"
+          ? (node as Element | null)?.closest?.(SELECTOR)
+          : undefined;
     if (clickOpensPanel && dom.contains(node)) {
       caretFromPointer = true;
       if ((node as Element | null)?.closest?.(SELECTOR)) return hide();
@@ -450,6 +474,7 @@ export function attachScripturePopover(
 
   dom.addEventListener("pointerover", onPointerOver);
   dom.addEventListener("pointerout", onPointerOut);
+  dom.addEventListener("click", onClick);
   document.addEventListener("selectionchange", onSelectionChange);
   document.addEventListener("keydown", onKeyDown);
   document.addEventListener("pointerdown", onPointerDown, true);
@@ -471,15 +496,18 @@ export function attachScripturePopover(
   const onResize = () => describing && place(describing);
   window.addEventListener("scroll", onScroll, { capture: true, passive: true });
   window.addEventListener("resize", onResize);
+  window.visualViewport?.addEventListener("resize", onResize);
 
   return () => {
     dom.removeEventListener("pointerover", onPointerOver);
     dom.removeEventListener("pointerout", onPointerOut);
+    dom.removeEventListener("click", onClick);
     document.removeEventListener("selectionchange", onSelectionChange);
     document.removeEventListener("keydown", onKeyDown);
     document.removeEventListener("pointerdown", onPointerDown, true);
     window.removeEventListener("scroll", onScroll, true);
     window.removeEventListener("resize", onResize);
+    window.visualViewport?.removeEventListener("resize", onResize);
     hide();
   };
 }

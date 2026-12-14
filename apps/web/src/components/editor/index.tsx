@@ -465,9 +465,26 @@ function EditorView({
     };
   }, [editor]);
 
-  const getContent = useCallback(() => {
-    return session.content?.data;
-  }, [session.content?.data]);
+  // Epigrapho: the first save turns a "new" session into a "default" one that
+  // holds what is already in the editor. A new `getContent` rebuilds the
+  // editor, and doing that under someone typing drops letters and, on iOS,
+  // sends the caret to the start of the note.
+  const data = session.content?.data;
+  const shown = useRef({ type: session.type, data, version: 0 });
+  const firstSave = shown.current.type === "new" && session.type === "default";
+  shown.current = {
+    type: session.type,
+    data,
+    version:
+      shown.current.version + (data === shown.current.data || firstSave ? 0 : 1)
+  };
+  const content = useRef(session.content);
+  content.current = session.content;
+  const getContent = useCallback(
+    () => content.current?.data,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [shown.current.version]
+  );
 
   if (session.needsHydration) return null;
 
