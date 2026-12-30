@@ -23,6 +23,7 @@ import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { NodeSelection } from "@tiptap/pm/state";
 import { strings } from "@notesnook/intl";
 import { formatVerseForClipboard } from "./copy.js";
+import { renderCredit } from "./credit.js";
 import {
   readVerseText,
   renderVerseText,
@@ -265,9 +266,9 @@ export const ScriptureBlock = Node.create<ScriptureBlockOptions>({
 
       const attribution = document.createElement("p");
       attribution.className = "scripture-block-attribution";
-      attribution.textContent = this.options.attributionOf(
-        node.attrs.translationId,
-        node.attrs.text
+      renderCredit(
+        attribution,
+        this.options.attributionOf(node.attrs.translationId, node.attrs.text)
       );
 
       // Copying is a button, not the whole block: a click meant to select a
@@ -291,9 +292,9 @@ export const ScriptureBlock = Node.create<ScriptureBlockOptions>({
           renderVerseText(words, column.text);
           const credit = document.createElement("p");
           credit.className = "scripture-block-attribution";
-          credit.textContent = this.options.attributionOf(
-            column.translationId,
-            column.text
+          renderCredit(
+            credit,
+            this.options.attributionOf(column.translationId, column.text)
           );
           element.append(words, credit);
           return element;

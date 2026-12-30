@@ -20,6 +20,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import { strings } from "@notesnook/intl";
 import { renderVerseText } from "../scripture-block/verse-text.js";
+import { renderCredit } from "../scripture-block/credit.js";
 
 const SELECTOR = "span[data-scripture-ref]";
 /** One popover serves every reference, so one id is enough to point at it. */
@@ -287,7 +288,7 @@ export async function fillScripturePreview(
   // Read now, not once: the person can change it between two previews.
   const translationId = options.translation();
   parts.verse.textContent = "…";
-  parts.attribution.textContent = options.attributionOf(translationId);
+  renderCredit(parts.attribution, options.attributionOf(translationId));
 
   let verse: ResolvedVerse = { text: "", translationId };
   try {
@@ -304,9 +305,9 @@ export async function fillScripturePreview(
   );
   // Credit what was actually served; the notice below it says why that is not
   // the fresh text of what was asked for.
-  parts.attribution.textContent = options.attributionOf(
-    verse.translationId,
-    verse.text
+  renderCredit(
+    parts.attribution,
+    options.attributionOf(verse.translationId, verse.text)
   );
   const notice = noticeFor(verse.notice, verse.translationId);
   parts.notice.textContent = notice;

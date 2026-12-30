@@ -20,6 +20,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import type { VerseRange } from "@notesnook/scripture-parser";
 import type { ScriptureTextProvider, VerseTextOptions } from "./provider";
+import {
+  toTranslation,
+  versification,
+  versificationOf
+} from "./versification.ts";
 
 /**
  * Brand verses are cached apart from the embedded packs, in their own
@@ -179,4 +184,106 @@ export function withoutHeadings(text: string) {
     .split("\n")
     .filter((line) => !line.startsWith("[§"))
     .join("\n");
+}
+
+/**
+ * Wraps a provider so it is only ever asked for whole chapters, and any
+ * passage is cut out of the copy kept here (1.8.1).
+ *
+ * API.Bible counts calls, 5000 a month for everyone who uses the app, and a
+ * chapter costs the same single call as a verse. NTV, NBLA and NASB together
+ * have 3567 chapters, so with a thirty day copy of each the quota holds however
+ * many people read. For the server: a device keeps the passages it saw with
+ * withCache instead.
+ *
+ * A chapter the translation does not have is answered with "" and never asked
+ * for: a made-up reference must not cost a call.
+ */
+export function withChapterCache(
+  provider: ScriptureTextProvider,
+  {
+    store,
+    ttlMs = CACHE_TTL_MS,
+    now = Date.now
+  }: CacheOptions & { store: VerseCacheStore }
+): ScriptureTextProvider {
+  async function chapterText(
+    book: string,
+    chapter: number,
+    translationId: string
+  ) {
+    const id = versificationOf(translationId);
+    const last = versification(id).lastVerse.get(`${book} ${chapter}`);
+    if (!last) return "";
+
+    const whole: VerseRange = {
+      book,
+      chapter,
+      verse: 1,
+      endChapter: chapter,
+      endVerse: last,
+      versification: id
+    };
+    const key = cacheKey(whole, translationId);
+    const cached = await store.get(key);
+    if (cached && now() - cached.fetchedAt < ttlMs) return cached.text;
+
+    const text = await provider.getVerseText(whole, translationId, {
+      headings: true
+    });
+    if (text)
+      await store.set(key, {
+        text,
+        fetchedAt: now(),
+        format: HEADINGS_FORMAT
+      });
+    return text;
+  }
+
+  return {
+    async getVerseText(canonical, translationId, options) {
+      const ref = toTranslation(canonical, translationId);
+      const endChapter = ref.endChapter ?? ref.chapter;
+      const endVerse = ref.endChapter
+        ? ref.endVerse ?? Infinity
+        : Math.max(ref.endVerse ?? ref.verse, ref.verse);
+
+      const parts: string[] = [];
+      for (let chapter = ref.chapter; chapter <= endChapter; chapter++)
+        parts.push(
+          versesBetween(
+            await chapterText(ref.book, chapter, translationId),
+            chapter === ref.chapter ? ref.verse : 1,
+            chapter === endChapter ? endVerse : Infinity
+          )
+        );
+      const text = parts.filter(Boolean).join("\n");
+      return options?.headings ? text : withoutHeadings(text);
+    }
+  };
+}
+
+/**
+ * The lines of a chapter from one verse to another, both included. A heading
+ * goes with the verse after it. A line with no number is the rest of the verse
+ * before it, which a heading split in two. Verses written together
+ * ("[17-18] ...") are included when the range touches either.
+ */
+export function versesBetween(chapter: string, first: number, last: number) {
+  const lines: string[] = [];
+  let headings: string[] = [];
+  let included = false;
+  for (const line of chapter.split("\n")) {
+    if (line.startsWith("[§")) {
+      headings.push(line);
+      continue;
+    }
+    const number = /^\[(\d+)[a-z]?(?:[-–](\d+)[a-z]?)?\]/i.exec(line);
+    if (number)
+      included =
+        Number(number[1]) <= last && Number(number[2] ?? number[1]) >= first;
+    if (included) lines.push(...headings, line);
+    headings = [];
+  }
+  return lines.join("\n");
 }

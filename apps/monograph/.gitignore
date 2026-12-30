@@ -7,6 +7,7 @@ node_modules
 
 .wrangler
 /output
+/verses
 /fonts
 # Epigrapho: copied from apps/web/public by scripts/data.mjs.
 public/vbl.json

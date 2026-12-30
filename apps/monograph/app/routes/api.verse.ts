@@ -18,21 +18,26 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
 import { LoaderFunctionArgs } from "@remix-run/node";
+import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { LRUCache } from "lru-cache";
-import { parseRef } from "@notesnook/scripture-parser";
+import { parseRef, type VerseRange } from "@notesnook/scripture-parser";
 import {
   API_BIBLE_IDS,
   attributionOf,
   borrowHeadings,
+  cacheKey,
   createApiBibleProvider,
   headingSourceOf,
   textInRange,
   toTranslation,
+  withChapterCache,
+  type CachedVerse,
   type Heading,
-  type HeadingKind
+  type HeadingKind,
+  type VerseCacheStore
 } from "@notesnook/scripture-provider";
 
 /**
@@ -91,11 +96,79 @@ function load(translationId: string) {
 const apiBible = createApiBibleProvider({
   apiKey: () => process.env.API_BIBLE_KEY
 });
-// Every app shares one key, so a verse many people read is fetched once a
-// day, and one address can't spend the key's daily quota on its own.
-const verses = new LRUCache<string, string>({ max: 5000, ttl: 86_400_000 });
+// Every app shares one key and its 5000 calls a month, so chapters are fetched
+// whole and kept for thirty days (withChapterCache), on disk to outlive a
+// restart. One address can't spend the quota on its own.
+const recent = new LRUCache<string, CachedVerse>({ max: 500 });
 const hits = new LRUCache<string, number>({ max: 10_000, ttl: 60_000 });
 const PER_MINUTE = 60;
+/** The longest passage served, in chapters. The app shows one, or a few. */
+const MAX_CHAPTERS = 10;
+
+/** "NTV:JHN.3.1-3.36" is <VERSE_CACHE_DIR>/NTV/JHN.3.1-3.36.json. */
+function cacheFile(key: string) {
+  const dir = process.env.VERSE_CACHE_DIR || path.join(process.cwd(), "verses");
+  return path.join(dir, `${key.replace(":", path.sep)}.json`);
+}
+
+/** Memory over disk. A disk that fails only costs what it would have saved. */
+const chapters: VerseCacheStore = {
+  async get(key) {
+    const known = recent.get(key);
+    if (known) return known;
+    try {
+      const saved = JSON.parse(
+        await readFile(cacheFile(key), "utf-8")
+      ) as CachedVerse;
+      recent.set(key, saved);
+      return saved;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT")
+        console.error("could not read a saved chapter", error);
+    }
+  },
+  async set(key, value) {
+    recent.set(key, value);
+    const file = cacheFile(key);
+    try {
+      await mkdir(path.dirname(file), { recursive: true });
+      // Renamed into place, so a restart never leaves half a chapter. Readers
+      // who shared one call each save it, so each needs its own name.
+      const temporary = `${file}.${randomUUID()}.tmp`;
+      await writeFile(temporary, JSON.stringify(value));
+      await rename(temporary, file);
+    } catch (error) {
+      console.error("could not save a chapter", error);
+    }
+  }
+};
+
+class TooManyRequests extends Error {}
+/** Chapters on their way, so readers who ask at once share one call. */
+const fetching = new Map<string, Promise<string>>();
+
+function brandProvider(ip: string) {
+  return withChapterCache(
+    {
+      async getVerseText(ref, translationId, options) {
+        const key = cacheKey(ref, translationId);
+        const going = fetching.get(key);
+        if (going) return going;
+
+        const count = (hits.get(ip) ?? 0) + 1;
+        hits.set(ip, count, { noUpdateTTL: true });
+        if (count > PER_MINUTE) throw new TooManyRequests();
+
+        const text = apiBible
+          .getVerseText(ref, translationId, options)
+          .finally(() => fetching.delete(key));
+        fetching.set(key, text);
+        return text;
+      }
+    },
+    { store: chapters }
+  );
+}
 
 // Existing installers keep their plain-text response until they upgrade.
 function displayText(request: Request, text: string | undefined) {
@@ -126,32 +199,27 @@ async function packHeadings(translationId: string, book: string) {
 
 async function brandVerse(
   request: Request,
-  ref: string,
+  range: VerseRange,
   translationId: string
 ) {
   if (!process.env.API_BIBLE_KEY)
     return Response.json({ error: "Not available" }, { status: 404 });
 
-  const headings = wantsHeadings(request);
-  const key = `${translationId}:${ref}${headings ? ":h" : ""}`;
-  let text = verses.get(key);
-  if (text === undefined) {
-    // Caddy overwrites X-Forwarded-For with the real address.
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0] || "";
-    const count = (hits.get(ip) ?? 0) + 1;
-    hits.set(ip, count, { noUpdateTTL: true });
-    if (count > PER_MINUTE)
-      return Response.json({ error: "Too many requests" }, { status: 429 });
+  if ((range.endChapter ?? range.chapter) - range.chapter >= MAX_CHAPTERS)
+    return Response.json({ error: "Bad request" }, { status: 400 });
 
-    try {
-      text = await apiBible.getVerseText(parseRef(ref)!, translationId, {
-        headings
-      });
-    } catch (error) {
-      console.error(error);
-      return Response.json({ error: "Upstream failed" }, { status: 502 });
-    }
-    if (text) verses.set(key, text);
+  // Caddy overwrites X-Forwarded-For with the real address.
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0] || "";
+  let text: string;
+  try {
+    text = await brandProvider(ip).getVerseText(range, translationId, {
+      headings: wantsHeadings(request)
+    });
+  } catch (error) {
+    if (error instanceof TooManyRequests)
+      return Response.json({ error: "Too many requests" }, { status: 429 });
+    console.error(error);
+    return Response.json({ error: "Upstream failed" }, { status: 502 });
   }
   return Response.json(
     {
@@ -172,7 +240,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
   const range = parseRef(refParam);
   if (!range) return Response.json({ error: "Bad request" }, { status: 400 });
   if (Object.hasOwn(API_BIBLE_IDS, translationId))
-    return brandVerse(request, refParam, translationId);
+    return brandVerse(request, range, translationId);
   if (!PACKS.includes(translationId))
     return Response.json({ error: "Bad request" }, { status: 400 });
 

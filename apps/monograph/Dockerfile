@@ -2,9 +2,9 @@
 # Build first: npm run build (it copies the Bible data and writes output/).
 FROM oven/bun:1.3.14-slim
 
-ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000 VERSE_CACHE_DIR=/home/bun/verses
 
-RUN mkdir -p /home/bun/app && chown -R bun:bun /home/bun/app
+RUN mkdir -p /home/bun/app /home/bun/verses && chown -R bun:bun /home/bun/app /home/bun/verses
 
 WORKDIR /home/bun/app
 

@@ -202,7 +202,13 @@ export const STUDY_PROVENANCE: Record<string, ResourceProvenance> = {
  * (A7) when the passage shows one: "… · Títulos: PdDpt".
  */
 export function attributionOf(translationId: string, text?: string): string {
-  const attribution = PROVENANCE[translationId]?.attribution || translationId;
+  const provenance = PROVENANCE[translationId];
+  const publisher = provenance?.attribution || translationId;
+  // API.Bible asks for a visible link wherever its text is shown.
+  const attribution =
+    provenance?.deliveryMode === "online-cached"
+      ? `${publisher} · https://api.bible`
+      : publisher;
   const credit =
     text && /^\[§s[12]\]/m.test(text) ? headingsCreditOf(translationId) : "";
   return credit ? `${attribution} · ${credit}` : attribution;

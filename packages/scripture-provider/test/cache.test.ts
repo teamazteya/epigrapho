@@ -24,7 +24,9 @@ import {
   CACHE_TTL_MS,
   HEADINGS_FORMAT,
   cacheKey,
+  versesBetween,
   withCache,
+  withChapterCache,
   type CachedVerse,
   type VerseCacheStore
 } from "../src/cache.ts";
@@ -245,4 +247,80 @@ test("sin red, la copia de antes de A7 se queda para mostrarse", async () => {
     store.rows.get(cacheKey(JOHN, "NBLA"))?.text,
     "[16] copia vieja"
   );
+});
+
+const CHAPTER = [
+  "[§s1] Title",
+  "[1] One.",
+  "[2] Two,",
+  "[§s2] Subtitle",
+  "still two.",
+  "[3-4] Three and four.",
+  "[§s1] Another",
+  "[5] Five."
+].join("\n");
+
+test("versesBetween cuts verses with the headings over them", () => {
+  assert.equal(versesBetween(CHAPTER, 1, 1), "[§s1] Title\n[1] One.");
+  assert.equal(
+    versesBetween(CHAPTER, 2, 2),
+    "[2] Two,\n[§s2] Subtitle\nstill two."
+  );
+  assert.equal(versesBetween(CHAPTER, 4, 4), "[3-4] Three and four.");
+  assert.equal(versesBetween(CHAPTER, 5, Infinity), "[§s1] Another\n[5] Five.");
+  assert.equal(versesBetween(CHAPTER, 1, Infinity), CHAPTER);
+  assert.equal(versesBetween("", 1, 9), "");
+});
+
+test("a chapter is fetched whole, once, and every passage cut from it", async () => {
+  const store = memoryStore();
+  const asked: string[] = [];
+  let clock = 0;
+  const provider = withChapterCache(
+    {
+      async getVerseText(ref, translationId, options) {
+        assert.equal(options?.headings, true);
+        asked.push(cacheKey(ref, translationId));
+        return Array.from(
+          { length: ref.endVerse! },
+          (_, index) => `[${index + 1}] ${ref.chapter}.${index + 1}`
+        ).join("\n");
+      }
+    },
+    { store, now: () => clock }
+  );
+
+  assert.equal(await provider.getVerseText(JOHN, "NTV"), "[16] 3.16");
+  assert.equal(
+    await provider.getVerseText({ ...JOHN, endVerse: 17 }, "NTV"),
+    "[16] 3.16\n[17] 3.17"
+  );
+  assert.deepEqual(asked, ["NTV:JHN.3.1-3.36"]);
+
+  assert.equal(
+    await provider.getVerseText(
+      { ...JOHN, verse: 36, endChapter: 4, endVerse: 1 },
+      "NTV"
+    ),
+    "[36] 3.36\n[1] 4.1"
+  );
+  assert.deepEqual(asked, ["NTV:JHN.3.1-3.36", "NTV:JHN.4.1-4.54"]);
+
+  clock = CACHE_TTL_MS;
+  await provider.getVerseText(JOHN, "NTV");
+  assert.equal(asked.length, 3, "a copy is renewed after thirty days");
+});
+
+test("a chapter that does not exist costs no call", async () => {
+  const inner = countingProvider(() => "[1] Text.");
+  const provider = withChapterCache(inner, { store: memoryStore() });
+  assert.equal(
+    await provider.getVerseText({ ...JOHN, chapter: 99 }, "NTV"),
+    ""
+  );
+  assert.equal(
+    await provider.getVerseText({ ...JOHN, book: "ZZZ" }, "NTV"),
+    ""
+  );
+  assert.equal(inner.calls, 0);
 });
